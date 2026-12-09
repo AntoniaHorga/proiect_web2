@@ -1,0 +1,5 @@
+# Claude Code: keep local settings out, share skills and agents
+.claude/*
+!.claude/skills/
+!.claude/agents/
+.claude/worktrees/
