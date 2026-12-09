@@ -77,8 +77,9 @@ without new evidence. A rejected proposal is added there with the reason.
 <!-- graffino-agentic:end -->
 
 ## 1. What this repo is
-A web app with a user interface. The repo is new: there is no code yet.
-Purpose, users and where it runs are not recorded yet (Q-001).
+A web app that aggregates supplier feeds for a small online shop (project P51).
+The requirements are in `docs/BRIEF.md`: never edit it; it is the source.
+The real client is not confirmed yet (Q-007). There is no code yet.
 
 ## 2. Stack and commands
 Stack not chosen yet (Q-002). Fill this section when the first code lands.
