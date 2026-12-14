@@ -10,11 +10,11 @@
 
 ## Index
 - Q-001 · What is the app for, who uses it, and where does it run? · _answered_
-- Q-002 · Which stack (language, framework, styling, package manager) does the app use?
-- Q-003 · Which test runner and lint/type-check tools do we use?
-- Q-004 · How do we screenshot the app (light and dark)?
+- Q-002 · Which stack (language, framework, styling, package manager) does the app use? · _answered_
+- Q-003 · Which test runner and lint/type-check tools do we use? · _answered_
+- Q-004 · How do we screenshot the app (light and dark)? · _answered_
 - Q-005 · How is the app released and deployed, and does it have a remote?
-- Q-006 · Is there a design board, Figma file or visual brief for the UI?
+- Q-006 · Is there a design board, Figma file or visual brief for the UI? · _answered_
 - Q-007 · Is the real client (an online shop in Sibiu) confirmed, and which suppliers and shop platform does it use? · _answered_
 - Q-008 · What are Unitel's real pricing rules (adaos, comision eMAG, rotunjire) and the import-anomaly thresholds?
 - Q-009 · What demand data does the eMAG Marketplace API give?
@@ -24,6 +24,7 @@
 - Q-013 · What happens to the parts of docs/BRIEF.md that docs/SCOPE.md does not name?
 - Q-014 · Which Definition of done and which twist apply to the adapted project? · _answered_
 - Q-015 · How does the import-anomaly alert appear, and what happens when there is no previous top? · _answered_
+- Q-016 · Which styling approach and which package manager does the app use? · _answered_
 
 ---
 
@@ -35,29 +36,42 @@
 - **Recorded as:** `docs/BRIEF.md` (source of requirements, never edited)
 
 ## Q-002 · Which stack (language, framework, styling, package manager) does the app use?
-- **Status:** open
+- **Status:** answered 2026-12-14
 - **Blocks:** AGENTS.md section 2, the install/build/run commands, the design token source
 - **Who answers:** the repo owner
+- **Answer:** Next.js + TypeScript, Drizzle ORM, PostgreSQL 16; a separate Node worker in the same repo. Styling and package manager not chosen yet: Q-016. Source: the repo owner, 2026-12-14.
+- **Recorded as:** D-013 (proposed)
+- **Confirmed:** 2026-12-14
 
 ## Q-003 · Which test runner and lint/type-check tools do we use?
-- **Status:** open
+- **Status:** answered 2026-12-14
 - **Blocks:** tests-first in `/build`; the Definition of done
 - **Who answers:** the repo owner
+- **Answer:** Vitest with a real PostgreSQL in Docker; Playwright for end-to-end tests; ESLint, Prettier and the TypeScript type-check. Source: the repo owner, 2026-12-14.
+- **Recorded as:** D-014 (proposed)
+- **Confirmed:** 2026-12-14
 
 ## Q-004 · How do we screenshot the app (light and dark)?
-- **Status:** open
+- **Status:** answered 2026-12-14
 - **Blocks:** step 5 of the UI procedure in `docs/design/DESIGN.md`
 - **Who answers:** the repo owner, once the stack is chosen (Q-002)
+- **Answer:** Playwright. Source: the repo owner, 2026-12-14.
+- **Recorded as:** D-014 (proposed)
+- **Confirmed:** 2026-12-14
 
 ## Q-005 · How is the app released and deployed, and does it have a remote?
 - **Status:** open
 - **Blocks:** AGENTS.md section 5
 - **Who answers:** the repo owner
+- **Confirmed:** 2026-12-14
 
 ## Q-006 · Is there a design board, Figma file or visual brief for the UI?
-- **Status:** open
+- **Status:** answered 2026-12-14
 - **Blocks:** design tokens in `docs/design/DESIGN.md`; the first screen mocks
 - **Who answers:** the repo owner
+- **Answer:** No external design (no board, no Figma file). The UI follows `docs/design/DESIGN.md`. Source: the repo owner, 2026-12-14.
+- **Recorded as:** `docs/design/DESIGN.md`
+- **Confirmed:** 2026-12-14
 
 ## Q-007 · Is the real client (an online shop in Sibiu) confirmed, and which suppliers and shop platform does it use?
 - **Status:** answered 2026-12-14
@@ -84,6 +98,7 @@
 - **Blocks:** both connectors; real fixtures; the import on the live server
 - **Who answers:** Unitel (credentials, NOD account), the repo owner (documentation)
 - **Unknown:** who gives the credentials and when; NOD API documentation, format and limits; whether eMAG has a test environment; whether we may store their data (catalog, prices) in our database and use it as seed. Credentials go only in the server environment, never in the repo.
+- **Confirmed:** 2026-12-14
 
 ## Q-011 · How is the weekly top built?
 - **Status:** open
@@ -91,6 +106,7 @@
 - **Who answers:** Unitel, in the interview
 - **Known:** products Unitel already sells and products the operator rejected recently are excluded; each product has a written reason; the same data always gives the same top (D-006).
 - **Unknown:** what makes a product recommended (demand, margin, stock, price against eMAG, other); how the criteria weigh against each other; what „rejected recently” means (how long); how many products exactly („about 5”); ties; what the reason shown per product must say; which day the weekly run happens and whether it can be started by hand.
+- **Confirmed:** 2026-12-14
 
 ## Q-012 · How is a NOD product matched to a product on eMAG?
 - **Status:** open
@@ -121,3 +137,11 @@
 - **Known:** on an anomaly the weekly top is not generated, the previous one is kept and an alert appears (the repo owner, 2026-12-14).
 - **Answer:** the alert is a banner on the main page and an entry in the run history, seen by owner (proprietar) and admin; the operator sees only that the top shown is the previous one. On the first run with no previous top, the page says there is no top yet and why the import was stopped, with no products shown. Source: the repo owner, 2026-12-14.
 - **Recorded as:** D-003 (proposed), `docs/SCOPE.md`
+
+## Q-016 · Which styling approach and which package manager does the app use?
+- **Status:** answered 2026-12-14
+- **Blocks:** the design token source in code (`docs/design/DESIGN.md`); the install command, the lock file and the CI cache
+- **Who answers:** the repo owner
+- **Known:** package manager npm; Node 22 LTS for the app, Docker and CI (the repo owner, 2026-12-14).
+- **Answer:** Tailwind CSS, as in the previous project; npm; Node 22 LTS. Source: the repo owner, 2026-12-14.
+- **Recorded as:** D-016 (proposed), `docs/design/DESIGN.md`

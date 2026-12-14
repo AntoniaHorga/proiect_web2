@@ -96,9 +96,9 @@ them; a ticket with UI has a design subtask instead (team addon).
 <!-- graffino-agentic:end -->
 
 ## Source
-- Design board: none yet (Q-006) (published from `mocks/`, never pulled)
+- Design board: none; no external design, the UI follows this file (Q-006). A board, if made, is published from `mocks/`, never pulled
 - Figma: none (regenerated on request)
-- Token source in code: not created yet (Q-002). Record the path here when it exists.
+- Token source in code: not created yet; it will be the Tailwind CSS theme (D-016). Record the path here when it exists.
 
 ## Tokens
 No tokens yet: the app has no styles. Fill these tables from the real token

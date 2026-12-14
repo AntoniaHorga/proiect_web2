@@ -18,7 +18,10 @@
 - D-009 · Prices are integers in bani; another currency only with a dated rate
 - D-010 · Large changes in the NOD purchase price raise an alert
 - D-011 · The Google Merchant feed is out of scope
-- D-012 · Role permissions: owner, operator, admin
+- D-013 · Stack: Next.js + TypeScript, Drizzle, PostgreSQL 16, a separate Node worker
+- D-014 · Checks: Vitest on real PostgreSQL, Playwright, ESLint, Prettier, type-check
+- D-015 · Role permissions: owner, operator, admin; /health is public
+- D-016 · Styling: Tailwind CSS · _proposed_
 
 ---
 
@@ -93,6 +96,7 @@
 - **Rejected:** reading the whole catalog into one list, then saving it.
 - **Evidence:** `docs/SCOPE.md`; Q-013
 - **Source:** user, 2026-12-14 (answers to Q-013)
+- **Confirmed:** 2026-12-14
 
 ## D-009 · Prices are integers in bani; another currency only with a dated rate
 - **Status:** approved
@@ -120,12 +124,42 @@
 - **Rejected:** keeping the Google Merchant feed alone.
 - **Evidence:** `docs/SCOPE.md`; Q-013
 - **Source:** user, 2026-12-14 (answers to Q-013)
+- **Confirmed:** 2026-12-14
 
-## D-012 · Role permissions: owner, operator, admin
+## D-013 · Stack: Next.js + TypeScript, Drizzle, PostgreSQL 16, a separate Node worker
 - **Status:** approved
 - **Date:** 2026-12-14
-- **Rule:** The owner (proprietar) edits the price rules. The operator confirms manufacturer-code matches and rejects products. The admin manages the accounts and sees everything. Permissions are checked on the server for each route. Who sees the anomaly alert: D-003.
-- **Why:** The course asks for at least 2 roles with different permissions, checked on the server; these are the BRIEF roles, with what each does in the new scope.
-- **Rejected:** a single admin account; roles checked only in the UI.
-- **Evidence:** `docs/SCOPE.md`; Q-013
-- **Source:** user, 2026-12-14 (answers to Q-013)
+- **Rule:** The web app and its API are Next.js in TypeScript. The database is PostgreSQL 16, reached through Drizzle ORM with versioned migrations. The weekly import and the top run in a separate Node worker (TypeScript) in the same repo, sharing the domain code with the web app. Locally, everything runs with `docker compose up`.
+- **Why:** The weekly job must run on the server, not in a web request (Lab 2: jobs run in production). One language and one repo keep the pure functions (price, score) shared between the web app and the worker. The course asks for a relational database, versioned migrations and Docker Compose.
+- **Rejected:** running the weekly job inside a Next.js request or a serverless cron; a second language for the worker.
+- **Evidence:** Q-002
+- **Source:** user, 2026-12-14
+- **Confirmed:** 2026-12-14
+
+## D-014 · Checks: Vitest on real PostgreSQL, Playwright, ESLint, Prettier, type-check
+- **Status:** approved
+- **Date:** 2026-12-14
+- **Rule:** Unit and integration tests run with Vitest; tests that touch the database use a real PostgreSQL in Docker, never a mock of it. End-to-end tests and the light/dark screenshots use Playwright. ESLint, Prettier and the TypeScript type-check must pass. CI runs the same checks plus `python3 docs/agents/tools/ledger-lint.py`.
+- **Why:** The course counts only tests that exercise the app's own code, and asks that concurrency and state be tested on the real database, in CI.
+- **Rejected:** an in-memory or mocked database in tests; tests that run only locally.
+- **Evidence:** Q-003, Q-004
+- **Source:** user, 2026-12-14
+- **Confirmed:** 2026-12-14
+
+## D-015 · Role permissions: owner, operator, admin; /health is public
+- **Status:** approved
+- **Date:** 2026-12-14
+- **Rule:** The owner (proprietar) edits the price rules. The operator confirms manufacturer-code matches and rejects products. The admin manages the accounts and sees everything. Permissions are checked on the server for each protected route. `/health` is public and returns no data. Who sees the anomaly alert: D-003.
+- **Why:** D-012, with one change: `/health` must answer without a login (monitoring, smoke test). It returns only the status of the app and the database.
+- **Rejected:** a single admin account; roles checked only in the UI; `/health` behind a login.
+- **Evidence:** `docs/SCOPE.md`; Q-013; plan „Scheletul aplicației, /health și CI” (2026-12-14)
+- **Source:** user, 2026-12-14
+
+## D-016 · Styling: Tailwind CSS
+- **Status:** proposed
+- **Date:** 2026-12-14
+- **Rule:** The UI is styled with Tailwind CSS. Its theme holds the tokens from `docs/design/DESIGN.md`; no color, size or font outside them.
+- **Why:** The repo owner's answer to Q-016: Tailwind CSS, as in the previous project.
+- **Rejected:** plain CSS / CSS modules.
+- **Evidence:** Q-016
+- **Source:** user, 2026-12-14
