@@ -3,3 +3,5 @@
 !.claude/skills/
 !.claude/agents/
 .claude/worktrees/
+docs/course/
+docs/evidence/*.png

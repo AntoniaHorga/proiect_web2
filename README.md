@@ -1,14 +1,23 @@
-# proiect_web2 — Agregator de feed-uri de furnizori (P51)
+# proiect_web2 — Recomandări săptămânale NOD pentru eMAG (P51 adaptat)
 
-Aplicația importă periodic cataloagele a cel puțin doi furnizori reali (XML, CSV sau API,
-fiecare cu altă structură) și le normalizează într-un catalog unic. Unește duplicatele
-după EAN, aplică reguli de preț și marjă, apoi exportă către magazinul online
-(WooCommerce / Shopify / Google Merchant) doar diferențele, cu un raport per rulare.
-Un feed anormal (de exemplu 10 produse în loc de 10.000) oprește exportul.
+Aplicație pentru Unitel Sibiu. O dată pe săptămână, aplicația:
 
-Cerințele complete sunt în fișa proiectului: [docs/BRIEF.md](docs/BRIEF.md).
+1. preia prin API catalogul furnizorului NOD: produs, EAN, stoc, preț de achiziție;
+2. îl compară, prin API-ul eMAG Marketplace, cu cererea de pe eMAG și cu ce vinde deja Unitel;
+3. calculează prețul de vânzare și marja după regulile Unitel: adaos, comision eMAG, rotunjire;
+4. afișează un top de aproximativ 5 produse recomandate, fiecare cu motivul.
+
+Un import NOD anormal (de exemplu 10 produse în loc de 10.000) este detectat și nu scoate
+produse din stoc.
+
+## Scope
+
+- Scope-ul valabil: [docs/SCOPE.md](docs/SCOPE.md) (decizia D-001). Are prioritate față de fișa originală.
+- Fișa originală a proiectului P51: [docs/BRIEF.md](docs/BRIEF.md).
+- Aprobarea adaptării: [docs/evidence/aprobare-profesor.md](docs/evidence/aprobare-profesor.md).
+- Ce nu știm încă: [docs/agents/OPEN-QUESTIONS.md](docs/agents/OPEN-QUESTIONS.md).
 
 ## Stare
 
-Proiectul este la început: încă nu există cod. Clientul real (magazinul online)
-este în curs de confirmare.
+Proiectul este la început: încă nu există cod. Regulile de preț, datele de cerere de pe eMAG
+și accesul la API-uri sunt încă întrebări deschise (Q-008 – Q-012).

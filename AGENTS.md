@@ -8,7 +8,7 @@ non-fast-forward or on uncommitted changes you did not make.
 
 **Always load** (indexes; open the entry, or its topic file, before you rely on it):
 `docs/agents/DECISIONS.md`, `docs/agents/PATTERNS.md`,
-`docs/agents/CONTRACTS.md`, `docs/agents/OPEN-QUESTIONS.md`, `CONTEXT.md`.
+`docs/agents/CONTRACTS.md`, `docs/agents/OPEN-QUESTIONS.md`, `CONTEXT.md`, `docs/SCOPE.md`.
 
 **Load on demand:**
 
@@ -18,6 +18,7 @@ non-fast-forward or on uncommitted changes you did not make.
 | Structural work | `docs/agents/ARCHITECTURE.md` |
 | Old code or a past decision needs explaining | `docs/agents/DECISIONS-SUPERSEDED.md`, `PATTERNS-SUPERSEDED.md` (never obeyed) |
 | UI work | `docs/design/DESIGN.md`, `docs/design/registry.yaml` |
+| Course rules: common technical requirements, fixed-name deliverables, gates, security checklist | `docs/course/README.md`, then the file it points to |
 
 **Flow:** a change to more than a few lines, or one with a design choice, starts with
 `/plan`. The approved plan runs with `/build`. Small fixes go straight to build, with
@@ -77,9 +78,15 @@ without new evidence. A rejected proposal is added there with the reason.
 <!-- graffino-agentic:end -->
 
 ## 1. What this repo is
-A web app that aggregates supplier feeds for a small online shop (project P51).
-The requirements are in `docs/BRIEF.md`: never edit it; it is the source.
-The real client is not confirmed yet (Q-007). There is no code yet.
+Project P51, adapted for the client Unitel Sibiu (Q-007, D-001): once a week the app
+reads the NOD catalog, compares it with eMAG Marketplace and shows a top of recommended
+products, each with its reason. There is no code yet.
+
+- **Scope:** `docs/SCOPE.md` is the valid scope and wins over `docs/BRIEF.md`.
+- **Original sheet:** `docs/BRIEF.md`. Never edit it.
+- **Course rules:** `docs/course/` (how the project is graded). Local only and ignored by
+  git: never commit, quote or publish it. Order when sources disagree: the professor's
+  approval in `docs/evidence/` and `docs/SCOPE.md`, then Lab 2, the catalog, Lab 1.
 
 ## 2. Stack and commands
 Stack not chosen yet (Q-002). Fill this section when the first code lands.
@@ -97,7 +104,10 @@ python3 docs/agents/tools/ledger-lint.py
 - `.claude/` — the `/plan` and `/build` skills and the planner and builder agents.
 
 ## 4. Rules for this repo
-- No repo-specific mechanics yet. Add them here as the code grows.
+- Course deliverables have fixed names: `README.md`, `SUBMISSION.md`, `AI_LOG.md`,
+  `INTERVIEW.md` in the root, `docs/REQUIREMENTS.md`. Never rename them.
+- The agent never writes the interview answers, the client's data, `AI_LOG.md`,
+  `RESPONSE.md` or an OK row in `SUBMISSION.md` without proof (`docs/course/`, Lab 2).
 
 ## 5. Release
 Not defined yet (Q-005). Nothing is pushed, tagged or deployed without the user's go.
