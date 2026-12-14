@@ -22,8 +22,11 @@ _Avoid_: eMAG (singur, când e vorba de platforma de vânzare), magazinul
 **produs NOD** (substantiv) — un produs din catalogul NOD: nume, EAN, stoc, preț de achiziție. Are istoric de preț și stoc.
 _Avoid_: ofertă, articol
 
-**EAN** (substantiv) — codul standard al produsului (European Article Number). Dacă e cheia de potrivire cu eMAG: Q-012.
+**EAN** (substantiv) — codul standard al produsului (European Article Number). Prima cheie de potrivire cu eMAG și cu produsele Unitel (D-005).
 _Avoid_: cod de bare, SKU (SKU este codul intern al unui furnizor sau magazin, nu EAN)
+
+**cod de producător** (substantiv) — codul dat produsului de producătorul lui. A doua cheie de potrivire, după EAN; o potrivire după cod e confirmată manual (D-005).
+_Avoid_: cod NOD, model
 
 **cerere** (substantiv) — cât de căutat sau vândut e un produs pe eMAG. Ce date o măsoară: Q-009.
 _Avoid_: popularitate, trafic
@@ -40,7 +43,7 @@ _Avoid_: rotunjire matematică
 **marjă** (substantiv) — ce rămâne Unitel din prețul de vânzare, calculată după regulile Unitel (adaos, comision eMAG, rotunjire). Formula exactă: Q-008.
 _Avoid_: adaos (nu sunt sinonime până răspunde Q-008), profit
 
-**anomalie de import** (substantiv) — un import NOD anormal (de exemplu 10 produse în loc de 10.000). Când e detectat, topul săptămânii nu se generează, se păstrează cel anterior și apare o alertă. Pragurile: Q-008. Alerta: Q-015.
+**anomalie de import** (substantiv) — un catalog NOD anormal (de exemplu 10 produse în loc de 10.000 sau prețuri zero). Când e detectat, topul săptămânii nu se generează, se păstrează cel anterior și apare o alertă pentru proprietar și admin (D-003). Pragurile: Q-008.
 _Avoid_: feed corupt, eroare de import
 
 **top săptămânal** (substantiv) — lista de aproximativ 5 produse NOD recomandate în săptămâna respectivă, fiecare cu motivul. Cum se construiește: Q-011.

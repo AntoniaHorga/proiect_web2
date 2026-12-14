@@ -22,8 +22,8 @@
 - Q-011 · How is the weekly top built?
 - Q-012 · How is a NOD product matched to a product on eMAG?
 - Q-013 · What happens to the parts of docs/BRIEF.md that docs/SCOPE.md does not name?
-- Q-014 · Which Definition of done and which twist apply to the adapted project?
-- Q-015 · How does the import-anomaly alert appear, and what happens when there is no previous top?
+- Q-014 · Which Definition of done and which twist apply to the adapted project? · _answered_
+- Q-015 · How does the import-anomaly alert appear, and what happens when there is no previous top? · _answered_
 
 ---
 
@@ -70,8 +70,8 @@
 - **Status:** open
 - **Blocks:** the price function and its tests; anomaly detection; the exact meaning of „marjă”, „adaos” and „rotunjire comercială” in CONTEXT.md
 - **Who answers:** Unitel, in the interview
-- **Known:** the sale price and the margin follow Unitel's rules: adaos, comision eMAG, rotunjire (the repo owner, 2026-12-14).
-- **Unknown:** the values; what each rule depends on (category, price range, product); the order of the rules and which one wins in a conflict; whether the margin is computed before or after the eMAG commission and with or without VAT; the rounding ending and direction; any other rule (minimum price, promotions); the thresholds that make a NOD import an anomaly.
+- **Known:** the rules are adaos by category or by price range, minimum price, eMAG commission and rounding, applied in one order in a pure function (D-004). A catalog with far fewer products or with zero prices is an anomaly (D-003).
+- **Unknown:** the values; the order of the rules; whether the margin is computed before or after the eMAG commission and with or without VAT; the rounding ending and direction; any other rule (promotions); the exact thresholds that make a NOD catalog an anomaly.
 
 ## Q-009 · What demand data does the eMAG Marketplace API give?
 - **Status:** open
@@ -89,30 +89,35 @@
 - **Status:** open
 - **Blocks:** the score function, its tests, the top screen
 - **Who answers:** Unitel, in the interview
-- **Unknown:** what makes a product recommended (demand, margin, stock, price against eMAG, other); how the criteria weigh against each other; whether products Unitel already sells are excluded or compared; how many products exactly („about 5”); ties; what the reason shown per product must say; which day the weekly run happens and whether it can be started by hand.
+- **Known:** products Unitel already sells and products the operator rejected recently are excluded; each product has a written reason; the same data always gives the same top (D-006).
+- **Unknown:** what makes a product recommended (demand, margin, stock, price against eMAG, other); how the criteria weigh against each other; what „rejected recently” means (how long); how many products exactly („about 5”); ties; what the reason shown per product must say; which day the weekly run happens and whether it can be started by hand.
 
 ## Q-012 · How is a NOD product matched to a product on eMAG?
 - **Status:** open
 - **Blocks:** the comparison with eMAG; the score (Q-011)
 - **Who answers:** the repo owner, from real NOD and eMAG data (needs Q-010)
-- **Unknown:** the key (EAN, part number, name); what happens when the EAN is missing or matches several products.
+- **Known:** first by EAN, then by manufacturer code with manual confirmation; never by name (D-005).
+- **Unknown:** which field holds the EAN and the manufacturer code in NOD and in eMAG; what happens when one EAN matches several products; which role confirms a match (Q-013).
 
 ## Q-013 · What happens to the parts of docs/BRIEF.md that docs/SCOPE.md does not name?
 - **Status:** open
 - **Blocks:** the matching parts of the plan; docs/REQUIREMENTS.md
 - **Who answers:** the repo owner
-- **Known:** an import anomaly stops the weekly top: it is not generated, the previous one is kept and an alert appears (the repo owner, 2026-12-14; recorded in `docs/SCOPE.md`).
-- **Unknown:** category mapping supplier → shop; exclusion rules (brands, words, price under a threshold) and quality rules (no image); name/model matching with manual confirmation; streaming import of large files; prices stored as integers (bani) and currency conversion with a dated rate; alerts on large changes (purchase price up 30%); the Google Merchant feed; what each role (operator, proprietar, admin) may do.
+- **Known:** an import anomaly stops the weekly top (D-003). Name/model matching: replaced by EAN, then manufacturer code with manual confirmation (D-005). The import runs in batch with its duration measured (D-002). Roles, in part: the operator rejects products (D-006); owner and admin see the anomaly alert, the operator does not (D-003).
+- **Unknown:** category mapping supplier → shop; other exclusion rules (brands, words, price under a threshold) and quality rules (no image); streaming import (the batch import is decided); prices stored as integers (bani) and currency conversion with a dated rate; alerts on large changes (purchase price up 30%); the Google Merchant feed; the rest of each role's permissions (who edits the price rules, who confirms a manufacturer-code match).
 
 ## Q-014 · Which Definition of done and which twist apply to the adapted project?
-- **Status:** open
+- **Status:** answered 2026-12-14
 - **Blocks:** SUBMISSION.md self-check; docs/REQUIREMENTS.md
 - **Who answers:** the repo owner, with the professor if needed
 - **Unknown:** the DoD in `docs/BRIEF.md` asks for 2 suppliers, a differential export that reached the shop and the owner's check of 10 prices. Which items stay, which are replaced, and what the twist is now.
+- **Answer:** the twist and the DoD in `docs/SCOPE.md`, approved by the professor on 2026-12-14 („all good”, `docs/evidence/aprobare-profesor.md`).
+- **Recorded as:** D-002 (proposed), `docs/SCOPE.md`
 
 ## Q-015 · How does the import-anomaly alert appear, and what happens when there is no previous top?
-- **Status:** open
+- **Status:** answered 2026-12-14
 - **Blocks:** the anomaly alert; the first weekly run
 - **Who answers:** the repo owner
 - **Known:** on an anomaly the weekly top is not generated, the previous one is kept and an alert appears (the repo owner, 2026-12-14).
-- **Unknown:** where the alert appears (in the app, by email, other) and which roles see it; what the top screen shows when the anomaly happens on the first run and there is no previous top.
+- **Answer:** the alert is a banner on the main page and an entry in the run history, seen by owner (proprietar) and admin; the operator sees only that the top shown is the previous one. On the first run with no previous top, the page says there is no top yet and why the import was stopped, with no products shown. Source: the repo owner, 2026-12-14.
+- **Recorded as:** D-003 (proposed), `docs/SCOPE.md`
