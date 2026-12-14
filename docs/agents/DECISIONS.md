@@ -8,11 +8,17 @@
 
 ## Index
 - D-001 · P51 adapted to the client Unitel Sibiu: one supplier (NOD), scope in docs/SCOPE.md
-- D-002 · The twist and the Definition of done are the ones in docs/SCOPE.md · _proposed_
-- D-003 · An abnormal NOD catalog stops the weekly top · _proposed_
-- D-004 · The sale price is a pure function that applies Unitel's rules in a fixed order · _proposed_
-- D-005 · Products are matched by EAN, then by manufacturer code with manual confirmation · _proposed_
-- D-006 · The weekly top excludes known products, explains each one and is reproducible · _proposed_
+- D-002 · The twist and the Definition of done are the ones in docs/SCOPE.md
+- D-003 · An abnormal NOD catalog stops the weekly top
+- D-004 · The sale price is a pure function that applies Unitel's rules in a fixed order
+- D-005 · Products are matched by EAN, then by manufacturer code with manual confirmation
+- D-006 · The weekly top excludes known products, explains each one and is reproducible
+- D-007 · A product without an image is not recommended
+- D-008 · The NOD import is processed in chunks, never the whole catalog in memory
+- D-009 · Prices are integers in bani; another currency only with a dated rate
+- D-010 · Large changes in the NOD purchase price raise an alert
+- D-011 · The Google Merchant feed is out of scope
+- D-012 · Role permissions: owner, operator, admin
 
 ---
 
@@ -26,7 +32,7 @@
 - **Source:** user, 2026-12-14
 
 ## D-002 · The twist and the Definition of done are the ones in docs/SCOPE.md
-- **Status:** proposed
+- **Status:** approved
 - **Date:** 2026-12-14
 - **Rule:** The twist and the Definition of done of the project are the sections „Twist” and „Definition of Done” in `docs/SCOPE.md`. They replace the twist and the DoD in `docs/BRIEF.md`; SUBMISSION.md and docs/REQUIREMENTS.md are built from them.
 - **Why:** The BRIEF twist and DoD need two suppliers and an export, which D-001 removed. The professor approved the adapted ones on 2026-12-14: „all good”.
@@ -35,7 +41,7 @@
 - **Source:** user, 2026-12-14
 
 ## D-003 · An abnormal NOD catalog stops the weekly top
-- **Status:** proposed
+- **Status:** approved
 - **Date:** 2026-12-14
 - **Rule:** When the NOD catalog is abnormal (for example 10 products instead of 10,000, or zero prices), the weekly top is not generated and the previous one stays shown. Owner (proprietar) and admin see an alert as a banner on the main page and in the run history; the operator sees only that the top shown is the previous one. On the first run, with no previous top, the page says there is no top yet and why the import was stopped, and shows no products. Thresholds: Q-008.
 - **Why:** A bad supplier catalog must not produce wrong recommendations. Twist approved by the professor; the alert and the first run are the repo owner's answer to Q-015.
@@ -44,7 +50,7 @@
 - **Source:** user, 2026-12-14
 
 ## D-004 · The sale price is a pure function that applies Unitel's rules in a fixed order
-- **Status:** proposed
+- **Status:** approved
 - **Date:** 2026-12-14
 - **Rule:** The sale price and margin come from one pure function (no database, no network, no clock) that applies Unitel's rules (adaos by category or by price range, minimum price, eMAG commission, rounding) in one explicit order; a conflict between rules is settled by that order. The function returns the explanation of each step with the result. Values and order: Q-008.
 - **Why:** Twist and DoD item 3 (at least 8 tests on Unitel's real rules, conflicts included). A pure function is testable and explainable per product.
@@ -53,7 +59,7 @@
 - **Source:** user, 2026-12-14
 
 ## D-005 · Products are matched by EAN, then by manufacturer code with manual confirmation
-- **Status:** proposed
+- **Status:** approved
 - **Date:** 2026-12-14
 - **Rule:** A NOD product is matched to eMAG and to Unitel's products first by EAN. Without an EAN match, a match by manufacturer code is only a suggestion until it is confirmed by hand. Products are never matched by similar names: „X200” is never joined with „X200 Pro”. The fields used on each side: Q-012.
 - **Why:** Twist and DoD item 2, approved by the professor. A wrong match gives a wrong price comparison and a wrong recommendation.
@@ -62,10 +68,64 @@
 - **Source:** user, 2026-12-14
 
 ## D-006 · The weekly top excludes known products, explains each one and is reproducible
-- **Status:** proposed
+- **Status:** approved
 - **Date:** 2026-12-14
 - **Rule:** The weekly top never includes a product Unitel already sells or one the operator rejected recently. Each recommended product has its reason written out. The same input data always gives the same top, in the same order. The score, what „recently” means and the tie-break: Q-011.
 - **Why:** Twist and DoD item 5, approved by the professor. A reproducible top can be tested and checked by the client (DoD item 6).
 - **Rejected:** a top that changes between runs on the same data; recommendations without a reason.
 - **Evidence:** `docs/evidence/aprobare-profesor.md` (approval 2); `docs/SCOPE.md`
 - **Source:** user, 2026-12-14
+
+## D-007 · A product without an image is not recommended
+- **Status:** approved
+- **Date:** 2026-12-14
+- **Rule:** A NOD product with no image never enters the weekly top. This is the default until the interview with Unitel; category mapping and the other exclusion rules stay open (Q-013).
+- **Why:** A product without an image cannot be listed well on eMAG; the BRIEF already had „fără imagine → nu se publică”.
+- **Rejected:** recommending it and letting the operator reject it by hand.
+- **Evidence:** `docs/SCOPE.md`; Q-013
+- **Source:** user, 2026-12-14 (answers to Q-013)
+
+## D-008 · The NOD import is processed in chunks, never the whole catalog in memory
+- **Status:** approved
+- **Date:** 2026-12-14
+- **Rule:** The NOD catalog is read and saved in chunks (API pages or batches). The import never holds the whole catalog in memory. The duration of each import is measured (D-002).
+- **Why:** The catalog has thousands of products (the twist speaks of 10,000); the BRIEF asked for an import that does not load the whole file in memory.
+- **Rejected:** reading the whole catalog into one list, then saving it.
+- **Evidence:** `docs/SCOPE.md`; Q-013
+- **Source:** user, 2026-12-14 (answers to Q-013)
+
+## D-009 · Prices are integers in bani; another currency only with a dated rate
+- **Status:** approved
+- **Date:** 2026-12-14
+- **Rule:** Every price (purchase, sale, commission amounts) is stored and computed as an integer number of bani. A price in another currency is converted only with an exchange rate that has a date, and the rate used is kept with the result. NOD's currency: Q-008.
+- **Why:** Floating-point money gives rounding errors that break the price tests and the explanation per product.
+- **Rejected:** decimal or float prices; conversion with an undated rate.
+- **Evidence:** `docs/SCOPE.md`; Q-013
+- **Source:** user, 2026-12-14 (answers to Q-013)
+
+## D-010 · Large changes in the NOD purchase price raise an alert
+- **Status:** approved
+- **Date:** 2026-12-14
+- **Rule:** When a product's purchase price changes by more than a threshold between two imports, the app raises an alert. The threshold: Q-008.
+- **Why:** Kept from the BRIEF (price and stock history, alerts on large changes).
+- **Rejected:** dropping the alerts.
+- **Evidence:** `docs/SCOPE.md`; Q-013
+- **Source:** user, 2026-12-14 (answers to Q-013)
+
+## D-011 · The Google Merchant feed is out of scope
+- **Status:** approved
+- **Date:** 2026-12-14
+- **Rule:** The app produces no Google Merchant feed and no other export.
+- **Why:** The export was removed with D-001; the Google Merchant feed was part of it in the BRIEF.
+- **Rejected:** keeping the Google Merchant feed alone.
+- **Evidence:** `docs/SCOPE.md`; Q-013
+- **Source:** user, 2026-12-14 (answers to Q-013)
+
+## D-012 · Role permissions: owner, operator, admin
+- **Status:** approved
+- **Date:** 2026-12-14
+- **Rule:** The owner (proprietar) edits the price rules. The operator confirms manufacturer-code matches and rejects products. The admin manages the accounts and sees everything. Permissions are checked on the server for each route. Who sees the anomaly alert: D-003.
+- **Why:** The course asks for at least 2 roles with different permissions, checked on the server; these are the BRIEF roles, with what each does in the new scope.
+- **Rejected:** a single admin account; roles checked only in the UI.
+- **Evidence:** `docs/SCOPE.md`; Q-013
+- **Source:** user, 2026-12-14 (answers to Q-013)

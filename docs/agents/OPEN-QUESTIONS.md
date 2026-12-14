@@ -71,7 +71,7 @@
 - **Blocks:** the price function and its tests; anomaly detection; the exact meaning of „marjă”, „adaos” and „rotunjire comercială” in CONTEXT.md
 - **Who answers:** Unitel, in the interview
 - **Known:** the rules are adaos by category or by price range, minimum price, eMAG commission and rounding, applied in one order in a pure function (D-004). A catalog with far fewer products or with zero prices is an anomaly (D-003).
-- **Unknown:** the values; the order of the rules; whether the margin is computed before or after the eMAG commission and with or without VAT; the rounding ending and direction; any other rule (promotions); the exact thresholds that make a NOD catalog an anomaly.
+- **Unknown:** the values; the order of the rules; whether the margin is computed before or after the eMAG commission and with or without VAT; the rounding ending and direction; any other rule (promotions); the exact thresholds that make a NOD catalog an anomaly; the currency of NOD prices (D-009); the threshold for an alert on a large purchase-price change (D-010).
 
 ## Q-009 · What demand data does the eMAG Marketplace API give?
 - **Status:** open
@@ -96,15 +96,15 @@
 - **Status:** open
 - **Blocks:** the comparison with eMAG; the score (Q-011)
 - **Who answers:** the repo owner, from real NOD and eMAG data (needs Q-010)
-- **Known:** first by EAN, then by manufacturer code with manual confirmation; never by name (D-005).
-- **Unknown:** which field holds the EAN and the manufacturer code in NOD and in eMAG; what happens when one EAN matches several products; which role confirms a match (Q-013).
+- **Known:** first by EAN, then by manufacturer code with manual confirmation; never by name (D-005). The operator confirms a manufacturer-code match (D-012).
+- **Unknown:** which field holds the EAN and the manufacturer code in NOD and in eMAG; what happens when one EAN matches several products.
 
 ## Q-013 · What happens to the parts of docs/BRIEF.md that docs/SCOPE.md does not name?
 - **Status:** open
-- **Blocks:** the matching parts of the plan; docs/REQUIREMENTS.md
-- **Who answers:** the repo owner
-- **Known:** an import anomaly stops the weekly top (D-003). Name/model matching: replaced by EAN, then manufacturer code with manual confirmation (D-005). The import runs in batch with its duration measured (D-002). Roles, in part: the operator rejects products (D-006); owner and admin see the anomaly alert, the operator does not (D-003).
-- **Unknown:** category mapping supplier → shop; other exclusion rules (brands, words, price under a threshold) and quality rules (no image); streaming import (the batch import is decided); prices stored as integers (bani) and currency conversion with a dated rate; alerts on large changes (purchase price up 30%); the Google Merchant feed; the rest of each role's permissions (who edits the price rules, who confirms a manufacturer-code match).
+- **Blocks:** category mapping; the exclusion rules
+- **Who answers:** Unitel, in the interview
+- **Known:** anomaly (D-003); matching (D-005); a product without an image is not recommended, by default until the interview (D-007); import in chunks (D-008); prices in bani, other currencies only with a dated rate (D-009); alerts on large purchase-price changes (D-010); no Google Merchant feed (D-011); role permissions (D-012). Answers from the repo owner, 2026-12-14.
+- **Unknown:** category mapping NOD → Unitel or eMAG; the other exclusion rules (brands, words, price under a threshold); whether the „no image” default stays after the interview. NOD's currency and the price-change alert threshold moved to Q-008.
 
 ## Q-014 · Which Definition of done and which twist apply to the adapted project?
 - **Status:** answered 2026-12-14
