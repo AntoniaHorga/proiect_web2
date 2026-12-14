@@ -40,7 +40,7 @@ _Avoid_: rotunjire matematică
 **marjă** (substantiv) — ce rămâne Unitel din prețul de vânzare, calculată după regulile Unitel (adaos, comision eMAG, rotunjire). Formula exactă: Q-008.
 _Avoid_: adaos (nu sunt sinonime până răspunde Q-008), profit
 
-**anomalie de import** (substantiv) — un import NOD care se abate brusc de la rulările anterioare (de exemplu 10 produse în loc de 10.000). Produsele lipsă nu se scot din stoc. Pragurile: Q-008. Ce oprește: Q-013.
+**anomalie de import** (substantiv) — un import NOD anormal (de exemplu 10 produse în loc de 10.000). Când e detectat, topul săptămânii nu se generează, se păstrează cel anterior și apare o alertă. Pragurile: Q-008. Alerta: Q-015.
 _Avoid_: feed corupt, eroare de import
 
 **top săptămânal** (substantiv) — lista de aproximativ 5 produse NOD recomandate în săptămâna respectivă, fiecare cu motivul. Cum se construiește: Q-011.

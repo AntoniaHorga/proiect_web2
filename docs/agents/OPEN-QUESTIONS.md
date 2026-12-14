@@ -23,6 +23,7 @@
 - Q-012 · How is a NOD product matched to a product on eMAG?
 - Q-013 · What happens to the parts of docs/BRIEF.md that docs/SCOPE.md does not name?
 - Q-014 · Which Definition of done and which twist apply to the adapted project?
+- Q-015 · How does the import-anomaly alert appear, and what happens when there is no previous top?
 
 ---
 
@@ -100,10 +101,18 @@
 - **Status:** open
 - **Blocks:** the matching parts of the plan; docs/REQUIREMENTS.md
 - **Who answers:** the repo owner
-- **Unknown:** category mapping supplier → shop; exclusion rules (brands, words, price under a threshold) and quality rules (no image); name/model matching with manual confirmation; streaming import of large files; prices stored as integers (bani) and currency conversion with a dated rate; alerts on large changes (purchase price up 30%); the Google Merchant feed; what an import anomaly stops now that there is no export; what each role (operator, proprietar, admin) may do.
+- **Known:** an import anomaly stops the weekly top: it is not generated, the previous one is kept and an alert appears (the repo owner, 2026-12-14; recorded in `docs/SCOPE.md`).
+- **Unknown:** category mapping supplier → shop; exclusion rules (brands, words, price under a threshold) and quality rules (no image); name/model matching with manual confirmation; streaming import of large files; prices stored as integers (bani) and currency conversion with a dated rate; alerts on large changes (purchase price up 30%); the Google Merchant feed; what each role (operator, proprietar, admin) may do.
 
 ## Q-014 · Which Definition of done and which twist apply to the adapted project?
 - **Status:** open
 - **Blocks:** SUBMISSION.md self-check; docs/REQUIREMENTS.md
 - **Who answers:** the repo owner, with the professor if needed
 - **Unknown:** the DoD in `docs/BRIEF.md` asks for 2 suppliers, a differential export that reached the shop and the owner's check of 10 prices. Which items stay, which are replaced, and what the twist is now.
+
+## Q-015 · How does the import-anomaly alert appear, and what happens when there is no previous top?
+- **Status:** open
+- **Blocks:** the anomaly alert; the first weekly run
+- **Who answers:** the repo owner
+- **Known:** on an anomaly the weekly top is not generated, the previous one is kept and an alert appears (the repo owner, 2026-12-14).
+- **Unknown:** where the alert appears (in the app, by email, other) and which roles see it; what the top screen shows when the anomaly happens on the first run and there is no previous top.

@@ -22,7 +22,7 @@ O dată pe săptămână, aplicația:
 | Cerința | Cum se aplică aici | Ce lipsește |
 |---|---|---|
 | Calculul de preț e o funcție pură, cu reguli aplicate într-o ordine și cu conflicte între reguli | Regulile sunt ale Unitel: adaos, comision eMAG, rotunjire. Rezultatul: prețul de vânzare și marja | Valorile, ordinea, conflictele: Q-008 |
-| Detectarea anomaliilor de import | Un import NOD care se abate brusc de la rulările anterioare (BRIEF: 10 produse în loc de 10.000) e detectat; produsele lipsă nu se scot din stoc | Pragurile: Q-008. Ce oprește anomalia acum că nu mai există export: Q-013 |
+| Detectarea anomaliilor de import | Un import NOD anormal (de exemplu 10 produse în loc de 10.000) este detectat: topul săptămânii nu se generează, se păstrează cel anterior și apare o alertă | Pragurile: Q-008. Alerta și prima rulare: Q-015 |
 | Import în batch, idempotent | Importul săptămânal NOD, rulat de două ori pe aceleași date, nu schimbă nimic a doua oară | Streaming-ul depinde de formatul API-ului NOD: Q-010, Q-013 |
 | Istoric de prețuri și stoc | Per produs NOD, la fiecare import | Alertele la schimbări mari: Q-013 |
 | Explicație per produs | Pentru preț (ca în BRIEF: „prețul e X pentru că: …”) și pentru recomandare (motivul din top) | Ce trebuie să spună motivul: Q-011 |
@@ -55,5 +55,6 @@ Ce depinde de o întrebare deschisă nu se construiește până nu are răspuns.
 | Q-012 | Cum se potrivește un produs NOD cu unul de pe eMAG |
 | Q-013 | Ce se întâmplă cu restul cerințelor din BRIEF.md, nenumite aici |
 | Q-014 | Ce Definition of Done și ce twist se aplică proiectului adaptat |
+| Q-015 | Cum apare alerta de anomalie și ce se întâmplă când nu există un top anterior |
 
 Cerințele tehnice comune și livrabilele cursului (`docs/course/`) rămân valabile.

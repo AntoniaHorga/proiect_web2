@@ -7,8 +7,8 @@ Aplicație pentru Unitel Sibiu. O dată pe săptămână, aplicația:
 3. calculează prețul de vânzare și marja după regulile Unitel: adaos, comision eMAG, rotunjire;
 4. afișează un top de aproximativ 5 produse recomandate, fiecare cu motivul.
 
-Un import NOD anormal (de exemplu 10 produse în loc de 10.000) este detectat și nu scoate
-produse din stoc.
+Un import NOD anormal (de exemplu 10 produse în loc de 10.000) este detectat: topul
+săptămânii nu se generează, se păstrează cel anterior și apare o alertă.
 
 ## Scope
 
