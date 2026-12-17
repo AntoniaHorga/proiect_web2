@@ -21,7 +21,7 @@
 - D-013 · Stack: Next.js + TypeScript, Drizzle, PostgreSQL 16, a separate Node worker
 - D-014 · Checks: Vitest on real PostgreSQL, Playwright, ESLint, Prettier, type-check
 - D-015 · Role permissions: owner, operator, admin; /health is public
-- D-016 · Styling: Tailwind CSS · _proposed_
+- D-016 · Styling: Tailwind CSS
 
 ---
 
@@ -156,7 +156,7 @@
 - **Source:** user, 2026-12-14
 
 ## D-016 · Styling: Tailwind CSS
-- **Status:** proposed
+- **Status:** approved
 - **Date:** 2026-12-14
 - **Rule:** The UI is styled with Tailwind CSS. Its theme holds the tokens from `docs/design/DESIGN.md`; no color, size or font outside them.
 - **Why:** The repo owner's answer to Q-016: Tailwind CSS, as in the previous project.

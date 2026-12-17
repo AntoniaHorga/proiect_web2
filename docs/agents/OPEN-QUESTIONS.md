@@ -142,6 +142,6 @@
 - **Status:** answered 2026-12-14
 - **Blocks:** the design token source in code (`docs/design/DESIGN.md`); the install command, the lock file and the CI cache
 - **Who answers:** the repo owner
-- **Known:** package manager npm; Node 22 LTS for the app, Docker and CI (the repo owner, 2026-12-14).
-- **Answer:** Tailwind CSS, as in the previous project; npm; Node 22 LTS. Source: the repo owner, 2026-12-14.
+- **Known:** package manager npm; Node 26 LTS for the app, Docker and CI (the repo owner, 2026-12-17; first Node 22, on 2026-12-14).
+- **Answer:** Tailwind CSS, as in the previous project; npm; Node 26 LTS (changed from Node 22 on 2026-12-17). Source: the repo owner.
 - **Recorded as:** D-016 (proposed), `docs/design/DESIGN.md`

@@ -9,11 +9,17 @@
 <!-- graffino-agentic:end -->
 
 ## Index
+- C-001 · GET /health: status of the app and its database · provided
 
 ---
 
 ## Provided
-None yet.
+
+### C-001 · GET /health: status of the app and its database
+- **Status:** approved
+- **Interface:** `GET /health`, public, no login (D-015), never cached. `200` with `{"status":"ok","database":"ok"}` when PostgreSQL answers `select 1` within 2 s; `503` with `{"status":"error","database":"unreachable"}` otherwise. No error details in the body.
+- **Consumers:** the deploy and its smoke test (Q-005); monitoring.
+- **Evidence:** `src/app/health/route.ts`; `tests/health.test.ts`
 
 ## Consumed
 None yet.
