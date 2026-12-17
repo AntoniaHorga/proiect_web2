@@ -80,7 +80,7 @@ without new evidence. A rejected proposal is added there with the reason.
 ## 1. What this repo is
 Project P51, adapted for the client Unitel Sibiu (Q-007, D-001): once a week the app
 reads the NOD catalog, compares it with eMAG Marketplace and shows a top of recommended
-products, each with its reason. There is no code yet.
+products, each with its reason. Today the code is a skeleton: `GET /health` and CI.
 
 - **Scope:** `docs/SCOPE.md` is the valid scope and wins over `docs/BRIEF.md`.
 - **Original sheet:** `docs/BRIEF.md`. Never edit it.
@@ -89,16 +89,24 @@ products, each with its reason. There is no code yet.
   approval in `docs/evidence/` and `docs/SCOPE.md`, then Lab 2, the catalog, Lab 1.
 
 ## 2. Stack and commands
-Stack not chosen yet (Q-002). Fill this section when the first code lands.
+Next.js + TypeScript, Drizzle, PostgreSQL 16 (D-013); Node 26, npm. Checks: D-014.
 
 ```bash
-# Ledger check (works now)
+cp .env.example .env            # once; fill in the values
+docker compose up               # PostgreSQL + the web app on http://localhost:3000
+npm ci                          # install (Node 26)
+npm run typecheck               # TypeScript
+npm run lint                    # ESLint
+npm run format:check            # Prettier (npm run format to fix)
+npm test                        # Vitest; needs PostgreSQL up (docker compose up db)
 python3 docs/agents/tools/ledger-lint.py
-# install / build / run / test / lint: not set yet (Q-002, Q-003)
-# screenshot: not set yet (Q-004)
+# screenshot: Playwright (D-014), set up with the first screen
 ```
 
 ## 3. Layout
+- `src/app/` — Next.js routes (`health/route.ts` is `GET /health`).
+- `src/server/` — server-only code: configuration (`env.ts`) and the database (`db/`).
+- `tests/` — Vitest tests; the integration ones run on a real PostgreSQL.
 - `docs/agents/` — the knowledge ledger (decisions, patterns, contracts, questions, architecture).
 - `docs/design/` — design guardrails, the screen registry, mocks and screenshots.
 - `.claude/` — the `/plan` and `/build` skills and the planner and builder agents.
@@ -113,7 +121,26 @@ python3 docs/agents/tools/ledger-lint.py
 Not defined yet (Q-005). Nothing is pushed, tagged or deployed without the user's go.
 
 ## 6. Definition of done
-- The test command passes (not set yet, Q-003).
-- The build / type-check command passes (not set yet, Q-002).
+- `npm test` passes (on a real PostgreSQL).
+- `npm run typecheck`, `npm run lint` and `npm run format:check` pass.
+- CI is green on the branch (`.github/workflows/ci.yml`).
 - Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md`.
 - New practices recorded as candidate patterns; open points recorded as Q- entries.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

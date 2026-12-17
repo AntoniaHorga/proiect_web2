@@ -17,7 +17,25 @@ săptămânii nu se generează, se păstrează cel anterior și apare o alertă.
 - Aprobarea adaptării: [docs/evidence/aprobare-profesor.md](docs/evidence/aprobare-profesor.md).
 - Ce nu știm încă: [docs/agents/OPEN-QUESTIONS.md](docs/agents/OPEN-QUESTIONS.md).
 
+## Rulare locală
+
+Ai nevoie de Docker și de Node 26.
+
+```bash
+cp .env.example .env     # completează valorile
+docker compose up        # PostgreSQL + aplicația pe http://localhost:3000
+curl http://localhost:3000/health
+```
+
+Verificările (aceleași ca în CI):
+
+```bash
+npm ci
+npm run typecheck && npm run lint && npm run format:check
+npm test                 # cu PostgreSQL pornit (docker compose up db)
+```
+
 ## Stare
 
-Proiectul este la început: încă nu există cod. Regulile de preț, datele de cerere de pe eMAG
+Există scheletul: aplicația Next.js pornește cu `docker compose up` și răspunde la `/health`. Regulile de preț, datele de cerere de pe eMAG
 și accesul la API-uri sunt încă întrebări deschise (Q-008 – Q-012).

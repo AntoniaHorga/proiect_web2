@@ -47,11 +47,11 @@ Status: `TODO` · `PARTIAL` · `OK`.
 | TC-01 | Setup agentic (AGENTS.md, CLAUDE.md, CONTEXT.md, registrul din `docs/agents/`); `ledger-lint.py` trece | PARTIAL | `AGENTS.md`, `docs/agents/` | — (încă nu rulează în CI) | |
 | TC-02 | Backend cu API documentat (OpenAPI sau API.md cu exemple), înregistrat ca contract C- în `docs/agents/CONTRACTS.md` | TODO | | | |
 | TC-03 | Bază de date relațională, migrări versionate, seed cu date reale, minim 6 tabele cu relații reale | TODO | | | |
-| TC-04 | `docker compose up` pornește local baza de date și orice alt serviciu | TODO | | | |
+| TC-04 | `docker compose up` pornește local baza de date și orice alt serviciu | PARTIAL | `docker-compose.yml`, `Dockerfile` | — (verificat manual: `/health` → 200, cu baza oprită → 503) | |
 | TC-05 | Autentificare: minim 2 roluri cu permisiuni diferite, parole hash-uite (bcrypt/argon2), sesiuni sau JWT, rute protejate verificate pe server | TODO | | | |
 | TC-06 | Validare pe server pentru orice input, mesaje de eroare utile, protecție la SQL injection și XSS | TODO | | | |
-| TC-07 | Minim 10 teste relevante (unit + integrare), dintre care minim 4 pe regulile de business / twist | TODO | | | |
-| TC-08 | CI pe GitHub Actions: testele și `ledger-lint.py` la fiecare push | TODO | | | |
+| TC-07 | Minim 10 teste relevante (unit + integrare), dintre care minim 4 pe regulile de business / twist | PARTIAL | `tests/` (4 teste, niciunul pe regulile de business) | `tests/health.test.ts`, `tests/env.test.ts` | |
+| TC-08 | CI pe GitHub Actions: testele și `ledger-lint.py` la fiecare push | PARTIAL | `.github/workflows/ci.yml` | — (încă nu a rulat pe GitHub) | |
 | TC-09 | Deploy live pe un URL public cu HTTPS (Q-005) | TODO | | | |
 | TC-10 | Repo public pe GitHub, minim 25 de commit-uri pe minim 8 zile diferite, mesaje descriptive | PARTIAL | istoricul Git | — | |
 | TC-11 | README.md: ce face aplicația, rulare locală cu `docker compose up`, `.env.example`, diagramă de arhitectură, ce e gata și ce nu | PARTIAL | `README.md` (fără rulare, `.env.example`, diagramă) | — | |
