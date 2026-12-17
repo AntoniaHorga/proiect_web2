@@ -127,6 +127,35 @@ Not defined yet (Q-005). Nothing is pushed, tagged or deployed without the user'
 - Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md`.
 - New practices recorded as candidate patterns; open points recorded as Q- entries.
 
+## 7. Lecții din Proiectul I
+From my previous project, [proiect_web1](https://github.com/AntoniaHorga/proiect_web1)
+(local clone: `../proiect_web1`).
+
+**Keep:**
+- The main page answers the client's question from INTERVIEW.md, in the same words.
+- Every business rule points to a quote from the interview.
+- Real data is documented with source, date, hash and its anomalies; each anomaly has a rule and a test.
+- The twist is visible to the user: an explanation per product and a history of the runs.
+- Money in bani, as integers (D-009).
+- Tests on real fixtures, written before the code.
+- Security as in P1: bcrypt cost 12; the session token stored as a hash; cookie httpOnly,
+  secure, sameSite; the role checked on the server for every action (D-015).
+- Light and dark theme; screenshots at desktop width and at 360 px.
+- Every view can be reproduced from its URL.
+- One PR per feature.
+
+**Fix:**
+- Rate limit on login and registration.
+- A Content Security Policy.
+- A clean `npm audit`.
+- Steady commits, not bunched at the end.
+- The twist applied literally, as written in `docs/SCOPE.md`.
+- The demo video.
+
+**Reference code:** authentication, sessions, role guards and the money utilities in
+proiect_web1 are **for awareness only**: read them, adapt them to this project's decisions,
+never copy them as they are. Code reused from there becomes a `candidate` pattern.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
