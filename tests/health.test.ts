@@ -12,7 +12,10 @@ describe("GET /health", () => {
   });
 
   it("returns 200 and database ok when PostgreSQL answers", async () => {
-    expect(process.env.DATABASE_URL, "DATABASE_URL must point to a running PostgreSQL").toBeTruthy();
+    expect(
+      process.env.DATABASE_URL,
+      "DATABASE_URL must point to a running PostgreSQL",
+    ).toBeTruthy();
     const { GET } = await loadHealthRoute();
 
     const response = await GET();
@@ -29,7 +32,10 @@ describe("GET /health", () => {
     const text = await response.text();
 
     expect(response.status).toBe(503);
-    expect(JSON.parse(text)).toEqual({ status: "error", database: "unreachable" });
+    expect(JSON.parse(text)).toEqual({
+      status: "error",
+      database: "unreachable",
+    });
     expect(text).not.toMatch(/ECONNREFUSED|127\.0\.0\.1|nobody|wrong/);
   });
 });
