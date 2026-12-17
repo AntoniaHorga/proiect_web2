@@ -1,0 +1,85 @@
+# AI_LOG
+
+## 2026-12-09 · Înțelegerea temei și alegerea clientului
+- Unealta: Claude (chat), prompt liber.
+- Ce am cerut: să-mi explice tema P51 din catalog și să-mi dea idei de magazine din Sibiu, pentru că nu cunoșteam pe nimeni cu un magazin online.
+- Ce am primit: explicația temei, cu exemple, și o listă de magazine găsite pe compari.ro.
+- Ce am făcut cu ea: am verificat eu site-urile. Am renunțat la Luthelo, pentru că e producător, nu revânzător, deci nu are feed-uri de la furnizori. Am scris la mai multe magazine, începând cu Unitel și Deco Hobby Art.
+- Ce am învățat: tema are nevoie de un magazin care cumpără de la distribuitori; nu orice magazin online se potrivește.
+
+## 2026-12-10 · Setup-ul proiectului cu skill-ul Graffino
+- Unealta: Claude Code, /graffino-agentic-code-setup.
+- Ce am cerut: setup-ul agentic pentru un proiect gol.
+- Ce am primit: registrul gol, cu 6 întrebări deschise, și primul commit.
+- Ce am făcut cu ea: am pus fișa P51 în docs/BRIEF.md, separat de README, ca să rămână neschimbată. Agentul a deschis singur Q-008 despre diferența dintre adaos și marjă; am păstrat-o, pentru că exemplul din fișă nu era clar.
+- Ce am învățat: o întrebare deschisă e mai bună decât o regulă ghicită.
+
+## 2026-12-12 · Propunerea Unitel
+- Unealta: Claude (chat).
+- Ce am cerut: să compar propunerea lui Călin de la Unitel cu fișa P51.
+- Ce am primit: o comparație punct cu punct și două riscuri: oferta lui de a mă ajuta la cod și datele despre căutări de pe eMAG.
+- Ce am făcut cu ea: n-am schimbat tema pe cont propriu. I-am scris profesorului și i-am cerut părerea. În email am precizat că, de la client, accept doar date și feedback, iar codul îl scriu eu.
+- Ce am învățat: o schimbare de temă se aprobă înainte, nu se explică după.
+
+## 2026-12-14 · Ce date oferă API-ul eMAG
+- Unealta: Claude (chat).
+- Ce am cerut: ce date pot obține de la API-ul eMAG.
+- Ce am primit: API-ul nu dă volumul de căutări, dar are căutare după EAN, un indicator de cerere (hotness), comisionul și numărul de oferte.
+- Ce am făcut cu ea: am păstrat o singură întrebare pentru Călin, „ce date ați folosi pentru partea de ce se caută?”, și am scos explicațiile lungi din email, pentru că el lucrează zilnic cu eMAG.
+- Ce am învățat: verific ce oferă un API înainte să promit o funcționalitate.
+
+## 2026-12-14 · Twist și Definition of Done noi
+- Unealta: Claude (chat) pentru propunere, Claude Code pentru registru.
+- Ce am cerut: un twist și un DoD potrivite variantei Unitel, pentru că cele din fișă cer doi furnizori și export.
+- Ce am primit: o propunere care păstrează partea grea din P51: anomalii de import, reguli de preț în conflict, potrivire după EAN, explicație per produs.
+- Ce am făcut cu ea: i-am trimis-o profesorului înainte să o folosesc. După „all good”, agentul a trecut-o în docs/SCOPE.md. Am verificat eu rezumatul din docs/evidence/aprobare-profesor.md.
+- Ce am învățat: fără criterii scrise, n-aș avea după ce bifa SUBMISSION.md la final.
+
+## 2026-12-14 · Dovada aprobării în repo-ul public
+- Unealta: Claude Code.
+- Ce am cerut: să salveze aprobarea profesorului ca dovadă.
+- Ce am primit: agentul a semnalat că în captură apar numele și poza profesorului, iar repo-ul e public.
+- Ce am făcut cu ea: am păstrat captura doar local (*.png în .gitignore) și am pus în repo doar citatul, semnat „profesorul coordonator”.
+- Ce am învățat: ce intră într-un repo public trebuie gândit înainte de commit.
+
+## 2026-12-14 · Deciziile D-007 – D-012
+- Unealta: Claude Code, PROPOSAL în registru.
+- Ce am cerut: să închidă ce rămăsese neclar din fișă (Q-013).
+- Ce am primit: propuneri pentru import, prețuri, alerte, export și roluri.
+- Ce am făcut cu ea: am decis eu fiecare punct: feed-ul Google Merchant iese din scope, prețurile se țin în bani ca numere întregi, permisiunile pe roluri sunt cele spuse de mine. Excluderile și pragurile le-am lăsat pentru interviu, ca să nu le inventez.
+- Ce am învățat: o decizie fără sursă reală rămâne întrebare.
+
+## 2026-12-14 · Planul pentru schelet, /health și CI
+- Unealta: Claude Code, /plan.
+- Ce am cerut: un plan pentru schelet, /health care verifică baza de date și CI.
+- Ce am primit: planul, cu întrebări despre package manager, Node și worker.
+- Ce am făcut cu ea: am ales npm și worker-ul mai târziu, când există import. Am cerut în plus npm audit în CI, pentru că la Proiectul I evaluatorul a găsit vulnerabilități. Am aprobat ca /health să fie public (D-015).
+- Ce am învățat: lecțiile de la proiectul trecut se pun în CI din prima zi, nu la final.
+
+## 2026-12-17 · Node 22 sau Node 26
+- Unealta: Claude Code, /build.
+- Ce am cerut: să construiască scheletul pe Node 22, cum stabilisem.
+- Ce am primit: agentul a instalat Node 22, apoi a semnalat că Node 26 e versiunea LTS activă, iar 22 e în mentenanță.
+- Ce am făcut cu ea: am trecut pe Node 26, pe care îl aveam deja local și pe care a rulat și Proiectul I.
+- Ce am învățat: o recomandare marcată „Recommended” nu e automat cea mai bună pentru mine.
+
+## 2026-12-17 · Portul Postgres ocupat
+- Unealta: Claude Code, /build.
+- Ce am cerut: să ruleze testele pe Postgres și docker compose up.
+- Ce am primit: portul 5432 era ocupat de baza de date a Proiectului I. Agentul nu a oprit-o și a făcut portul configurabil (5433 local).
+- Ce am făcut cu ea: am verificat că /health răspunde 200 și 503, apoi am oprit eu containerele, inclusiv pe cel de la Proiectul I.
+- Ce am învățat: proiectele vechi rămân pornite în Docker și consumă memorie.
+
+## 2026-12-17 · Merge-ul în main
+- Unealta: Claude Code.
+- Ce am cerut: push pe branch-ul chore/app-skeleton.
+- Ce am primit: agentul m-a întrebat dacă unește branch-ul în main după CI.
+- Ce am făcut cu ea: am refuzat. Am cerut un Pull Request și am dat eu merge și delete branch după ce am văzut CI-ul verde pe GitHub, ca la Proiectul I.
+- Ce am învățat: păstrez controlul asupra a ce intră în main.
+
+## 2026-12-17 · Blocuri adăugate de Next.js în AGENTS.md
+- Unealta: Claude Code.
+- Ce am cerut: o secțiune cu lecțiile din Proiectul I în AGENTS.md.
+- Ce am primit: secțiunea, plus semnalarea unei greșeli: next dev scrisese două blocuri în AGENTS.md, iar agentul le inclusese într-un commit fără să le observe. A scos intenționat nota de la Proiectul I, pentru că AGENTS.md nu are voie să conțină text adresat evaluatorului.
+- Ce am făcut cu ea: am păstrat blocul cu regulile Next.js și l-am oprit pe cel de upgrade, care cerea schimbări pe care nu le-am cerut.
+- Ce am învățat: verific și fișierele pe care le modifică uneltele, nu doar agentul.
