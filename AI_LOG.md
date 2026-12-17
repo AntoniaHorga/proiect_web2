@@ -16,7 +16,7 @@
 
 ## 2026-12-12 · Propunerea Unitel
 - Unealta: Claude (chat).
-- Ce am cerut: să compar propunerea lui Călin de la Unitel cu fișa P51.
+- Ce am cerut: să compar propunerea clientului de la Unitel cu fișa P51.
 - Ce am primit: o comparație punct cu punct și două riscuri: oferta lui de a mă ajuta la cod și datele despre căutări de pe eMAG.
 - Ce am făcut cu ea: n-am schimbat tema pe cont propriu. I-am scris profesorului și i-am cerut părerea. În email am precizat că, de la client, accept doar date și feedback, iar codul îl scriu eu.
 - Ce am învățat: o schimbare de temă se aprobă înainte, nu se explică după.
@@ -25,7 +25,7 @@
 - Unealta: Claude (chat).
 - Ce am cerut: ce date pot obține de la API-ul eMAG.
 - Ce am primit: API-ul nu dă volumul de căutări, dar are căutare după EAN, un indicator de cerere (hotness), comisionul și numărul de oferte.
-- Ce am făcut cu ea: am păstrat o singură întrebare pentru Călin, „ce date ați folosi pentru partea de ce se caută?”, și am scos explicațiile lungi din email, pentru că el lucrează zilnic cu eMAG.
+- Ce am făcut cu ea: am păstrat o singură întrebare pentru client, „ce date ați folosi pentru partea de ce se caută?”, și am scos explicațiile lungi din email, pentru că el lucrează zilnic cu eMAG.
 - Ce am învățat: verific ce oferă un API înainte să promit o funcționalitate.
 
 ## 2026-12-14 · Twist și Definition of Done noi
