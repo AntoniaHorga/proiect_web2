@@ -83,3 +83,11 @@
 - Ce am primit: secțiunea, plus semnalarea unei greșeli: next dev scrisese două blocuri în AGENTS.md, iar agentul le inclusese într-un commit fără să le observe. A scos intenționat nota de la Proiectul I, pentru că AGENTS.md nu are voie să conțină text adresat evaluatorului.
 - Ce am făcut cu ea: am păstrat blocul cu regulile Next.js și l-am oprit pe cel de upgrade, care cerea schimbări pe care nu le-am cerut.
 - Ce am învățat: verific și fișierele pe care le modifică uneltele, nu doar agentul.
+
+
+## 2026-12-21 · Interviul cu Unitel și întrebările pe email
+- Unealta: Claude (chat).
+- Ce am cerut: un ghid pentru interviu și o listă de întrebări pentru client.
+- Ce am primit: un ghid cu structura discuției și un document cu 26 de întrebări, cu loc pentru răspunsuri.
+- Ce am făcut cu ea: discuția nu a mers după listă, clientul mi-a dat mai mult sfaturi. Am notat ce am aflat (prețul se pune puțin sub piață, sub 15% profit produsul nu merită, de la 2 vânzători în sus nu merită). Apoi am redus întrebările la cele de care chiar depinde codul și i le-am trimis pe email. Am scos întrebarea despre demo, pentru că încă nu știu când e gata proiectul. Clientul mi-a spus că hotness-ul nu se vede prin API și a propus să-l măsurăm cu ajutorul AI-ului. Am refuzat ideea, pentru că ar fi o estimare, nu date reale, și i-am propus să exporte el hotness-ul din panou.
+- Ce am învățat: un interviu nu merge mereu după plan; important e să notez ce se spune și să clarific în scris ce a rămas neclar.
