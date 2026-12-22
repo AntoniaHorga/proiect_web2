@@ -1,7 +1,11 @@
 node_modules
 .next
-.env
+.env*
 .git
+.github
 coverage
+tests
 docs/course
+docs/private
 docs/evidence
+*.md
