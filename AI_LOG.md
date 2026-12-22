@@ -7,6 +7,7 @@
 - Ce am făcut cu ea: am verificat eu site-urile. Am renunțat la Luthelo, pentru că e producător, nu revânzător, deci nu are feed-uri de la furnizori. Am scris la mai multe magazine, începând cu Unitel și Deco Hobby Art.
 - Ce am învățat: tema are nevoie de un magazin care cumpără de la distribuitori; nu orice magazin online se potrivește.
 
+
 ## 2026-12-10 · Setup-ul proiectului cu skill-ul Graffino
 - Unealta: Claude Code, /graffino-agentic-code-setup.
 - Ce am cerut: setup-ul agentic pentru un proiect gol.
@@ -14,12 +15,14 @@
 - Ce am făcut cu ea: am pus fișa P51 în docs/BRIEF.md, separat de README, ca să rămână neschimbată. Agentul a deschis singur Q-008 despre diferența dintre adaos și marjă; am păstrat-o, pentru că exemplul din fișă nu era clar.
 - Ce am învățat: o întrebare deschisă e mai bună decât o regulă ghicită.
 
+
 ## 2026-12-12 · Propunerea Unitel
 - Unealta: Claude (chat).
 - Ce am cerut: să compar propunerea clientului de la Unitel cu fișa P51.
 - Ce am primit: o comparație punct cu punct și două riscuri: oferta lui de a mă ajuta la cod și datele despre căutări de pe eMAG.
 - Ce am făcut cu ea: n-am schimbat tema pe cont propriu. I-am scris profesorului și i-am cerut părerea. În email am precizat că, de la client, accept doar date și feedback, iar codul îl scriu eu.
 - Ce am învățat: o schimbare de temă se aprobă înainte, nu se explică după.
+
 
 ## 2026-12-14 · Ce date oferă API-ul eMAG
 - Unealta: Claude (chat).
@@ -56,6 +59,7 @@
 - Ce am făcut cu ea: am ales npm și worker-ul mai târziu, când există import. Am cerut în plus npm audit în CI, pentru că la Proiectul I evaluatorul a găsit vulnerabilități. Am aprobat ca /health să fie public (D-015).
 - Ce am învățat: lecțiile de la proiectul trecut se pun în CI din prima zi, nu la final.
 
+
 ## 2026-12-17 · Node 22 sau Node 26
 - Unealta: Claude Code, /build.
 - Ce am cerut: să construiască scheletul pe Node 22, cum stabilisem.
@@ -91,3 +95,12 @@
 - Ce am primit: un ghid cu structura discuției și un document cu 26 de întrebări, cu loc pentru răspunsuri.
 - Ce am făcut cu ea: discuția nu a mers după listă, clientul mi-a dat mai mult sfaturi. Am notat ce am aflat (prețul se pune puțin sub piață, sub 15% profit produsul nu merită, de la 2 vânzători în sus nu merită). Apoi am redus întrebările la cele de care chiar depinde codul și i le-am trimis pe email. Am scos întrebarea despre demo, pentru că încă nu știu când e gata proiectul. Clientul mi-a spus că hotness-ul nu se vede prin API și a propus să-l măsurăm cu ajutorul AI-ului. Am refuzat ideea, pentru că ar fi o estimare, nu date reale, și i-am propus să exporte el hotness-ul din panou.
 - Ce am învățat: un interviu nu merge mereu după plan; important e să notez ce se spune și să clarific în scris ce a rămas neclar.
+
+
+## 2026-12-22 · Răspunsurile clientului pe email
+
+- **Unealta:** Claude (chat)
+- **Ce am cerut:** să mă ajute să înțeleg ce înseamnă răspunsurile clientului pentru aplicație și să scriu emailul de clarificare.
+- **Ce am primit:** formula de preț scoasă din răspunsuri, verificată pe exemplul clientului; ordinea topului; ce mai rămâne neclar; o ciornă de email.
+- **Ce am făcut cu ea:** din email am scos punctul despre Altex și compari.ro, pentru că stabilisem deja că folosesc doar eMAG, și pe cel despre nume. Am reformulat partea cu exportul, pentru că clientul îmi arătase panoul pe Meet și voiam doar să-l mai văd o dată. Răspunsurile le-am copiat eu în INTERVIEW.md.
+- **Ce am învățat:** datele de acces nu se dau în chat și nici în prompturi, doar în `.env`. Exemplul de calcul al clientului poate deveni direct un test. Rotunjirea la leu poate schimba dacă un produs mai iese sub piață.
