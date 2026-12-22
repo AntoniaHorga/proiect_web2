@@ -4,6 +4,7 @@
 !.claude/agents/
 .claude/worktrees/
 docs/course/
+docs/private/
 docs/evidence/*.png
 .env
 node_modules/
