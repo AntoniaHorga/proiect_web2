@@ -160,4 +160,5 @@
 - **Status:** answered 2026-12-22
 - **Blocks:** the database schema; the seed; the test fixtures
 - **Who answers:** the repo owner
-- **Answer:** NOD's and Unitel's data are kept in the app's database. The seed and the test fixtures use made-up data. Source: the repo owner, 2026-12-22.
+- **Answer:** NOD's and Unitel's data are kept in the app's database. In production, products come only from the real data (NOD import, uploaded export, Unitel's list); the production seed creates only one test account per role. Test fixtures are small anonymized extracts of the real responses: names and codes stay, NOD purchase prices and Unitel's prices are changed. Source: the repo owner, 2026-12-22 (first answered with made-up seed and fixtures, corrected the same day).
+- **Recorded as:** D-028 (proposed)

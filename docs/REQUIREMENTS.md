@@ -50,7 +50,7 @@ Status: `TODO` · `PARTIAL` · `OK`.
 |---|---|---|---|---|---|
 | TC-01 | Setup agentic (AGENTS.md, CLAUDE.md, CONTEXT.md, registrul din `docs/agents/`); `ledger-lint.py` trece | OK | `AGENTS.md`, `docs/agents/`, `.github/workflows/ci.yml:50` | pasul CI `python3 docs/agents/tools/ledger-lint.py` | [rularea 50124298584](https://github.com/AntoniaHorga/proiect_web2/actions/runs/50124298584) |
 | TC-02 | Backend cu API documentat (OpenAPI sau API.md cu exemple), înregistrat ca contract C- în `docs/agents/CONTRACTS.md` | TODO | | | |
-| TC-03 | Bază de date relațională, migrări versionate, seed cu date reale, minim 6 tabele cu relații reale | TODO | | | |
+| TC-03 | Bază de date relațională, migrări versionate, seed cu date reale, minim 6 tabele cu relații reale. În producție, produsele vin doar din importul NOD, exportul încărcat și lista Unitel; seed-ul de producție creează doar câte un cont de test pe rol; fixture-urile sunt extrase reale anonimizate, cu notă (D-028) | TODO | | | |
 | TC-04 | `docker compose up` pornește local baza de date și orice alt serviciu | PARTIAL | `docker-compose.yml`, `Dockerfile` | — (verificat manual: `/health` → 200, cu baza oprită → 503) | |
 | TC-05 | Autentificare: minim 2 roluri cu permisiuni diferite, parole hash-uite (bcrypt/argon2), sesiuni sau JWT, rute protejate verificate pe server | TODO | | | |
 | TC-06 | Validare pe server pentru orice input, mesaje de eroare utile, protecție la SQL injection și XSS | TODO | | | |
