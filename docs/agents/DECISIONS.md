@@ -22,6 +22,7 @@
 - D-014 · Checks: Vitest on real PostgreSQL, Playwright, ESLint, Prettier, type-check
 - D-015 · Role permissions: owner, operator, admin; /health is public
 - D-016 · Styling: Tailwind CSS
+- D-017 · Deploy: AWS Lightsail with Docker Compose and Caddy; automatic deploy from main
 
 ---
 
@@ -154,6 +155,7 @@
 - **Rejected:** a single admin account; roles checked only in the UI; `/health` behind a login.
 - **Evidence:** `docs/SCOPE.md`; Q-013; plan „Scheletul aplicației, /health și CI” (2026-12-14)
 - **Source:** user, 2026-12-14
+- **Confirmed:** 2026-12-22
 
 ## D-016 · Styling: Tailwind CSS
 - **Status:** approved
@@ -163,3 +165,12 @@
 - **Rejected:** plain CSS / CSS modules.
 - **Evidence:** Q-016
 - **Source:** user, 2026-12-14
+
+## D-017 · Deploy: AWS Lightsail with Docker Compose and Caddy; automatic deploy from main
+- **Status:** approved
+- **Date:** 2026-12-22
+- **Rule:** Production runs on one AWS Lightsail server (Ubuntu 24.04, eu-north-1, 2 GB, static IP) at https://unitel-recomandari.duckdns.org. `docker-compose.prod.yml` runs `web` (the production image from ghcr.io, `NODE_ENV=production`), `db` (postgres:16, persistent volume, no public port) and `caddy` (automatic HTTPS, the only service with ports 80/443). The worker joins compose together with the import. Production secrets live only in the server's `.env`, never in the repo or the image. On every push to main, after the `check` job passes, GitHub Actions builds the image, publishes it to ghcr.io (public package) tagged with the commit SHA and `latest`, then connects over SSH with a dedicated deploy key restricted to a forced command (`deploy.sh`) that pulls the image, runs the migrations and `up -d`; the job then checks `/health` on the public URL. Rollback: the deploy job started by hand with an earlier SHA.
+- **Why:** Q-005, answered by the repo owner on 2026-12-22: the server is ready. Lab 2, part A (the Lightsail recipe and the deploy rules).
+- **Rejected:** Render, Railway, Vercel (the worker and the weekly job need a permanent server, D-013); manual deploy; `next dev` in production; a deploy key with a full shell; a private package with a token on the server.
+- **Evidence:** Q-005; plan „Deploy pe Lightsail, imagine de producție, deploy automat” (2026-12-22)
+- **Source:** user, 2026-12-22

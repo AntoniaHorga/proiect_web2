@@ -1,0 +1,3 @@
+unitel-recomandari.duckdns.org {
+	reverse_proxy web:3000
+}

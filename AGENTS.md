@@ -118,7 +118,10 @@ python3 docs/agents/tools/ledger-lint.py
   `RESPONSE.md` or an OK row in `SUBMISSION.md` without proof (`docs/course/`, Lab 2).
 
 ## 5. Release
-Not defined yet (Q-005). Nothing is pushed, tagged or deployed without the user's go.
+Production: https://unitel-recomandari.duckdns.org on AWS Lightsail (D-017). Every push to
+`main` that passes CI builds the image, publishes it to ghcr.io and deploys it over SSH;
+rollback is the `ci` workflow run by hand with a SHA. Steps and setup: `docs/DEPLOY.md`.
+Nothing is pushed, merged, tagged or deployed without the user's go.
 
 ## 6. Definition of done
 - `npm test` passes (on a real PostgreSQL).
