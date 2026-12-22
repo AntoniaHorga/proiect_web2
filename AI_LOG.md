@@ -104,3 +104,11 @@
 - **Ce am primit:** formula de preț scoasă din răspunsuri, verificată pe exemplul clientului; ordinea topului; ce mai rămâne neclar; o ciornă de email.
 - **Ce am făcut cu ea:** din email am scos punctul despre Altex și compari.ro, pentru că stabilisem deja că folosesc doar eMAG, și pe cel despre nume. Am reformulat partea cu exportul, pentru că clientul îmi arătase panoul pe Meet și voiam doar să-l mai văd o dată. Răspunsurile le-am copiat eu în INTERVIEW.md.
 - **Ce am învățat:** datele de acces nu se dau în chat și nici în prompturi, doar în `.env`. Exemplul de calcul al clientului poate deveni direct un test. Rotunjirea la leu poate schimba dacă un produs mai iese sub piață.
+
+## 2026-12-22 · Exportul de oportunități și lista de produse Unitel
+
+- **Unealta:** Claude (chat)
+- **Ce am cerut:** să-mi explice ce înseamnă pentru aplicație fișierul-exemplu din export și cele două răspunsuri ale clientului, și să mă ajute cu emailurile.
+- **Ce am primit:** ce coloane folosesc din export, că prețul minim trebuie înmulțit cu 1,21, că potrivirea cu NOD se face după codul producătorului, și întrebarea despre produsele pe care Unitel le vinde deja.
+- **Ce am făcut cu ea:** Claude propunea să cer direct acces la API-ul eMAG; am întrebat clientul ce variantă preferă, iar el a făcut o listă proprie cu produsele lui. Am scris și am corectat eu emailurile. Pentru Altex și compari.ro am ales un preț introdus manual, nu citit automat de pe site.
+- **Ce am învățat:** e mai bine să întreb clientul ce variantă îi e comodă decât să cer acces direct la contul lui. 

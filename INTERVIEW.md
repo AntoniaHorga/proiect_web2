@@ -40,7 +40,8 @@ Răspunsuri primite pe email pe 2026-12-22. Citatele sunt luate din email; am pu
 **6. Produse respinse**
 > „Aici nu am înțeles exact la ce te referi. Poți să-mi dai un exemplu?”
 
-*Am retrimis întrebarea cu un exemplu pe 2026-12-22. Răspuns: <de completat>*
+*Am retrimis întrebarea cu un exemplu pe 2026-12-22. Răspuns (email, 2026-12-22):*
+> „Acum am înțeles, mulțumesc de exemplu. Un produs respins să nu mai apară 3 luni, apoi poate intra din nou în top.”
 
 **7. Ordinea în top**
 > „Ordinea în top e întâi după hotness, apoi după numărul de vânzători: Super Hot cu 0 vânzători, apoi Super Hot cu 1 vânzător, apoi Hot cu 0 vânzători și tot așa. La egalitate, primul e produsul cu profitul mai mare.”
@@ -48,28 +49,60 @@ Răspunsuri primite pe email pe 2026-12-22. Citatele sunt luate din email; am pu
 **Hotness**
 > „În panoul de oportunități sunt trei niveluri: Super Hot, Hot și Standard. «Foarte căutat» înseamnă Super Hot. Oportunitățile nu se pot citi prin API-ul eMAG, dar panoul are export, așa că fă pagina de upload și încarc eu fișierul.”
 
-*Am cerut un fișier-exemplu din export și dacă produsele Standard intră în top. Răspuns: <de completat>*
+*Am cerut un fișier-exemplu din export și dacă produsele Standard intră în top. Răspuns (email, 2026-12-22):*
+> „În top intră Super Hot și Hot, poate fi și Standard.”
+
+> „Ți-am atașat un fișier-exemplu cu 100 de produse găsite după «Arduino» (83 Super Hot și 17 Hot). Da, are și prețul minim, și numărul de vânzători.”
+
+> „Prețul minim e fără TVA. Am verificat pe două produse, iar prețul de pe site e exact cu 21% mai mare (15 lei în panou, 18,15 lei pe site). Adaugă TVA-ul înainte să-l compari cu prețul calculat de aplicație.”
+
+> „Fișierul nu are cod EAN. Legătura cu produsele de la NOD o poți încerca după part_number.”
+
+> „Comisionul e deja în fișier pentru fiecare produs, deci folosește-l pe acela. 18% rămâne doar când lipsește.”
+
+Notă: datele sunt în foaia „Oferte”, de la rândul 5, cu numele tehnice ale coloanelor pe rândul 3 (printre ele `performance`, `best_sale_price`, `active_offers`, `commission`, `part_number`, `part_number_key`). Fișierul-exemplu e păstrat local, nu în repo.
 
 **IP pentru eMAG**
-> „Da, când e gata serverul trimite-mi IP-ul și îl adaug în contul eMAG.”
 
-*IP trimis pe 2026-12-22.*
+*IP trimis pe 2026-12-22. Răspuns:*
+> „Am adăugat IP-ul 13.62.24.153 în contul eMAG și apare activ.”
 
 **Accesul la API-ul NOD**
 > „Cheia permite și plasarea de comenzi, dar prin API nu trebuie plasat nimic. Folosește-o doar ca să citești informații despre produse (catalog, stoc, prețuri) și să faci sugestiile. Pentru asta îți ajung metodele din secțiunea PRODUCTS.”
 
+**Produsele fără preț de comparat** (email, 2026-12-22)
+> „Da, când nu găsești niciun preț de comparat, folosește adaosul de 20%. Înainte de asta, caută produsul și pe Altex și compari.ro, iar dacă îl găsești acolo, aplici regula obișnuită (1–3% sub cel mai mic preț).”
+
+> „Verifică totuși coloana best_sale_price și la produsele cu 0 vânzători: în fișierul-exemplu sunt 36 de astfel de produse și toate au preț. Fiind fără oferte active, ia-l doar ca orientare.”
+
+**Produsele pe care Unitel le vinde deja** (email, 2026-12-22)
+> „Prin API, dar nu direct din eMAG. Am făcut pe site-ul nostru o adresă care îți dă toate produsele mele de pe eMAG, doar pentru citire.”
+
+> „Exclude din recomandări și produsele cu active = false, pentru că le am deja listate. O intrare are numele și PNK-ul goale, pe aceea o ignori.”
+
+> „Pentru că nu te mai conectezi direct la eMAG, nu ai nevoie de utilizator API de la ei.”
+
+Notă: adresa și cheia nu sunt trecute aici. Lista are 665 de produse, cu PNK, part_number, EAN, nume, brand, prețul de pe eMAG fără TVA și câmpul active, și se actualizează o dată pe zi.
+
 ## 3. Ce schimb în produs
 
 - **Funcția de preț:** preț NOD × 1,21 × (1 + adaos) × (1 + comision eMAG), rotunjit la leu. Adaosul pornește de la 20% și coboară până când prețul iese cu 1–3% sub piață, dar nu sub 16%. Dacă nici la 16% nu iese sub piață, produsul nu se recomandă.
-- **Comisionul eMAG:** pe categorie, prin API dacă se poate; altfel 18%.
-- **Prețul pieței:** doar de pe eMAG. Altex și compari.ro nu au API public, iar prețurile lor s-ar putea lua doar prin scraping, deci nu le folosesc (decizie în ledger).
+- **Prețul pieței:** cel mai mic dintre prețul minim din export (`best_sale_price` × 1,21) și un preț de pe Altex sau compari.ro introdus manual de operator, dacă există.
 - **Exemplul clientului devine test:** 100 lei la NOD → 171 lei cu 20%, 166 lei cu 16%; la 130 lei pe eMAG produsul nu se recomandă.
 - **Caz-limită pentru teste:** rotunjirea la leu poate împinge prețul peste piață.
 - **Stocul NOD nu e filtru.**
 - **Topul:** hotness (Super Hot > Hot > Standard), apoi vânzători (0 înainte de 1; de la 2 în sus nu intră), la egalitate profitul mai mare.
-- **Hotness:** pagină de upload pentru exportul din panoul de oportunități, încărcat de client.
+- **Topul:** Super Hot, apoi Hot, apoi Standard; în fiecare nivel, 0 vânzători înainte de 1; de la 2 vânzători în sus produsul nu intră; la egalitate, profitul mai mare.
 - **API NOD:** doar citire, doar metodele din secțiunea PRODUCTS. Fără plasare de comenzi.
 - **În proiect apare „Echipa Unitel”**, nu numele persoanei.
+- **Prețul minim din export** (`best_sale_price`) e fără TVA: îl înmulțesc cu 1,21 înainte de comparație.
+- **Comisionul:** din export, pe produs; 18% doar dacă lipsește.
+- **Fără preț de comparat:** adaos de 20%. La produsele cu 0 vânzători, `best_sale_price` e afișat doar ca orientare.
+- **Altex și compari.ro:** operatorul poate introduce manual un preț găsit acolo; atunci se aplică regula obișnuită.
+- **Produs respins:** nu mai apare în top 3 luni.
+- **Excluderi:** toate produsele din lista Unitel (inclusiv `active = false`), citită o dată înainte de fiecare top; intrarea fără nume și PNK se ignoră.
+- **Potrivirea:** export ↔ lista Unitel după PNK; NOD ↔ lista Unitel după EAN sau part_number; NOD ↔ export după part_number, cu confirmare manuală la potrivirile nesigure.
+- **API-ul eMAG nu mai e folosit**; IP-ul e totuși înregistrat.
 
 ## 4. Feedback după demo pe live (<data>)
 
