@@ -2,10 +2,11 @@
 
 Aplicație pentru Unitel Sibiu. O dată pe săptămână, aplicația:
 
-1. preia prin API catalogul furnizorului NOD: produs, EAN, stoc, preț de achiziție;
-2. îl compară, prin API-ul eMAG Marketplace, cu cererea de pe eMAG și cu ce vinde deja Unitel;
-3. calculează prețul de vânzare și marja după regulile Unitel: adaos, comision eMAG, rotunjire;
-4. afișează un top de aproximativ 5 produse recomandate, fiecare cu motivul.
+1. preia prin API catalogul furnizorului NOD: produs, EAN, part_number, stoc, preț de achiziție;
+2. îl compară cu exportul de oportunități eMAG încărcat de proprietar (hotness, vânzători, preț minim,
+   comision) și cu lista produselor pe care Unitel le vinde deja;
+3. calculează prețul de vânzare după regulile Unitel: prețul pieței − 2%, rotunjit la leu, cu adaos minim 16%;
+4. afișează un top de 5 produse recomandate, fiecare cu motivul.
 
 Un import NOD anormal (de exemplu 10 produse în loc de 10.000 sau prețuri zero) este detectat: topul
 săptămânii nu se generează, se păstrează cel anterior și apare o alertă.
@@ -37,5 +38,6 @@ npm test                 # cu PostgreSQL pornit (docker compose up db)
 
 ## Stare
 
-Există scheletul: aplicația Next.js pornește cu `docker compose up` și răspunde la `/health`. Regulile de preț, datele de cerere de pe eMAG
-și accesul la API-uri sunt încă întrebări deschise (Q-008 – Q-012).
+Există scheletul: aplicația Next.js pornește cu `docker compose up` și răspunde la `/health`, inclusiv pe
+https://unitel-recomandari.duckdns.org/health. Regulile din interviul cu Unitel sunt în D-018 – D-027;
+importul, potrivirea și topul nu sunt construite încă.

@@ -1,4 +1,4 @@
-# Interviu · Echipa Unitel, Unitel Sibiu
+# Interviu · Echipa Unitel, Unitel Sibiu, rol: programatorul firmei, administrează contul eMAG
 
 - Data și canalul: 2026-12-18, online (Google Meet); continuare în scris pe email, întrebări trimise pe 2026-12-21
 - **Acord:** cerut pe email pe 2026-12-21, primit pe 2026-12-22: pot folosi numele Unitel și numele produselor. Numele persoanei nu se folosește; în proiect și la prezentare apare „Echipa Unitel”.
