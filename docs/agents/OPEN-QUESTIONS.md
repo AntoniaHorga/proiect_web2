@@ -13,7 +13,7 @@
 - Q-002 · Which stack (language, framework, styling, package manager) does the app use? · _answered_
 - Q-003 · Which test runner and lint/type-check tools do we use? · _answered_
 - Q-004 · How do we screenshot the app (light and dark)? · _answered_
-- Q-005 · How is the app released and deployed, and does it have a remote?
+- Q-005 · How is the app released and deployed, and does it have a remote? · _answered_
 - Q-006 · Is there a design board, Figma file or visual brief for the UI? · _answered_
 - Q-007 · Is the real client (an online shop in Sibiu) confirmed, and which suppliers and shop platform does it use? · _answered_
 - Q-008 · What are Unitel's real pricing rules (adaos, comision eMAG, rotunjire) and the import-anomaly thresholds?
@@ -60,10 +60,11 @@
 - **Confirmed:** 2026-12-14
 
 ## Q-005 · How is the app released and deployed, and does it have a remote?
-- **Status:** open
+- **Status:** answered 2026-12-22
 - **Blocks:** AGENTS.md section 5
 - **Who answers:** the repo owner
-- **Confirmed:** 2026-12-14
+- **Answer:** An AWS Lightsail server (Ubuntu 24.04, eu-north-1, 2 GB RAM, static IP), with Docker and Docker Compose, firewall open only on 22, 80 and 443; domain unitel-recomandari.duckdns.org. Automatic deploy from main through GitHub Actions, the image in ghcr.io. Remote: GitHub. Source: the repo owner, 2026-12-22.
+- **Recorded as:** D-017
 
 ## Q-006 · Is there a design board, Figma file or visual brief for the UI?
 - **Status:** answered 2026-12-14
