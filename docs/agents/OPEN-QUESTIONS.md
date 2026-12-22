@@ -27,6 +27,7 @@
 - Q-016 · Which styling approach and which package manager does the app use? · _answered_
 - Q-017 · What are the import-anomaly thresholds, the price-alert threshold and NOD's currency?
 - Q-018 · May the app keep NOD's and Unitel's data, and what do the seed and the fixtures use? · _answered_
+- Q-019 · May extracts of NOD's data be published in a public repo?
 
 ---
 
@@ -161,4 +162,11 @@
 - **Blocks:** the database schema; the seed; the test fixtures
 - **Who answers:** the repo owner
 - **Answer:** NOD's and Unitel's data are kept in the app's database. In production, products come only from the real data (NOD import, uploaded export, Unitel's list); the production seed creates only one test account per role. Test fixtures are small anonymized extracts of the real responses: names and codes stay, NOD purchase prices and Unitel's prices are changed. Source: the repo owner, 2026-12-22 (first answered with made-up seed and fixtures, corrected the same day).
-- **Recorded as:** D-028 (proposed)
+- **Recorded as:** D-028
+
+## Q-019 · May extracts of NOD's data be published in a public repo?
+- **Status:** open
+- **Blocks:** the first NOD test fixtures (D-028)
+- **Who answers:** the repo owner, from NOD's documentation and with the client
+- **Known:** the client agreed to the use of product names (D-027); NOD purchase prices are changed in fixtures and the factor is not in the repo (D-028). Until this is answered, NOD fixtures hold as few products as possible and only the fields the tests need (the repo owner, 2026-12-22).
+- **Unknown:** whether NOD's terms allow publishing extracts of its catalog (names, codes, stock) in a public repository.

@@ -31,7 +31,7 @@
 - D-025 · The NOD API is used only to read products; NOD stock is not a filter
 - D-026 · NOD and Unitel access data live only in .env
 - D-027 · The client appears as „Echipa Unitel”
-- D-028 · Production data is real; the seed has only test accounts; fixtures are anonymized real extracts · _proposed_
+- D-028 · Production data is real; the seed has only test accounts; fixtures are anonymized real extracts
 
 ---
 
@@ -263,10 +263,10 @@
 - **Source:** client (email, 2026-12-22) and the repo owner, 2026-12-22
 
 ## D-028 · Production data is real; the seed has only test accounts; fixtures are anonymized real extracts
-- **Status:** proposed
+- **Status:** approved
 - **Date:** 2026-12-22
-- **Rule:** In production, products come only from real data: the NOD import, the export the owner uploads (D-021) and Unitel's list (D-023). The production seed creates only one test account per role (owner, operator, admin, D-015) and no made-up products. Test fixtures are small extracts of the real responses (NOD, the eMAG export, Unitel's list), anonymized: product names, EAN, PNK and part_number stay; NOD purchase prices and Unitel's prices are changed (for example, multiplied by a fixed factor), because they are confidential, and the factor itself is not written in the repo. Each fixture has a note with its source, the date of the extract and what was changed.
+- **Rule:** In production, products come only from real data: the NOD import, the export the owner uploads (D-021) and Unitel's list (D-023). The production seed creates only one test account per role (owner, operator, admin, D-015) and no made-up products. Test fixtures are small extracts of the real responses (NOD, the eMAG export, Unitel's list), anonymized: product names, EAN, PNK and part_number stay; NOD purchase prices and Unitel's prices are changed (for example, multiplied by a fixed factor), because they are confidential, and the factor itself is not written in the repo. Each fixture has a note with its source, the date of the extract and what was changed. Until Q-019 is answered, NOD fixtures hold as few products as possible and only the fields the tests need.
 - **Why:** Lab 2 asks for a production seed with real data and test accounts per role; a synthetic seed shown as real does not count. The client agreed to the use of product names (D-027); purchase prices and Unitel's prices are confidential. Replaces the first answer to Q-018 (made-up seed and fixtures), which contradicted AGENTS.md §7 and TC-03.
 - **Rejected:** a seed or fixtures with made-up products; real purchase prices in the repo.
-- **Evidence:** Q-018; INTERVIEW.md (Acord); AGENTS.md §7
+- **Evidence:** Q-018, Q-019; INTERVIEW.md (Acord); AGENTS.md §7
 - **Source:** the repo owner, 2026-12-22
