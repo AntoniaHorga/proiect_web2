@@ -52,7 +52,7 @@ Status: `TODO` · `PARTIAL` · `OK`.
 | TC-06 | Validare pe server pentru orice input, mesaje de eroare utile, protecție la SQL injection și XSS | TODO | | | |
 | TC-07 | Minim 10 teste relevante (unit + integrare), dintre care minim 4 pe regulile de business / twist | PARTIAL | `tests/` (4 teste, niciunul pe regulile de business) | `tests/health.test.ts`, `tests/env.test.ts` | |
 | TC-08 | CI pe GitHub Actions: testele și `ledger-lint.py` la fiecare push | OK | `.github/workflows/ci.yml:3` (push și PR), `:37` (teste), `:39` (ledger-lint) | job-ul `check` din workflow-ul `ci` | [rularea 50124298584](https://github.com/AntoniaHorga/proiect_web2/actions/runs/50124298584) |
-| TC-09 | Deploy live pe un URL public cu HTTPS (Q-005) | TODO | | | |
+| TC-09 | Deploy live pe un URL public cu HTTPS (Q-005) | OK | D-017; `Dockerfile` (etapa `prod`), `docker-compose.prod.yml`, `Caddyfile`, `deploy/deploy.sh`, `.github/workflows/ci.yml:53` (`image`), `:80` (`deploy`) | job-ul `deploy` din workflow-ul `ci`, pasul `Check /health on the public URL` (`ci.yml:117`) | [rularea ci #15](https://github.com/AntoniaHorga/proiect_web2/actions/runs/51123127580) (commit `275a588`, merge PR #2): `check`, `image`, `deploy` verzi; https://unitel-recomandari.duckdns.org/health → 200 `{"status":"ok","database":"ok"}` |
 | TC-10 | Repo public pe GitHub, minim 25 de commit-uri pe minim 8 zile diferite, mesaje descriptive | PARTIAL | istoricul Git | — | |
 | TC-11 | README.md: ce face aplicația, rulare locală cu `docker compose up`, `.env.example`, diagramă de arhitectură, ce e gata și ce nu | PARTIAL | `README.md` (fără rulare, `.env.example`, diagramă) | — | |
 | TC-12 | SUBMISSION.md cu self-check-ul Definition of Done | TODO | | | |
