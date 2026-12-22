@@ -16,15 +16,17 @@
 - Q-005 · How is the app released and deployed, and does it have a remote? · _answered_
 - Q-006 · Is there a design board, Figma file or visual brief for the UI? · _answered_
 - Q-007 · Is the real client (an online shop in Sibiu) confirmed, and which suppliers and shop platform does it use? · _answered_
-- Q-008 · What are Unitel's real pricing rules (adaos, comision eMAG, rotunjire) and the import-anomaly thresholds?
-- Q-009 · What demand data does the eMAG Marketplace API give?
-- Q-010 · How do we get access to the NOD and eMAG Marketplace APIs?
-- Q-011 · How is the weekly top built?
-- Q-012 · How is a NOD product matched to a product on eMAG?
+- Q-008 · What are Unitel's real pricing rules (adaos, comision eMAG, rotunjire) and the import-anomaly thresholds? · _answered_
+- Q-009 · What demand data does the eMAG Marketplace API give? · _answered_
+- Q-010 · How do we get access to the NOD and eMAG Marketplace APIs? · _answered_
+- Q-011 · How is the weekly top built? · _answered_
+- Q-012 · How is a NOD product matched to a product on eMAG? · _answered_
 - Q-013 · What happens to the parts of docs/BRIEF.md that docs/SCOPE.md does not name?
 - Q-014 · Which Definition of done and which twist apply to the adapted project? · _answered_
 - Q-015 · How does the import-anomaly alert appear, and what happens when there is no previous top? · _answered_
 - Q-016 · Which styling approach and which package manager does the app use? · _answered_
+- Q-017 · What are the import-anomaly thresholds, the price-alert threshold and NOD's currency?
+- Q-018 · May the app keep NOD's and Unitel's data, and what do the seed and the fixtures use? · _answered_
 
 ---
 
@@ -82,46 +84,46 @@
 - **Recorded as:** D-001, `docs/SCOPE.md`
 
 ## Q-008 · What are Unitel's real pricing rules (adaos, comision eMAG, rotunjire) and the import-anomaly thresholds?
-- **Status:** open
-- **Blocks:** the price function and its tests; anomaly detection; the exact meaning of „marjă”, „adaos” and „rotunjire comercială” in CONTEXT.md
+- **Status:** answered 2026-12-22
+- **Blocks:** the price function and its tests; the exact meaning of „adaos”, „marjă” and „rotunjire comercială” in CONTEXT.md
 - **Who answers:** Unitel, in the interview
-- **Known:** the rules are adaos by category or by price range, minimum price, eMAG commission and rounding, applied in one order in a pure function (D-004). A catalog with far fewer products or with zero prices is an anomaly (D-003).
-- **Unknown:** the values; the order of the rules; whether the margin is computed before or after the eMAG commission and with or without VAT; the rounding ending and direction; any other rule (promotions); the exact thresholds that make a NOD catalog an anomaly; the currency of NOD prices (D-009); the threshold for an alert on a large purchase-price change (D-010).
+- **Answer:** The price follows the market price: market price − 2%, rounded to a whole leu (,50 up); the adaos that results must be at least 16%, with no cap; with no market price, the adaos is 20%. Order: NOD price (without VAT) × 1.21 × (1 + adaos) × (1 + eMAG commission). The market price is the lowest of the eMAG export's minimum price (+ 21% VAT) and a price typed in from Altex or compari.ro. The commission comes from the export, per product, 18% when missing. Source: the client by email (INTERVIEW.md §2) and the repo owner, 2026-12-22. The anomaly thresholds, the price-alert threshold and NOD's currency moved to Q-017.
+- **Recorded as:** D-018, D-019, D-020
 
 ## Q-009 · What demand data does the eMAG Marketplace API give?
-- **Status:** open
-- **Blocks:** the eMAG connector; the score (Q-011)
+- **Status:** answered 2026-12-22
+- **Blocks:** the eMAG data; the top (D-022)
 - **Who answers:** the repo owner, from the eMAG Marketplace API documentation and Unitel's account
-- **Unknown:** which fields measure demand on eMAG, for products Unitel already sells and for products it does not sell yet; what „what Unitel already sells” is read from (its own offers on eMAG?); the API terms of use and rate limits.
+- **Answer:** None that the app uses: the opportunities (hotness, sellers, minimum price, commission) are not in the eMAG API. The owner uploads the export of the opportunities panel. What Unitel already sells comes from a read-only list on Unitel's own site. Source: the client by email (INTERVIEW.md §2), 2026-12-22.
+- **Recorded as:** D-021, D-023
 
 ## Q-010 · How do we get access to the NOD and eMAG Marketplace APIs?
-- **Status:** open
-- **Blocks:** both connectors; real fixtures; the import on the live server
+- **Status:** answered 2026-12-22
+- **Blocks:** the NOD import; Unitel's list; real fixtures; the import on the live server
 - **Who answers:** Unitel (credentials, NOD account), the repo owner (documentation)
-- **Unknown:** who gives the credentials and when; NOD API documentation, format and limits; whether eMAG has a test environment; whether we may store their data (catalog, prices) in our database and use it as seed. Credentials go only in the server environment, never in the repo.
-- **Confirmed:** 2026-12-14
+- **Answer:** NOD: an API key that may only read products, through the methods in the PRODUCTS section. Unitel: a read-only address with its own key. eMAG: no API access is needed; the server's IP is registered anyway. Credentials go only in `.env`. Whether we may store the data: Q-018. Source: the client by email (INTERVIEW.md §2) and the repo owner, 2026-12-22.
+- **Recorded as:** D-021, D-025, D-026
 
 ## Q-011 · How is the weekly top built?
-- **Status:** open
-- **Blocks:** the score function, its tests, the top screen
+- **Status:** answered 2026-12-22
+- **Blocks:** the top function, its tests, the top screen
 - **Who answers:** Unitel, in the interview
-- **Known:** products Unitel already sells and products the operator rejected recently are excluded; each product has a written reason; the same data always gives the same top (D-006).
-- **Unknown:** what makes a product recommended (demand, margin, stock, price against eMAG, other); how the criteria weigh against each other; what „rejected recently” means (how long); how many products exactly („about 5”); ties; what the reason shown per product must say; which day the weekly run happens and whether it can be started by hand.
-- **Confirmed:** 2026-12-14
+- **Answer:** Order by hotness (Super Hot, Hot, Standard), then sellers (0 before 1; from 2 up a product never enters), then the larger adaos in lei. A rejected product stays out for 90 days. Defaults from the repo owner, to confirm at the demo: 5 products; every Monday at 07:00 (Europe/Bucharest); the reason holds the price steps, hotness, sellers and NOD stock. Source: the client by email (INTERVIEW.md §2) and the repo owner, 2026-12-22.
+- **Recorded as:** D-022, D-023
 
 ## Q-012 · How is a NOD product matched to a product on eMAG?
-- **Status:** open
-- **Blocks:** the comparison with eMAG; the score (Q-011)
+- **Status:** answered 2026-12-22
+- **Blocks:** the matching; the top (D-022)
 - **Who answers:** the repo owner, from real NOD and eMAG data (needs Q-010)
-- **Known:** first by EAN, then by manufacturer code with manual confirmation; never by name (D-005). The operator confirms a manufacturer-code match (D-012).
-- **Unknown:** which field holds the EAN and the manufacturer code in NOD and in eMAG; what happens when one EAN matches several products.
+- **Answer:** The eMAG export has `part_number` and `part_number_key` (PNK), no EAN. Unitel's list has PNK, part_number and EAN. Export ↔ Unitel by PNK; NOD ↔ Unitel by EAN or normalized part_number; NOD ↔ export by normalized part_number, with manual confirmation when uncertain. NOD's own field names are checked on real data. Source: the client by email (INTERVIEW.md §2) and the repo owner, 2026-12-22.
+- **Recorded as:** D-024
 
 ## Q-013 · What happens to the parts of docs/BRIEF.md that docs/SCOPE.md does not name?
 - **Status:** open
-- **Blocks:** category mapping; the exclusion rules
-- **Who answers:** Unitel, in the interview
-- **Known:** anomaly (D-003); matching (D-005); a product without an image is not recommended, by default until the interview (D-007); import in chunks (D-008); prices in bani, other currencies only with a dated rate (D-009); alerts on large purchase-price changes (D-010); no Google Merchant feed (D-011); role permissions (D-012). Answers from the repo owner, 2026-12-14.
-- **Unknown:** category mapping NOD → Unitel or eMAG; the other exclusion rules (brands, words, price under a threshold); whether the „no image” default stays after the interview. NOD's currency and the price-change alert threshold moved to Q-008.
+- **Blocks:** the other exclusion rules
+- **Who answers:** Unitel, at the demo
+- **Known:** anomaly (D-003); matching (D-024); a product without an image is not recommended, still the default after the interview, to confirm at the demo (D-007); import in chunks (D-008); prices in bani (D-009); alerts on large purchase-price changes (D-010); no Google Merchant feed (D-011); role permissions (D-015). No category mapping is needed: neither the adaos (D-018) nor the commission (D-020) depends on the category.
+- **Unknown:** other exclusion rules (brands, words, price under a threshold).
 
 ## Q-014 · Which Definition of done and which twist apply to the adapted project?
 - **Status:** answered 2026-12-14
@@ -146,3 +148,16 @@
 - **Known:** package manager npm; Node 26 LTS for the app, Docker and CI (the repo owner, 2026-12-17; first Node 22, on 2026-12-14).
 - **Answer:** Tailwind CSS, as in the previous project; npm; Node 26 LTS (changed from Node 22 on 2026-12-17). Source: the repo owner.
 - **Recorded as:** D-016 (proposed), `docs/design/DESIGN.md`
+
+## Q-017 · What are the import-anomaly thresholds, the price-alert threshold and NOD's currency?
+- **Status:** open
+- **Blocks:** anomaly detection (D-003); the purchase-price alert (D-010); currency conversion (D-009)
+- **Who answers:** the repo owner, from real NOD data; Unitel, at the demo
+- **Known:** defaults from the repo owner, 2026-12-22, to confirm at the demo: a catalog is abnormal with more than 30% fewer products than the previous import or more than 5% zero prices (D-003); an alert when a NOD price changes by more than 15% (D-010). The client's example is in lei.
+- **Unknown:** NOD's currency, checked on real data.
+
+## Q-018 · May the app keep NOD's and Unitel's data, and what do the seed and the fixtures use?
+- **Status:** answered 2026-12-22
+- **Blocks:** the database schema; the seed; the test fixtures
+- **Who answers:** the repo owner
+- **Answer:** NOD's and Unitel's data are kept in the app's database. The seed and the test fixtures use made-up data. Source: the repo owner, 2026-12-22.

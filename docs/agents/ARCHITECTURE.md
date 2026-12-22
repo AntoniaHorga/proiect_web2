@@ -36,6 +36,7 @@ come with later plans.
 | `POSTGRES_PORT` | `.env` | `docker-compose.yml` | optional host port for PostgreSQL, default 5432 |
 | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` (production) | `~/app/.env` on the server only | `docker-compose.prod.yml` | `DATABASE_URL` is built from them |
 | `IMAGE_TAG` | set by `deploy/deploy.sh` | `docker-compose.prod.yml` | the commit SHA |
+| `NOD_API_USER`, `NOD_API_KEY`, `UNITEL_PRODUCTS_URL`, `UNITEL_API_KEY` | `.env`; on the server, `~/app/.env` | not read by code yet (D-026) | names in `.env.example` |
 | `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, `DEPLOY_HOST`, `DEPLOY_USER` | GitHub environment `production` | job `deploy` | |
 <!-- names only, never values -->
 
