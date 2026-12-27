@@ -203,9 +203,7 @@ describe("computePrice", () => {
     expect(() => computePrice(input({ nodPriceBani: 10.5 }))).toThrow(
       RangeError,
     );
-    expect(() => computePrice(input({ commissionBp: -1 }))).toThrow(
-      RangeError,
-    );
+    expect(() => computePrice(input({ commissionBp: -1 }))).toThrow(RangeError);
     expect(() => computePrice(input({ manualPriceBani: -100 }))).toThrow(
       RangeError,
     );
