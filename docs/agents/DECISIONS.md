@@ -100,6 +100,7 @@
 - **Rejected:** decimal or float prices; conversion with an undated rate.
 - **Evidence:** `docs/SCOPE.md`; Q-013
 - **Source:** user, 2026-12-14 (answers to Q-013)
+- **Confirmed:** 2026-12-27
 
 ## D-010 · Large changes in the NOD purchase price raise an alert
 - **Status:** approved
@@ -178,6 +179,7 @@
 - **Evidence:** INTERVIEW.md §1 and §2 (answers 1, 3, 4; „Produsele fără preț de comparat”); Q-008
 - **Source:** client (email, 2026-12-22) and the repo owner, 2026-12-22
 - **To confirm at demo:** the whole rule (market price − 2%, the 16% floor, no cap).
+- **Confirmed:** 2026-12-27
 
 ## D-019 · The market price: the eMAG export or a price typed in from Altex or compari.ro
 - **Status:** approved
@@ -187,6 +189,7 @@
 - **Rejected:** reading Altex or compari.ro automatically (no public API; no scraping, the repo owner's choice); using `best_sale_price` of a product with 0 sellers as the market price.
 - **Evidence:** INTERVIEW.md §2 (answer 2, Hotness, „Produsele fără preț de comparat”)
 - **Source:** client (email, 2026-12-22) and the repo owner, 2026-12-22
+- **Confirmed:** 2026-12-27
 
 ## D-020 · The eMAG commission comes from the export, per product; 18% when it is missing
 - **Status:** approved
@@ -196,6 +199,7 @@
 - **Rejected:** a commission by category, mapped by the app.
 - **Evidence:** INTERVIEW.md §2 (answer 3, Hotness)
 - **Source:** client (email, 2026-12-22)
+- **Confirmed:** 2026-12-27
 
 ## D-021 · Hotness, sellers, minimum price and commission come from an uploaded eMAG export
 - **Status:** approved
@@ -215,6 +219,7 @@
 - **Evidence:** INTERVIEW.md §1 and §2 (answer 7, Hotness); Q-011
 - **Source:** client (email, 2026-12-22) and the repo owner, 2026-12-22
 - **To confirm at demo:** 5 products; Monday 07:00; the reason's content; Standard entering; no product with 2 or more sellers.
+- **Confirmed:** 2026-12-27
 
 ## D-023 · Unitel's products and the rejected ones are excluded; a bad Unitel list stops the top
 - **Status:** approved
