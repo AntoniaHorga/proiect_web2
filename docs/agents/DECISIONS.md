@@ -32,6 +32,8 @@
 - D-026 · NOD and Unitel access data live only in .env
 - D-027 · The client appears as „Echipa Unitel”
 - D-028 · Production data is real; the seed has only test accounts; fixtures are anonymized real extracts
+- D-029 · A rejection can be undone · _proposed_
+- D-030 · Role permissions per screen; the price rules are read-only · _proposed_
 
 ---
 
@@ -275,3 +277,21 @@
 - **Rejected:** a seed or fixtures with made-up products; real purchase prices in the repo.
 - **Evidence:** Q-018, Q-019; INTERVIEW.md (Acord); AGENTS.md §7
 - **Source:** the repo owner, 2026-12-22
+
+## D-029 · A rejection can be undone
+- **Status:** proposed
+- **Date:** 2026-12-27
+- **Rule:** Right after the operator rejects a product (on DS-web2-top or DS-web2-product), a message offers „Anulează”; the screen DS-web2-rejected also has an undo button for each rejected product. Undoing a rejection removes it, as if it had never been made: the 90 days of D-023 no longer apply. The operator and the admin may undo; the owner only sees the list.
+- **Why:** The design guardrails ask that a destructive action asks for confirmation or offers undo (`docs/design/DESIGN.md`, States); a rejection hides a product for 90 days, so a wrong click must be reversible. The repo owner, 2026-12-27, in the review of the screen list.
+- **Rejected:** a rejection that cannot be undone; asking the owner to undo it.
+- **Evidence:** `docs/design/registry.yaml` (DS-web2-top, DS-web2-product, DS-web2-rejected); D-023
+- **Source:** the repo owner, 2026-12-27
+
+## D-030 · Role permissions per screen; the price rules are read-only
+- **Status:** proposed
+- **Date:** 2026-12-27
+- **Rule:** The owner (proprietar) uploads the eMAG export (D-021) and sees every screen except Conturi; the price rules are constants in the code (D-018 – D-020), shown read-only on DS-web2-settings, and nobody edits them in the app. The operator types in prices found on Altex or compari.ro (D-019), confirms uncertain matches (D-024), rejects products (D-023) and undoes a rejection (D-029); the operator has no access to the run history (DS-web2-runs, D-003). The admin can do everything, accounts included (DS-web2-accounts). The navigation shows only the screens a role may open. Permissions are checked on the server for each protected route and action. `/health` is public and returns no data. Who sees the anomaly alert: D-003.
+- **Why:** D-015, changed in the review of the screen list (the repo owner, 2026-12-27): the rules stay constants in the code, so a top stays reproducible without versioned rules (T-05); the run history holds the anomaly alerts, which the operator does not see (D-003); undo of a rejection is new (D-029).
+- **Rejected:** rules edited by the owner and stored with versions (more data and code for no need the client stated); the operator seeing the run history.
+- **Evidence:** `docs/design/registry.yaml`; D-015; D-003
+- **Source:** the repo owner, 2026-12-27
