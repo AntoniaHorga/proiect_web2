@@ -137,3 +137,11 @@
 - **Ce am primit:** un plan cu o funcție pură, calcule cu numere întregi (fără erori de rotunjire) și 14 teste, apoi codul cu 15 teste.
 - **Ce am făcut cu ea:** la verificare am găsit o greșeală în plan: adaosul în lei din exemplul de 171 lei era 24,92 în loc de 23,92. Am cerut corectura și un test pentru ea, pentru că valoarea asta decide ordinea din top la egalitate. Apoi am aprobat planul.
 - **Ce am învățat:** e important să verific calculele din plan, nu doar ideea; o cifră greșită într-un exemplu putea ajunge într-un test greșit. Testele scrise întâi și văzute picând arată că testează ce trebuie.
+
+## 2026-12-27 · Stilul (tokens) și lista ecranelor
+
+- **Unealta:** Claude Code (agentul) și Claude (chat)
+- **Ce am cerut:** agentului, să mă intervieveze despre stil și să propună tokens (culori light/dark, fonturi, spațiere), apoi lista ecranelor DS-, fără desene, cum cere Lab 1. Claude din chat m-a ajutat să citesc culorile de pe unitelsibiu.ro și să răspund la întrebări.
+- **Ce am primit:** tokens cu culorile Unitel (#0741FF, #DC3545, #333E48), Inter și JetBrains Mono, cu contrastul verificat în ambele teme; o listă de 10 ecrane și 5 componente, legate de cerințe și de roluri, plus 5 puncte deschise.
+- **Ce am făcut cu ea:** am cerut text aproape negru pe eticheta Hot (textul alb avea doar 2,57:1); am ales regulile de preț doar pentru citire, ca topul să rămână reproductibil; am pus Respinse și Conturi în meniu; am cerut imaginea produsului pe card; am hotărât că, dacă se respinge un produs, urcă următorul. Logo-ul nu l-am folosit până nu întreb clientul.
+- **Ce am învățat:** culorile unui site nu merg automat și pe temă întunecată, trebuie verificat contrastul. Fiecare ecran trebuie să aibă un rost (o cerință), iar fiecare cerință un loc unde se vede.
