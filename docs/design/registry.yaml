@@ -85,8 +85,21 @@ designs:
 
   - id: DS-web2-top
     kind: screen
-    status: draft
+    status: approved   # mock confirmed by the repo owner on 2026-12-27
     name: Topul săptămânal
+    mock: docs/design/mocks/DS-web2-top.html
+    wording:
+      reason: >-
+        „De ce merită: <cerere>, <concurență>; adaos <X> lei pe bucată (<Y>%).” Built from the same
+        data, always the same (T-05). It says „adaos”, never „câștigi”: VAT and the eMAG commission
+        come out of the final price (D-018, known risk).
+      demand:
+        Super Hot: { text: foarte căutat, source: "INTERVIEW.md - «Foarte căutat» înseamnă Super Hot" }
+        Hot: { text: căutat, source: "the repo owner, 2026-12-27; to confirm at the demo" }
+        Standard: { text: cerere obișnuită, source: "the repo owner, 2026-12-27; to confirm at the demo" }
+      competition:
+        0 sellers: nimeni nu-l vinde pe eMAG
+        1 seller: un singur vânzător
     title: „Ce produse merită să listez pe eMAG săptămâna asta?” (reformulated from the Meet notes; to confirm at the demo)
     route: / (a past week as /?saptamana=2026-W52)
     roles:
