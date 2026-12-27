@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS-web2-top · Topul săptămânal · mock (aprobat)</title>
+<!--
+  Mock for DS-web2-top (docs/design/registry.yaml), status approved: confirmed by the repo owner on 2026-12-27.
+  Only tokens from docs/design/DESIGN.md (approved 2026-12-27). One file, no build step:
+  open it in a browser. Fonts: Inter and JetBrains Mono are used when installed; the app
+  will self-host them. Icons: hand-drawn outlines in the style of Lucide.
+  All data is illustrative (mock): invented products and prices, no real NOD prices.
+  The numbers come from computePrice (src/domain/price.ts) run on invented inputs.
+-->
+<style>
+  /* ---------- tokens (DESIGN.md) ---------- */
+  .theme-light {
+    --bg: #FFFFFF; --bg-subtle: #F7F7F7; --bg-muted: #EEEEEE;
+    --border: #E2E5E9; --border-strong: #7B8591;
+    --text: #333E48; --text-muted: #485260;
+    --primary: #0741FF; --primary-hover: #0533CC; --on-primary: #FFFFFF; --primary-subtle: #E8EEFF;
+    --danger: #B42318; --danger-subtle: #FDECEC;
+    --warning: #7A4F00; --warning-border: #B7791F; --warning-subtle: #FFF4D6;
+    --success: #157347; --success-subtle: #E6F4EC;
+    --hot-super: #DC3545; --on-hot-super: #FFFFFF;
+    --hot: #FD7E14; --on-hot: #0F141A;
+    --hot-standard: #E9ECEF; --on-hot-standard: #333E48;
+    --shadow-popover: 0 4px 12px rgb(0 0 0 / 0.08);
+    color-scheme: light;
+  }
+  .theme-dark {
+    --bg: #0F141A; --bg-subtle: #161C23; --bg-muted: #1E252E;
+    --border: #2C3540; --border-strong: #6B7684;
+    --text: #E6E9ED; --text-muted: #A3ADB8;
+    --primary: #7B9BFF; --primary-hover: #9CB3FF; --on-primary: #0F141A; --primary-subtle: #1A2547;
+    --danger: #FF7B86; --danger-subtle: #3A1A1E;
+    --warning: #F5C451; --warning-border: #F5C451; --warning-subtle: #3A2F12;
+    --success: #5CC98A; --success-subtle: #13301F;
+    --hot-super: #FF7B86; --on-hot-super: #0F141A;
+    --hot: #FFA066; --on-hot: #0F141A;
+    --hot-standard: #3A4350; --on-hot-standard: #E6E9ED;
+    --shadow-popover: 0 4px 12px rgb(0 0 0 / 0.40);
+    color-scheme: dark;
+  }
+  :root {
+    --font-sans: Inter, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+    --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+    --radius-sm: 8px; --radius-md: 12px; --radius-full: 9999px;
+    --duration-fast: 150ms; --duration-base: 200ms; --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root { --duration-fast: 0ms; --duration-base: 0ms; }
+  }
+
+  /* ---------- the mock page around the frames ---------- */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg-muted); color: var(--text); }
+  .page { padding: var(--space-8); }
+  .page > header { max-width: 1280px; margin-bottom: var(--space-8); }
+  .page h1.doc { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0 0 var(--space-2); }
+  .page p.doc { font-size: 14px; line-height: 20px; margin: 0 0 var(--space-2); color: var(--text-muted); }
+  .mockdata { display: inline-flex; gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--warning-border); background: var(--warning-subtle); color: var(--warning);
+    border-radius: var(--radius-sm); font-size: 14px; line-height: 20px; font-weight: 600; }
+  section.state { margin-bottom: var(--space-16); }
+  section.state > h2 { font-size: 20px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-1); }
+  section.state > p { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-4); max-width: 900px; }
+  .frames { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: flex-start; }
+  figure.frame { margin: 0; }
+  figure.frame > figcaption { font-size: 14px; line-height: 20px; font-weight: 600; margin-bottom: var(--space-2); }
+  .screen { border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden;
+    background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+  .desktop .screen { width: 1280px; }
+  .phone .screen { width: 360px; }
+
+  /* ---------- app shell (DS-web2-shell) ---------- */
+  .app { display: grid; grid-template-rows: 56px auto; min-height: 640px; }
+  .desktop .app { grid-template-columns: 240px 1fr; }
+  .topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-3);
+    padding: 0 var(--space-4); border-bottom: 1px solid var(--border); background: var(--bg); }
+  .logo-slot { display: flex; align-items: center; min-width: 0; }
+  .logo-slot .wordmark { font-size: 18px; line-height: 28px; font-weight: 700; color: var(--primary); text-decoration: none; }
+  .topbar .spacer { flex: 1; }
+  .user { display: flex; flex-direction: column; align-items: flex-end; font-size: 14px; line-height: 20px; }
+  .user .role { font-size: 12px; line-height: 16px; color: var(--text-muted); font-weight: 600; }
+  .iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); cursor: pointer;
+    transition: background var(--duration-fast) var(--ease-standard); }
+  .iconbtn:hover { background: var(--bg-muted); }
+  .sidebar { background: var(--bg-subtle); border-right: 1px solid var(--border); padding: var(--space-4) var(--space-3); }
+  .sidebar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+  .sidebar a { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font-size: 14px; line-height: 20px;
+    transition: background var(--duration-fast) var(--ease-standard); }
+  .sidebar a:hover { background: var(--bg-muted); }
+  .sidebar a[aria-current="page"] { background: var(--primary-subtle); color: var(--primary); font-weight: 600; }
+  main.content { min-width: 0; padding: var(--space-8) var(--space-8) var(--space-12); }
+  .phone main.content { padding: var(--space-4) var(--space-4) var(--space-8); }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: var(--space-4); top: var(--space-2); z-index: 1; background: var(--bg); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+
+  /* focus ring: primary, 2 px, on every focusable element */
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  /* ---------- page header ---------- */
+  .pagehead h1 { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0 0 var(--space-2); }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-6); }
+  .phone .meta { flex-direction: column; margin-bottom: var(--space-4); }
+
+  /* ---------- messages (DS-web2-alert) ---------- */
+  .alert { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm); border: 1px solid; font-size: 14px; line-height: 20px; margin-bottom: var(--space-6); }
+  .alert svg { flex: none; margin-top: 2px; }
+  .alert .body { flex: 1; min-width: 0; }
+  .alert strong { display: block; font-weight: 600; }
+  .alert.danger { background: var(--danger-subtle); border-color: var(--danger); color: var(--danger); }
+  .alert.warning { background: var(--warning-subtle); border-color: var(--warning-border); color: var(--warning); }
+  .alert.success { background: var(--success-subtle); border-color: var(--success); color: var(--success); }
+  .alert a { color: inherit; font-weight: 600; }
+  .alert .actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .phone .alert { flex-wrap: wrap; margin-bottom: var(--space-4); }
+  .phone .alert .actions { flex-basis: 100%; padding-left: 32px; }
+
+  /* ---------- buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 40px;
+    padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); font: inherit; font-size: 14px; line-height: 20px;
+    font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: none; transition: background var(--duration-fast) var(--ease-standard); }
+  .btn.primary { background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary); }
+  .btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
+  .btn.secondary:hover { background: var(--bg-muted); }
+  .alert .btn.secondary { color: inherit; border-color: currentColor; }
+  .phone .btn { min-height: 44px; }
+
+  /* ---------- cards ---------- */
+  ol.top { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+  .card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); }
+  .desktop .card { display: grid; grid-template-columns: 32px 64px minmax(0, 1fr) 280px; gap: var(--space-4); align-items: start; }
+  .phone .card { padding: var(--space-4); display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-3); }
+  .rank { font-size: 20px; line-height: 28px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .phone .rank { font-size: 14px; line-height: 20px; }
+  .img { width: 64px; height: 64px; border-radius: var(--radius-sm); background: var(--bg-muted); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--text-muted); }
+  .phone .img { width: 56px; height: 56px; }
+  .img.missing { flex-direction: column; gap: 2px; font-size: 12px; line-height: 16px; text-align: center; }
+  .name { font-size: 18px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-2); overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .name a { color: var(--primary); text-decoration: none; }
+  .name a:hover { color: var(--primary-hover); text-decoration: underline; text-underline-offset: 3px; }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; font-size: 14px; line-height: 20px; color: var(--text-muted); margin-bottom: var(--space-2); }
+  .facts .num { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+  .reason { font-size: 16px; line-height: 24px; color: var(--text); margin: 0 0 var(--space-3); }
+  .desktop .main-col > :last-child { margin-bottom: 0; }
+  .reason strong { font-weight: 600; }
+  .phone .reason { font-size: 14px; line-height: 20px; }
+  .stockwarn { display: inline-flex; gap: var(--space-2); align-items: center; margin: 0 0 var(--space-3); padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--warning-border); background: var(--warning-subtle); color: var(--warning); border-radius: var(--radius-sm);
+    font-size: 14px; line-height: 20px; font-weight: 600; }
+  .stockwarn svg { flex: none; }
+  .chain { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); margin: 0; padding-top: var(--space-3);
+    border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .chain .seg { white-space: nowrap; }
+  .chain .lbl { color: var(--text-muted); }
+  .chain .val { color: var(--text); font-weight: 600; }
+  .chain .val.strong { font-weight: 700; }
+  .chain .arrow { color: var(--text-muted); }
+  .desktop .chainrow { grid-column: 3 / -1; margin-top: calc(-1 * var(--space-1)); }
+  .phone .chain { flex-direction: column; align-items: flex-start; gap: 0; }
+  .phone .chain .arrow { display: none; }
+  .phone .chain .seg { display: flex; justify-content: space-between; width: 100%; }
+  /* phone: the chain ends at the market; the big price has its own label; the adaos is in the reason */
+  .phone .chain .seg-final, .phone .chain .arrow { display: none; }
+  .phone .adaos { display: none; }
+  .pricelabel { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .desktop .pricelabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pricebox { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); }
+  .phone .pricebox { grid-column: 1 / -1; text-align: left; align-items: flex-start; }
+  .price { font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .adaos { font-size: 14px; line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cardactions { display: flex; gap: var(--space-2); margin-top: var(--space-3); justify-content: flex-end; }
+  .phone .cardactions { justify-content: flex-start; width: 100%; }
+  .phone .cardactions .btn { flex: 1; }
+  .phone .main-col { min-width: 0; }
+  .phone .full { grid-column: 1 / -1; min-width: 0; }
+  .main-col { min-width: 0; }
+
+  /* hotness pill (DS-web2-hotness-badge) */
+  .badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: var(--radius-full);
+    font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; }
+  .badge.super { background: var(--hot-super); color: var(--on-hot-super); font-weight: 700; }
+  .badge.hot { background: var(--hot); color: var(--on-hot); }
+  .badge.standard { background: var(--hot-standard); color: var(--on-hot-standard); }
+
+  /* empty state */
+  .empty { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-10) var(--space-6); text-align: center; }
+  .empty svg { color: var(--text-muted); }
+  .empty h2 { font-size: 20px; line-height: 28px; font-weight: 700; margin: var(--space-3) 0 var(--space-2); }
+  .empty p { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 auto var(--space-4); max-width: 520px; }
+
+  /* skeleton */
+  .sk { background: var(--bg-muted); border-radius: var(--radius-sm); }
+  .sk.line { height: 16px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sk { animation: pulse 1.6s var(--ease-standard) infinite; }
+    @keyframes pulse { 50% { opacity: 0.55; } }
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .menu-open .sidebar { display: block; }
+</style>
+</head>
+<body class="theme-light">
+<div class="page">
+  <header>
+    <h1 class="doc">DS-web2-top · Topul săptămânal · mock (aprobat pe 2026-12-27)</h1>
+    <p class="doc">Tokens din <code>docs/design/DESIGN.md</code>. Comutatorul de temă din antetul fiecărui cadru schimbă tema acelui cadru. Tab trece prin elementele focalizabile; inelul de focus e albastrul principal, 2 px. O singură secțiune: <code>?sectiune=1</code> … <code>?sectiune=8</code>.</p>
+    <p class="mockdata" role="note">Date ilustrative (mock): produse, costuri NOD și prețuri inventate, calculate cu <code>computePrice</code>; nu sunt prețuri NOD reale.</p>
+  </header>
+  <div id="states"></div>
+</div>
+
+<script>
+/* ---------- icons (outline, Lucide style) ---------- */
+const P = {
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+  xcircle: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
+  check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+  imageoff: '<path d="m2 2 20 20"/><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"/><path d="M13.5 13.5 6 21"/><path d="M18 12l3 3"/><path d="M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.05-.22 1.41-.59"/><path d="M21 15V5a2 2 0 0 0-2-2H9"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
+  list: '<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+  history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+};
+const icon = (name, size = 20) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>`;
+
+/* ---------- mock data (invented; numbers from computePrice on invented inputs) ---------- */
+const MOCK_IMG = () => `<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="20" r="3" fill="currentColor"/><path d="M22 16h8M22 20h8M22 24h5" stroke="currentColor" stroke-width="2"/></svg>`;
+/* nod: NOD cost without VAT, in bani; market: { bani, source: "emag" | "manual", site } or null;
+   guide: best eMAG price with VAT at 0 sellers (shown only); price, adaosBani in bani; adaosBp in basis points */
+const P_UNO = { name: "Placă de dezvoltare Arduino Uno R4 WiFi", hot: "super", sellers: 0, stock: 37,
+  nod: 9000, market: null, guide: null, price: 15400, adaosBp: 2000, adaosBani: 2161 };
+const P_ESP = { name: "Kit ESP32 cu 37 de senzori și module", hot: "super", sellers: 1, stock: 12,
+  nod: 8000, market: { bani: 14883, source: "emag" }, guide: null, price: 14600, adaosBp: 2782, adaosBani: 2693 };
+const P_PICO = { name: "Raspberry Pi Pico 2 W", hot: "super", sellers: 1, stock: 0,
+  nod: 3500, market: { bani: 7400, source: "manual", site: "Altex" }, guide: null, price: 7300, adaosBp: 4989, adaosBani: 2113 };
+const P_RELEU = { name: "Modul releu 4 canale 5V", hot: "hot", sellers: 0, stock: 150, imageFailed: true,
+  nod: 1800, market: null, guide: 3630, price: 3100, adaosBp: 2000, adaosBani: 449 };
+const P_OLED = { name: "Display OLED 0,96\" I2C 128×64", hot: "hot", sellers: 1, stock: 64,
+  nod: 1400, market: { bani: 2904, source: "emag" }, guide: null, price: 2800, adaosBp: 3774, adaosBani: 639 };
+const P_DS18 = { name: "Senzor de temperatură DS18B20 impermeabil, set 5 buc", hot: "standard", sellers: 1, stock: 25,
+  nod: 2000, market: { bani: 4235, source: "emag" }, guide: null, price: 4200, adaosBp: 4708, adaosBani: 1139 };
+const P_OSC = { name: "Osciloscop digital portabil cu 2 canale, 100 MHz, 1 GSa/s, ecran color de 7 inch, generator de semnal integrat, sonde incluse și geantă de transport rigidă", hot: "super", sellers: 1, stock: 3,
+  nod: 600000, market: { bani: 1294700, source: "emag" }, guide: null, price: 1268800, adaosBp: 5604, adaosBani: 406857 };
+
+const TOP = [P_UNO, P_ESP, P_PICO, P_RELEU, P_OLED];
+const AFTER_REJECT = [P_UNO, P_ESP, P_PICO, P_OLED, P_DS18];
+const LONG = [P_UNO, P_OSC, P_PICO, P_RELEU, P_OLED];
+
+/* ---------- formatting (as src/domain/money.ts, Romanian style) ---------- */
+const group = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const lei = (bani) => `${group(Math.floor(bani / 100))},${String(bani % 100).padStart(2, "0")} lei`;
+const leiWhole = (bani) => `${group(bani / 100)} lei`;           // recommended prices are whole lei
+const pct = (bp) => {                                              // on the card: at most one decimal, no ",0"
+  const tenths = Math.round(bp / 10);
+  return tenths % 10 === 0 ? `${tenths / 10}%` : `${Math.floor(tenths / 10)},${tenths % 10}%`;
+};
+
+/* ---------- the reason: one sentence built from the same data, always the same (T-05) ----------
+   „foarte căutat” = Super Hot: INTERVIEW.md; „căutat” (Hot) and „cerere obișnuită” (Standard): to confirm at the demo.
+   The adaos is not the real gain: VAT and the eMAG commission come out of the final price (D-018, known risk). */
+const DEMAND = { super: "foarte căutat", hot: "căutat", standard: "cerere obișnuită" };
+const COMPETITION = (n) => n === 0 ? "nimeni nu‑l vinde pe eMAG" : n === 1 ? "un singur vânzător" : `${n} vânzători`;
+const reason = (p) =>
+  `${DEMAND[p.hot][0].toUpperCase()}${DEMAND[p.hot].slice(1)}, ${COMPETITION(p.sellers)}; adaos ${lei(p.adaosBani)} pe bucată (${pct(p.adaosBp)}).`;
+
+/* ---------- shell ---------- */
+const NAV = [
+  ["Top", "list", ["owner", "operator", "admin"]],
+  ["Potriviri", "link", ["owner", "operator", "admin"]],
+  ["Respinse", "ban", ["owner", "operator", "admin"]],
+  ["Istoric", "history", ["owner", "admin"]],
+  ["Export", "upload", ["owner", "operator", "admin"]],
+  ["Setări", "settings", ["owner", "operator", "admin"]],
+  ["Conturi", "users", ["admin"]],
+];
+const ROLE = { owner: "Proprietar", operator: "Operator", admin: "Admin" };
+const EMAIL = { owner: "proprietar@exemplu.ro", operator: "operator@exemplu.ro", admin: "admin@exemplu.ro" };
+let uid = 0;
+
+function shell({ device, theme, role }, body) {
+  const id = `f${++uid}`;
+  const nav = NAV.filter(([, , r]) => r.includes(role))
+    .map(([label, ic]) => `<li><a href="#" ${label === "Top" ? 'aria-current="page"' : ""}>${icon(ic)}${label}</a></li>`).join("");
+  const themeBtn = `<button class="iconbtn" type="button" data-theme-toggle aria-label="${theme === "light" ? "Treci la tema întunecată" : "Treci la tema luminoasă"}" title="Schimbă tema">${icon(theme === "light" ? "moon" : "sun")}</button>`;
+  if (device === "desktop") {
+    return `<div class="app">
+      <a class="skip" href="#${id}">Sari la conținut</a>
+      <header class="topbar">
+        <div class="logo-slot"><a class="wordmark" href="#">Unitel</a></div>
+        <span class="spacer"></span>
+        ${themeBtn}
+        <div class="user"><span>${EMAIL[role]}</span><span class="role">${ROLE[role]}</span></div>
+      </header>
+      <nav class="sidebar" aria-label="Navigare principală"><ul>${nav}</ul></nav>
+      <main class="content" id="${id}">${body}</main>
+    </div>`;
+  }
+  return `<div class="app">
+    <a class="skip" href="#${id}">Sari la conținut</a>
+    <header class="topbar">
+      <button class="iconbtn" type="button" aria-label="Deschide meniul" aria-expanded="false">${icon("menu")}</button>
+      <div class="logo-slot"><a class="wordmark" href="#">Unitel</a></div>
+      <span class="spacer"></span>
+      ${themeBtn}
+      <span class="badge standard" title="${EMAIL[role]}">${ROLE[role]}</span>
+    </header>
+    <main class="content" id="${id}">${body}</main>
+  </div>`;
+}
+
+/* ---------- page parts ---------- */
+const TITLE = "Ce produse merită să listez pe eMAG săptămâna asta?";
+const head = (meta) => `<div class="pagehead"><h1>${TITLE}</h1><p class="meta">${meta}</p></div>`;
+const META_NOW = `<span>${icon("calendar", 16)} Topul din luni, 28 decembrie 2026, 07:00</span><span>Export eMAG din 23 decembrie 2026</span>`;
+const META_PREV = `<span>${icon("calendar", 16)} Topul din luni, 21 decembrie 2026, 07:00 (anterior)</span><span>Export eMAG din 16 decembrie 2026</span>`;
+
+const badge = (h) => h === "super" ? `<span class="badge super">${icon("flame", 14)}Super Hot</span>`
+  : h === "hot" ? `<span class="badge hot">${icon("flame", 14)}Hot</span>` : `<span class="badge standard">Standard</span>`;
+const sellers = (n) => n === 0 ? "0 vânzători" : n === 1 ? "1 vânzător" : `${n} vânzători`;
+
+function chain(p) {
+  const market = p.market
+    ? (p.market.source === "emag"
+        ? `<span class="seg"><span class="lbl">Piața eMAG</span> <span class="val">${lei(p.market.bani)}</span></span>`
+        : `<span class="seg"><span class="lbl">Preț manual (${p.market.site})</span> <span class="val">${lei(p.market.bani)}</span></span>`)
+    : p.guide
+      ? `<span class="seg"><span class="lbl">Piața eMAG</span> <span class="val">orientativ ${lei(p.guide)}</span></span>`
+      : `<span class="seg"><span class="lbl">Piața eMAG</span> <span class="val" aria-label="nu există">—</span></span>`;
+  const arrow = `<span class="arrow" aria-hidden="true">→</span>`;
+  return `<p class="chain"><span class="sr">Lanțul prețului: </span>
+    <span class="seg"><span class="lbl">Cost NOD (fără TVA)</span> <span class="val">${lei(p.nod)}</span></span>${arrow}
+    ${market}${arrow}
+    <span class="seg seg-final"><span class="lbl">Preț recomandat</span> <span class="val strong">${leiWhole(p.price)}</span></span></p>`;
+}
+
+function card(p, i, { device, role }) {
+  const img = p.imageFailed
+    ? `<div class="img missing" role="img" aria-label="Fără imagine">${icon("imageoff", 20)}<span>Fără imagine</span></div>`
+    : `<div class="img" role="img" aria-label="Imaginea produsului (mock)">${MOCK_IMG()}</div>`;
+  const canReject = role !== "owner";
+  const actions = `<div class="cardactions">
+      <a class="btn secondary" href="#">Vezi calculul<span class="sr"> pentru ${p.name}</span></a>
+      ${canReject ? `<button class="btn secondary" type="button">${icon("x", 16)}Respinge<span class="sr"> ${p.name}</span></button>` : ""}
+    </div>`;
+  const facts = `<div class="facts">${badge(p.hot)}<span>${sellers(p.sellers)}</span><span>Stoc NOD: <span class="num">${p.stock} buc.</span></span></div>`;
+  const stockWarn = p.stock === 0
+    ? `<p class="stockwarn">${icon("alert", 16)}<span>Stoc NOD 0 – verifică disponibilitatea</span></p>` : "";
+  const why = `<p class="reason"><strong>De ce merită:</strong> ${reason(p)}</p>`;
+  const name = `<h3 class="name" title="${p.name}"><a href="#">${p.name}</a></h3>`;
+  const pricebox = `<div class="pricebox"><span class="pricelabel">Preț recomandat</span><span class="price">${leiWhole(p.price)}</span>
+    <span class="adaos">Adaos ${pct(p.adaosBp)} · ${lei(p.adaosBani)}</span>${actions}</div>`;
+  if (device === "desktop") {
+    return `<li class="card"><span class="rank" aria-label="Locul ${i + 1}">${i + 1}</span>${img}
+      <div class="main-col">${name}${facts}${why}${stockWarn}</div>${pricebox}<div class="chainrow">${chain(p)}</div></li>`;
+  }
+  return `<li class="card">${img}
+    <div class="main-col"><span class="rank">Locul ${i + 1}</span>${name}</div>
+    <div class="full">${facts}${why}${stockWarn}${chain(p)}</div>${pricebox}</li>`;
+}
+const list = (items, o) => `<ol class="top" aria-label="Topul săptămânal, 5 produse">${items.map((p, i) => card(p, i, o)).join("")}</ol>`;
+
+const alertBox = (kind, ic, title, text, extra = "") =>
+  `<div class="alert ${kind}" role="${kind === "danger" ? "alert" : "status"}">${icon(ic)}<div class="body"><strong>${title}</strong>${text}</div>${extra}</div>`;
+
+/* ---------- states ---------- */
+const STATES = {
+  success: (o) => head(META_NOW) + list(TOP, o),
+  emptyFirst: (o) => head(`<span>${icon("calendar", 16)} Următorul top: luni, 28 decembrie 2026, 07:00</span>`) +
+    `<div class="empty">${icon("list", 32)}<h2>Nu există încă un top</h2>
+      <p>Primul top se generează luni, 28 decembrie 2026, la 07:00, după importul catalogului NOD. Pentru el e nevoie și de exportul de oportunități eMAG.</p>
+      ${o.role === "operator" ? "" : `<a class="btn primary" href="#">${icon("upload", 16)}Încarcă exportul</a>`}</div>`,
+  emptyStopped: (o) => head(`<span>${icon("calendar", 16)} Rularea din luni, 28 decembrie 2026, 07:00</span><span>Export eMAG din 23 decembrie 2026</span>`) +
+    alertBox("danger", "xcircle", "Importul NOD a fost oprit, iar topul nu s-a generat.",
+      `8% dintre prețurile din catalogul NOD sunt zero (pragul este 5%). Nu există un top anterior, așa că nu se afișează produse.${o.role === "operator" ? "" : ' <a href="#">Vezi istoricul</a>'}`) +
+    `<div class="empty">${icon("list", 32)}<h2>Nu există încă un top</h2><p>Topul se generează la următoarea rulare cu un catalog NOD corect: luni, 4 ianuarie 2027, la 07:00.</p></div>`,
+  loading: (o) => `<div aria-busy="true"><span class="sr" role="status">Se încarcă topul</span>` +
+    `<div class="pagehead"><h1>${TITLE}</h1><p class="meta"><span class="sk line" style="width:280px"></span><span class="sk line" style="width:200px"></span></p></div>` +
+    `<ol class="top" aria-hidden="true">${Array.from({ length: 5 }, () => o.device === "desktop"
+      ? `<li class="card"><span class="sk" style="width:20px;height:28px"></span><span class="sk" style="width:64px;height:64px"></span>
+          <div class="main-col"><div class="sk" style="width:60%;height:24px;margin-bottom:12px"></div><div class="sk line" style="width:40%;margin-bottom:12px"></div><div class="sk line" style="width:95%;margin-bottom:8px"></div><div class="sk line" style="width:55%"></div></div>
+          <div class="pricebox"><span class="sk" style="width:110px;height:32px"></span><span class="sk line" style="width:150px"></span><span class="sk" style="width:240px;height:40px;margin-top:12px"></span></div>
+          <div class="chainrow"><div class="sk line" style="width:70%;margin-top:12px"></div></div></li>`
+      : `<li class="card"><span class="sk" style="width:56px;height:56px"></span><div><div class="sk line" style="width:40%;margin-bottom:8px"></div><div class="sk line" style="width:90%"></div></div>
+          <div class="full"><div class="sk line" style="width:60%;margin-bottom:12px"></div><div class="sk line" style="width:100%;margin-bottom:8px"></div><div class="sk line" style="width:70%;margin-bottom:16px"></div>
+          <div class="sk line" style="width:100%;margin-bottom:8px"></div><div class="sk line" style="width:100%;margin-bottom:8px"></div><div class="sk line" style="width:100%;margin-bottom:16px"></div>
+          <div class="sk" style="width:110px;height:32px;margin-bottom:12px"></div><div class="sk" style="width:100%;height:44px"></div></div></li>`).join("")}</ol></div>`,
+  errorOwner: (o) => head(META_PREV) +
+    alertBox("danger", "xcircle", "Topul din 28 decembrie 2026 nu s-a generat: catalogul NOD pare anormal.",
+      `Are 3.812 produse, cu 62% mai puține decât la importul anterior (10.046; pragul este 30%). Se afișează topul anterior. <a href="#">Vezi istoricul</a>`) +
+    list(TOP, o),
+  errorOperator: (o) => head(META_PREV) +
+    alertBox("warning", "alert", "Topul afișat e cel anterior.", "Topul din 21 decembrie 2026.") + list(TOP, o),
+  afterReject: (o) => head(META_NOW) +
+    alertBox("success", "check", "„Modul releu 4 canale 5V” a fost respins pentru 90 de zile.",
+      `A urcat în top „Senzor de temperatură DS18B20 impermeabil, set 5 buc”.`,
+      `<div class="actions"><button class="btn secondary" type="button">${icon("undo", 16)}Anulează</button></div>`) +
+    list(AFTER_REJECT, o),
+  long: (o) => head(META_NOW) + list(LONG, o),
+};
+
+/* ---------- the sections of the mock ---------- */
+const SECTIONS = [
+  ["Succes · 5 produse", "Topul nou, în ordinea D-022 (hotness, vânzători, adaos în lei). Pe fiecare card: motivul (cerere, concurență, adaos), apoi lanțul prețului: cost NOD → piața → preț recomandat. Toate rolurile au „Vezi calculul” (și numele produsului e link spre detaliu); operatorul are și „Respinge”. Locul 3: stoc NOD 0, cu avertisment (stocul nu exclude, D-025). Locul 4: exemplu de imagine NOD care nu se încarcă (un produs fără imagine nu intră în top, D-007); tot el are doar un preț orientativ (0 vânzători).",
+    [["success", "desktop", "light", "operator"], ["success", "desktop", "dark", "owner"], ["success", "phone", "light", "operator"], ["success", "phone", "dark", "operator"]]],
+  ["Gol · prima rulare, încă niciun top", "Pagina spune ce va apărea și când. Proprietarul și adminul primesc acțiunea „Încarcă exportul”; operatorul nu.",
+    [["emptyFirst", "desktop", "light", "owner"], ["emptyFirst", "phone", "dark", "operator"]]],
+  ["Gol · prima rulare, importul a fost oprit", "Nu există un top anterior: pagina spune de ce s-a oprit importul, fără produse (D-003). Link-ul spre istoric doar pentru proprietar și admin.",
+    [["emptyStopped", "desktop", "dark", "owner"], ["emptyStopped", "phone", "light", "owner"]]],
+  ["Încărcare · carduri schelet", "Scheletele păstrează forma finală a cardurilor; titlul rămâne. Animația se oprește la prefers-reduced-motion.",
+    [["loading", "desktop", "light", "operator"], ["loading", "phone", "dark", "operator"]]],
+  ["Eroare · topul anterior, cu bannerul de anomalie (proprietar)", "Proprietarul și adminul văd bannerul cu motivul și link spre istoric (D-003, P-09).",
+    [["errorOwner", "desktop", "light", "owner"], ["errorOwner", "phone", "dark", "owner"]]],
+  ["Eroare · topul anterior, doar nota (operator)", "Operatorul vede doar „Topul afișat e cel anterior”, fără motiv (D-003).",
+    [["errorOperator", "desktop", "dark", "operator"], ["errorOperator", "phone", "light", "operator"]]],
+  ["După respingere", "Produsul respins dispare, următorul eligibil urcă (D-029, de confirmat la demo); mesajul oferă „Anulează”, care readuce produsul la locul lui.",
+    [["afterReject", "desktop", "light", "operator"], ["afterReject", "phone", "dark", "operator"]]],
+  ["Text lung · nume foarte lung, preț mare", "Numele se taie după 3 rânduri, cu numele complet în tooltip și în detaliul produsului; prețul nu se rupe.",
+    [["long", "desktop", "dark", "operator"], ["long", "phone", "light", "operator"]]],
+];
+
+const out = document.getElementById("states");
+/* ?sectiune=1..8 shows one section only (handy for review and screenshots) */
+const only = Number(new URLSearchParams(location.search).get("sectiune"));
+const shown = only ? SECTIONS.filter((_, i) => i + 1 === only) : SECTIONS;
+out.innerHTML = shown.map(([title, note, frames]) => `<section class="state"><h2>${title}</h2><p>${note}</p><div class="frames">${frames.map(([state, device, theme, role]) => {
+  const o = { device, theme, role };
+  return `<figure class="frame ${device}"><figcaption>${device === "desktop" ? "Desktop 1280 px" : "Telefon 360 px"} · ${theme === "light" ? "light" : "dark"} · ${ROLE[role]}</figcaption>
+    <div class="screen theme-${theme}">${shell(o, STATES[state](o))}</div></figure>`;
+}).join("")}</div></section>`).join("");
+
+/* theme switch: toggles the theme of its own frame */
+out.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-theme-toggle]");
+  if (!btn) return;
+  const screen = btn.closest(".screen");
+  const dark = screen.classList.toggle("theme-dark");
+  screen.classList.toggle("theme-light", !dark);
+  btn.innerHTML = icon(dark ? "sun" : "moon");
+  btn.setAttribute("aria-label", dark ? "Treci la tema luminoasă" : "Treci la tema întunecată");
+});
+</script>
+</body>
+</html>
