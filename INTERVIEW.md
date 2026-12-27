@@ -16,6 +16,8 @@ Mi-am pregătit o listă de întrebări, dar discuția nu a urmat-o: clientul a 
 - **Accesul:** urmează să-mi trimită utilizatorul și parola pentru API.
 - Mi-a arătat pe ecran panoul de oportunități din contul eMAG, cu nivelurile de hotness ale produselor.
 
+Întrebarea de pe pagina principală (reformulată de mine din discuția pe Meet, de confirmat la demo): „Ce produse merită să listez pe eMAG săptămâna asta?”
+
 ## 2. Întrebări și răspunsuri pe email (trimise pe 2026-12-21)
 
 Răspunsuri primite pe email pe 2026-12-22. Citatele sunt luate din email; am pus pe un singur rând textul care era pe mai multe, am lăsat link-ul spre compari.ro doar ca text și am omis datele de acces și semnătura.
