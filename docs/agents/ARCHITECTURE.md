@@ -18,6 +18,7 @@ come with later plans.
 | Configuration | `src/server/env.ts` | reads the environment; no fallback values | — |
 | Database access | `src/server/db/` | one pg pool + Drizzle per process; `checkDatabase` | PostgreSQL |
 | Migrations | `src/server/db/migrate.ts`, `drizzle/` | applies the versioned migrations at deploy | PostgreSQL |
+| Domain (pure) | `src/domain/` | price function (`price.ts`, D-018 – D-020) and money helpers (`money.ts`, D-009); no database, network or clock; shared by the web app and the future worker; relative `.ts` imports | — |
 
 ## Data flow
 `GET /health` → `checkDatabase()` → `select 1` on PostgreSQL (2 s timeout) → 200 or 503.
