@@ -145,7 +145,7 @@ From my previous project, [proiect_web1](https://github.com/AntoniaHorga/proiect
   source, date and changes (D-028). In production, products come only from real data; the seed adds
   only one test account per role.
 - Security as in P1: bcrypt cost 12; the session token stored as a hash; cookie httpOnly,
-  secure, sameSite; the role checked on the server for every action (D-015).
+  secure, sameSite; the role checked on the server for every action (D-030).
 - Light and dark theme; screenshots at desktop width and at 360 px.
 - Every view can be reproduced from its URL.
 - One PR per feature.

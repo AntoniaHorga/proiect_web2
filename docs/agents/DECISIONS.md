@@ -18,7 +18,6 @@
 - D-011 · The Google Merchant feed is out of scope
 - D-013 · Stack: Next.js + TypeScript, Drizzle, PostgreSQL 16, a separate Node worker
 - D-014 · Checks: Vitest on real PostgreSQL, Playwright, ESLint, Prettier, type-check
-- D-015 · Role permissions: owner, operator, admin; /health is public
 - D-016 · Styling: Tailwind CSS
 - D-017 · Deploy: AWS Lightsail with Docker Compose and Caddy; automatic deploy from main
 - D-018 · The sale price follows the market price; the adaos that results must be at least 16%
@@ -32,8 +31,8 @@
 - D-026 · NOD and Unitel access data live only in .env
 - D-027 · The client appears as „Echipa Unitel”
 - D-028 · Production data is real; the seed has only test accounts; fixtures are anonymized real extracts
-- D-029 · A rejection can be undone · _proposed_
-- D-030 · Role permissions per screen; the price rules are read-only · _proposed_
+- D-029 · A rejection can be undone; the next eligible product moves up
+- D-030 · Role permissions per screen; the price rules are read-only
 
 ---
 
@@ -143,15 +142,6 @@
 - **Evidence:** Q-003, Q-004
 - **Source:** user, 2026-12-14
 - **Confirmed:** 2026-12-14
-
-## D-015 · Role permissions: owner, operator, admin; /health is public
-- **Status:** approved
-- **Date:** 2026-12-14
-- **Rule:** The owner (proprietar) uploads the eMAG opportunities export (D-021) and edits the price rules. The operator types in prices found on Altex or compari.ro (D-019), confirms uncertain matches (D-024) and rejects products (D-023). The admin can do everything, accounts included. Permissions are checked on the server for each protected route. `/health` is public and returns no data. Who sees the anomaly alert: D-003.
-- **Why:** D-012, with one change: `/health` must answer without a login (monitoring, smoke test). It returns only the status of the app and the database. Changed on 2026-12-22 after the interview: the export upload (D-021) and the manual market price (D-019) are new actions; the repo owner assigned them.
-- **Rejected:** a single admin account; roles checked only in the UI; `/health` behind a login.
-- **Evidence:** `docs/SCOPE.md`; Q-013; plan „Scheletul aplicației, /health și CI” (2026-12-14); INTERVIEW.md §2
-- **Source:** user, 2026-12-14; changed 2026-12-22
 
 ## D-016 · Styling: Tailwind CSS
 - **Status:** approved
@@ -278,17 +268,18 @@
 - **Evidence:** Q-018, Q-019; INTERVIEW.md (Acord); AGENTS.md §7
 - **Source:** the repo owner, 2026-12-22
 
-## D-029 · A rejection can be undone
-- **Status:** proposed
+## D-029 · A rejection can be undone; the next eligible product moves up
+- **Status:** approved
 - **Date:** 2026-12-27
-- **Rule:** Right after the operator rejects a product (on DS-web2-top or DS-web2-product), a message offers „Anulează”; the screen DS-web2-rejected also has an undo button for each rejected product. Undoing a rejection removes it, as if it had never been made: the 90 days of D-023 no longer apply. The operator and the admin may undo; the owner only sees the list.
-- **Why:** The design guardrails ask that a destructive action asks for confirmation or offers undo (`docs/design/DESIGN.md`, States); a rejection hides a product for 90 days, so a wrong click must be reversible. The repo owner, 2026-12-27, in the review of the screen list.
+- **Rule:** Right after the operator rejects a product (on DS-web2-top or DS-web2-product), a message offers „Anulează”; the screen DS-web2-rejected also has an undo button for each rejected product. A rejection is an exclusion like the others (D-023): when the operator rejects a product from the current top, the next eligible product moves up, so the top keeps 5 products when there are enough. Undoing a rejection removes it, as if it had never been made: the 90 days of D-023 no longer apply and the product returns to its place. The same data and the same rejections always give the same top (D-006). The operator and the admin may undo; the owner only sees the list.
+- **To confirm at demo:** that a rejected product is replaced at once by the next eligible one.
+- **Why:** The design guardrails ask that a destructive action asks for confirmation or offers undo (`docs/design/DESIGN.md`, States); a rejection hides a product for 90 days, so a wrong click must be reversible. The repo owner, 2026-12-27, in the review of the screen list; the refill of the top also on 2026-12-27.
 - **Rejected:** a rejection that cannot be undone; asking the owner to undo it.
 - **Evidence:** `docs/design/registry.yaml` (DS-web2-top, DS-web2-product, DS-web2-rejected); D-023
 - **Source:** the repo owner, 2026-12-27
 
 ## D-030 · Role permissions per screen; the price rules are read-only
-- **Status:** proposed
+- **Status:** approved
 - **Date:** 2026-12-27
 - **Rule:** The owner (proprietar) uploads the eMAG export (D-021) and sees every screen except Conturi; the price rules are constants in the code (D-018 – D-020), shown read-only on DS-web2-settings, and nobody edits them in the app. The operator types in prices found on Altex or compari.ro (D-019), confirms uncertain matches (D-024), rejects products (D-023) and undoes a rejection (D-029); the operator has no access to the run history (DS-web2-runs, D-003). The admin can do everything, accounts included (DS-web2-accounts). The navigation shows only the screens a role may open. Permissions are checked on the server for each protected route and action. `/health` is public and returns no data. Who sees the anomaly alert: D-003.
 - **Why:** D-015, changed in the review of the screen list (the repo owner, 2026-12-27): the rules stay constants in the code, so a top stays reproducible without versioned rules (T-05); the run history holds the anomaly alerts, which the operator does not see (D-003); undo of a rejection is new (D-029).

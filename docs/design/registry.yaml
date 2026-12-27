@@ -7,7 +7,7 @@
 # each entry stays draft until its mock exists in mocks/ and is confirmed.
 # Roles: owner (proprietar), operator, admin. The admin can do everything the others can.
 # Permissions are checked on the server; a screen or action a role may not use leads to
-# DS-web2-not-allowed. Role rules: D-015 (D-030 proposed). Loading states use skeletons
+# DS-web2-not-allowed. Role rules: D-030. Loading states use skeletons
 # that keep the final layout.
 
 designs:
@@ -29,7 +29,7 @@ designs:
       - { label: Setări, to: DS-web2-settings, roles: [owner, operator, admin] }
       - { label: Conturi, to: DS-web2-accounts, roles: [admin] }
     requirements: [P-10, TC-15]
-    decisions: [D-015, D-030]
+    decisions: [D-030]
 
   - id: DS-web2-alert
     kind: component
@@ -81,7 +81,7 @@ designs:
       error: wrong credentials (no hint which field); too many attempts (rate limit)
       success: goes to DS-web2-top
     requirements: [TC-05, TC-06, P-10]
-    decisions: [D-015]
+    decisions: [D-030]
 
   - id: DS-web2-top
     kind: screen
@@ -100,7 +100,8 @@ designs:
       empty: first run, no top yet; if the import was stopped, why, with no products (D-003)
       loading: skeleton cards
       error: the top was stopped; the previous top is shown with the banner (owner, admin) or the note (operator)
-      success: the new top; after a rejection the product goes, with „Anulează”
+      success: the new top
+      after a rejection: the product goes and the next eligible product moves up, so the top keeps 5 when there are enough; a message offers „Anulează”, which puts the product back in its place (D-029, to confirm at the demo)
     requirements: [M-04, T-01, T-04, T-05, P-07, P-08, P-09, P-12, DoD-5]
     decisions: [D-003, D-006, D-007, D-021, D-022, D-023, D-029]
 
@@ -220,7 +221,7 @@ designs:
     states:
       loading: skeleton
       error: the page cannot be loaded
-    note: read-only; the rules are constants in the code (D-030 proposed)
+    note: read-only; the rules are constants in the code (D-030)
     requirements: [T-02, M-03, P-10]
     decisions: [D-018, D-019, D-020, D-030]
 
@@ -238,7 +239,7 @@ designs:
       error: email already used; weak password; the action failed
       success: account created, changed or deactivated
     requirements: [TC-05, P-10]
-    decisions: [D-015, D-030]
+    decisions: [D-030]
 
   - id: DS-web2-not-allowed
     kind: screen
@@ -248,4 +249,4 @@ designs:
     roles:
       anyone: reads what happened and goes back to DS-web2-top
     requirements: [P-10, TC-05]
-    decisions: [D-015]
+    decisions: [D-030]

@@ -11,6 +11,7 @@
 - D-012 · Role permissions: owner, operator, admin · _superseded-by D-015_
 - D-004 · The sale price is a pure function that applies Unitel's rules in a fixed order · _superseded-by D-018_
 - D-005 · Products are matched by EAN, then by manufacturer code with manual confirmation · _superseded-by D-024_
+- D-015 · Role permissions: owner, operator, admin; /health is public · _superseded-by D-030_
 
 ---
 
@@ -40,3 +41,12 @@
 - **Rejected:** automatic matching by name or model similarity.
 - **Evidence:** `docs/evidence/aprobare-profesor.md` (approval 2); `docs/SCOPE.md`
 - **Source:** user, 2026-12-14
+
+## D-015 · Role permissions: owner, operator, admin; /health is public
+- **Status:** superseded-by D-030
+- **Date:** 2026-12-14
+- **Rule:** The owner (proprietar) uploads the eMAG opportunities export (D-021) and edits the price rules. The operator types in prices found on Altex or compari.ro (D-019), confirms uncertain matches (D-024) and rejects products (D-023). The admin can do everything, accounts included. Permissions are checked on the server for each protected route. `/health` is public and returns no data. Who sees the anomaly alert: D-003.
+- **Why:** D-012, with one change: `/health` must answer without a login (monitoring, smoke test). It returns only the status of the app and the database. Changed on 2026-12-22 after the interview: the export upload (D-021) and the manual market price (D-019) are new actions; the repo owner assigned them.
+- **Rejected:** a single admin account; roles checked only in the UI; `/health` behind a login.
+- **Evidence:** `docs/SCOPE.md`; Q-013; plan „Scheletul aplicației, /health și CI” (2026-12-14); INTERVIEW.md §2
+- **Source:** user, 2026-12-14; changed 2026-12-22

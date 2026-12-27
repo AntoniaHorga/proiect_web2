@@ -65,7 +65,7 @@ O dată pe săptămână, aplicația:
 | Reguli de calitate | Un produs fără imagine nu se recomandă (D-007) | Confirmarea la demo; alte excluderi: Q-013 |
 | Explicație per produs | Pentru preț (ca în BRIEF: „prețul e X pentru că: …”) și pentru recomandare: pașii prețului, hotness, vânzători, stoc NOD (D-022) | Confirmarea la demo |
 | Potrivire cu confirmare manuală, fără să unească „X200” cu „X200 Pro” | După PNK, EAN și part_number normalizat; confirmare manuală la potrivirile nesigure dintre NOD și export (D-024) | Câmpurile NOD, verificate pe date reale |
-| Roluri | Proprietarul încarcă exportul eMAG și editează regulile de preț. Operatorul introduce prețuri de pe Altex sau compari.ro, confirmă potrivirile nesigure și respinge produse. Adminul poate tot (D-015) | — |
+| Roluri | Proprietarul încarcă exportul eMAG și vede regulile de preț, doar pentru citire. Operatorul introduce prețuri de pe Altex sau compari.ro, confirmă potrivirile nesigure, respinge produse și anulează o respingere; nu vede Istoricul. Adminul poate tot, inclusiv conturile (D-030, D-029) | — |
 
 ## Ce scoatem
 
