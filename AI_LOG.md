@@ -128,3 +128,12 @@
 - **Ce am primit:** de la agent, 10 decizii propuse și o listă de 14 contradicții și neclarități (de exemplu: ce înseamnă „sub piață”, dacă produsele Standard intră în top, ce se întâmplă dacă lista Unitel nu răspunde). Din chat, câte o variantă recomandată pentru fiecare, cele nesigure marcate „de confirmat la demo”.
 - **Ce am făcut cu ea:** am corectat două recomandări din chat. Prima: Claude propunea un plafon de 20% la adaos, dar pe Meet clientul spusese clar că pune prețul după piață, oricât de mare iese adaosul (exemplul cu cablul), așa că am cerut regula „prețul pieței − 2%, fără plafon”. A doua: Claude a recomandat să cer clientului acordul pentru inițiale, dar el a spus explicit că nu vrea numele lui, așa că am rămas la „Echipa Unitel” cu rolul și am întrebat profesorul dacă e suficient. Claude și-a corectat singur o recomandare după ce a recitit Lab 2: propusese seed cu date inventate, dar cursul cere seed real, așa că D-028 spune că producția folosește doar date reale, iar testele, extrase reale cu prețurile modificate. Agentul a adăugat de la el două lucruri bune: factorul de modificare a prețurilor nu se scrie în repo și o întrebare despre termenii NOD (Q-019).
 - **Ce am învățat:** sugestiile AI trebuie verificate cu ce știu eu de la client și cu cerințele cursului; de două ori recomandarea inițială nu se potrivea. E util ca agentul să listeze neclaritățile în loc să le rezolve singur, iar ce nu e sigur se marchează „de confirmat la demo”, nu se ghicește.
+
+
+## 2026-12-27 · Funcția de preț
+
+- **Unealta:** Claude Code (agentul) și Claude (chat)
+- **Ce am cerut:** agentului, un plan pentru funcția de preț după deciziile D-018 – D-020, cu teste pe exemplele clientului. Claude din chat l-am rugat să verifice planul.
+- **Ce am primit:** un plan cu o funcție pură, calcule cu numere întregi (fără erori de rotunjire) și 14 teste, apoi codul cu 15 teste.
+- **Ce am făcut cu ea:** la verificare am găsit o greșeală în plan: adaosul în lei din exemplul de 171 lei era 24,92 în loc de 23,92. Am cerut corectura și un test pentru ea, pentru că valoarea asta decide ordinea din top la egalitate. Apoi am aprobat planul.
+- **Ce am învățat:** e important să verific calculele din plan, nu doar ideea; o cifră greșită într-un exemplu putea ajunge într-un test greșit. Testele scrise întâi și văzute picând arată că testează ce trebuie.
