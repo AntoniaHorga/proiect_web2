@@ -1,5 +1,252 @@
 # docs/design/registry.yaml — every screen and shared component, by DS- ID.
 # Plans, commits, mocks and board files use the ID (tickets don't). kind: foundation | component | screen
 # status: draft (mock drawn) | approved (confirmed on the board) | implemented | deprecated (never delete an entry)
-# IDs: DS-web2-<name>. No screens yet.
-designs: []
+# IDs: DS-web2-<name>.
+#
+# The list of screens was approved by the repo owner on 2026-12-27. No mock is drawn yet:
+# each entry stays draft until its mock exists in mocks/ and is confirmed.
+# Roles: owner (proprietar), operator, admin. The admin can do everything the others can.
+# Permissions are checked on the server; a screen or action a role may not use leads to
+# DS-web2-not-allowed. Role rules: D-030. Loading states use skeletons
+# that keep the final layout.
+
+designs:
+  # ---------- components ----------
+  - id: DS-web2-shell
+    kind: component
+    status: draft
+    name: Antet și navigare
+    purpose: >-
+      Header with „Unitel” as bold text in the primary color, in a slot that can take the
+      logo later; the light/dark switch (follows the system, the choice is remembered); the
+      user with their role; sign out. Left sidebar on the laptop, a menu on the phone.
+    navigation:
+      - { label: Top, to: DS-web2-top, roles: [owner, operator, admin] }
+      - { label: Potriviri, to: DS-web2-matches, roles: [owner, operator, admin] }
+      - { label: Respinse, to: DS-web2-rejected, roles: [owner, operator, admin] }
+      - { label: Istoric, to: DS-web2-runs, roles: [owner, admin] }
+      - { label: Export, to: DS-web2-export, roles: [owner, operator, admin] }
+      - { label: Setări, to: DS-web2-settings, roles: [owner, operator, admin] }
+      - { label: Conturi, to: DS-web2-accounts, roles: [admin] }
+    requirements: [P-10, TC-15]
+    decisions: [D-030]
+
+  - id: DS-web2-alert
+    kind: component
+    status: draft
+    name: Mesaj (eroare, avertisment, succes)
+    purpose: >-
+      A message box with an icon and written text, never color alone; also the anomaly
+      banner and the Unitel-list error banner.
+    requirements: [P-09, P-12]
+    decisions: [D-003, D-023]
+
+  - id: DS-web2-hotness-badge
+    kind: component
+    status: draft
+    name: Eticheta de hotness
+    purpose: A filled pill with the level written out (Super Hot, Hot, Standard).
+    requirements: [M-04, P-07]
+    decisions: [D-022]
+
+  - id: DS-web2-price-explanation
+    kind: component
+    status: draft
+    name: Explicația prețului
+    purpose: The steps from computePrice, each with its numbers, in tabular figures.
+    requirements: [P-01, P-07]
+    decisions: [D-018, D-019, D-020]
+
+  - id: DS-web2-product-image
+    kind: component
+    status: draft
+    name: Imaginea produsului
+    purpose: >-
+      A small product image from NOD; a neutral placeholder (an outline icon on bg-muted,
+      with the text „Fără imagine”) when it is missing or fails to load.
+    requirements: [P-08]
+    decisions: [D-007]
+
+  # ---------- screens ----------
+  - id: DS-web2-login
+    kind: screen
+    status: draft
+    name: Autentificare
+    route: /login
+    roles:
+      anyone signed out: sign in with email and password
+    data: [email, parolă]
+    states:
+      loading: while signing in
+      error: wrong credentials (no hint which field); too many attempts (rate limit)
+      success: goes to DS-web2-top
+    requirements: [TC-05, TC-06, P-10]
+    decisions: [D-030]
+
+  - id: DS-web2-top
+    kind: screen
+    status: draft
+    name: Topul săptămânal
+    title: „Ce produse merită să listez pe eMAG săptămâna asta?” (reformulated from the Meet notes; to confirm at the demo)
+    route: / (a past week as /?saptamana=2026-W52)
+    roles:
+      owner: sees the top, the anomaly or Unitel-list banner with its reason; opens a product
+      operator: sees the top and only that „Topul afișat e cel anterior”; opens a product; rejects a product (confirmation, then a message with „Anulează”)
+      admin: everything above
+    data:
+      - 5 cards in the D-022 order; each with a small product image, name, hotness badge, sellers, recommended price (large, bold), adaos in % and in lei, NOD stock, a summary of the reason
+      - the date of the top and the date of the export it used
+    states:
+      empty: first run, no top yet; if the import was stopped, why, with no products (D-003)
+      loading: skeleton cards
+      error: the top was stopped; the previous top is shown with the banner (owner, admin) or the note (operator)
+      success: the new top
+      after a rejection: the product goes and the next eligible product moves up, so the top keeps 5 when there are enough; a message offers „Anulează”, which puts the product back in its place (D-029, to confirm at the demo)
+    requirements: [M-04, T-01, T-04, T-05, P-07, P-08, P-09, P-12, DoD-5]
+    decisions: [D-003, D-006, D-007, D-021, D-022, D-023, D-029]
+
+  - id: DS-web2-product
+    kind: screen
+    status: draft
+    name: Detaliul produsului
+    route: /produs/[id]
+    roles:
+      owner: sees everything
+      operator: types in a price from Altex or compari.ro (the price is recalculated); rejects the product for 90 days
+      admin: everything above
+    data:
+      - the product image (placeholder when missing)
+      - the full price explanation; the market price and its source; the guide price at 0 sellers
+      - hotness, sellers, NOD stock
+      - codes in monospace (EAN, part_number, PNK) and the match used
+      - purchase price and stock history
+    states:
+      loading: skeleton
+      error: product not found; an invalid typed-in price (message at the field)
+      not recommended: the reason in red, with an icon
+      success: typed-in price saved, price recalculated; rejected, with „Anulează”
+    requirements: [M-03, T-02, T-04, P-01, P-04, P-06, P-07, P-08, P-13, DoD-6]
+    decisions: [D-018, D-019, D-020, D-023, D-024, D-029]
+
+  - id: DS-web2-matches
+    kind: screen
+    status: draft
+    name: Potriviri de confirmat
+    route: /potriviri
+    roles:
+      owner: sees the list
+      operator: confirms or rejects a match
+      admin: everything above
+    data: [NOD product, candidates from the export, normalized code in monospace, why the match is uncertain]
+    states:
+      empty: „Nicio potrivire de confirmat”
+      loading: skeleton
+      error: the list cannot be loaded; the action failed
+      success: match confirmed or rejected
+    phone: one card per row
+    requirements: [T-03, M-02, DoD-2]
+    decisions: [D-024]
+
+  - id: DS-web2-rejected
+    kind: screen
+    status: draft
+    name: Produse respinse
+    route: /respinse
+    roles:
+      owner: sees the list
+      operator: undoes a rejection
+      admin: everything above
+    data: [product, who rejected it, when, the date from which it may come back (90 days)]
+    states:
+      empty: „Niciun produs respins”
+      loading: skeleton
+      error: the list cannot be loaded; the undo failed
+      success: rejection undone
+    requirements: [T-04]
+    decisions: [D-023, D-029]
+
+  - id: DS-web2-runs
+    kind: screen
+    status: draft
+    name: Istoricul rulărilor
+    route: /istoric
+    roles:
+      owner: sees every run, its alerts and its top
+      admin: same
+      operator: no access (D-003)
+    data:
+      - per weekly run - date, NOD import duration, products imported and changes (a repeated run shows „0 modificări”), status (generated / stopped for an anomaly / stopped for the Unitel list) with the reason
+      - exclusions by reason (already sold by Unitel, rejected, no image, 2+ sellers, adaos under 16%)
+      - purchase-price alerts over 15%
+      - a link to that week's top
+    states:
+      empty: „Nicio rulare încă”, with the next run (Monday 07:00)
+      loading: skeleton rows
+      error: the history cannot be loaded
+    phone: a table that scrolls only inside itself
+    requirements: [M-01, T-01, P-02, P-03, P-05, P-08, P-09, DoD-1]
+    decisions: [D-003, D-008, D-010, D-022, D-030]
+
+  - id: DS-web2-export
+    kind: screen
+    status: draft
+    name: Exportul eMAG și lista Unitel
+    route: /export (tabs - /export and /export/lista-unitel)
+    roles:
+      owner: uploads a new export; sees both tabs
+      operator: sees the last export's date and the Unitel list
+      admin: everything above
+    data:
+      export tab: the last export (date, rows, Super Hot / Hot / Standard counts) and the upload history
+      Unitel list tab: the products Unitel already sells (name, PNK, part_number, EAN, active) and the time and result of the last read
+    states:
+      empty: „Niciun export încărcat”, with „Încarcă exportul”; the Unitel list not read yet
+      loading: reading the file; loading the list
+      error: wrong sheet or missing columns, saying what is missing, the previous export kept; the last Unitel-list read failed (401, timeout, 5xx, empty), with its effect (the top was stopped)
+      success: „Export încărcat - N produse, data …”
+    phone: the Unitel list is a table that scrolls only inside itself
+    requirements: [M-02, P-11, P-12, T-04, TC-06]
+    decisions: [D-021, D-023]
+
+  - id: DS-web2-settings
+    kind: screen
+    status: draft
+    name: Setări - regulile de preț
+    route: /setari
+    roles:
+      owner: reads the rules
+      operator: reads the rules
+      admin: reads the rules
+    data: [the rules in force (market − 2%, minimum adaos 16%, 20% without a market price, default commission 18%), the source of each]
+    states:
+      loading: skeleton
+      error: the page cannot be loaded
+    note: read-only; the rules are constants in the code (D-030)
+    requirements: [T-02, M-03, P-10]
+    decisions: [D-018, D-019, D-020, D-030]
+
+  - id: DS-web2-accounts
+    kind: screen
+    status: draft
+    name: Conturi
+    route: /conturi
+    roles:
+      admin: creates accounts, changes a role, deactivates an account (with confirmation)
+    data: [user, role, status]
+    states:
+      empty: only the admin's own account
+      loading: skeleton rows
+      error: email already used; weak password; the action failed
+      success: account created, changed or deactivated
+    requirements: [TC-05, P-10]
+    decisions: [D-030]
+
+  - id: DS-web2-not-allowed
+    kind: screen
+    status: draft
+    name: Acces refuzat / pagină inexistentă
+    route: any route the role may not use, or that does not exist
+    roles:
+      anyone: reads what happened and goes back to DS-web2-top
+    requirements: [P-10, TC-05]
+    decisions: [D-030]

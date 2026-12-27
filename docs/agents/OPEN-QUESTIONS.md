@@ -123,7 +123,7 @@
 - **Status:** open
 - **Blocks:** the other exclusion rules
 - **Who answers:** Unitel, at the demo
-- **Known:** anomaly (D-003); matching (D-024); a product without an image is not recommended, still the default after the interview, to confirm at the demo (D-007); import in chunks (D-008); prices in bani (D-009); alerts on large purchase-price changes (D-010); no Google Merchant feed (D-011); role permissions (D-015). No category mapping is needed: neither the adaos (D-018) nor the commission (D-020) depends on the category.
+- **Known:** anomaly (D-003); matching (D-024); a product without an image is not recommended, still the default after the interview, to confirm at the demo (D-007); import in chunks (D-008); prices in bani (D-009); alerts on large purchase-price changes (D-010); no Google Merchant feed (D-011); role permissions (D-030). No category mapping is needed: neither the adaos (D-018) nor the commission (D-020) depends on the category.
 - **Unknown:** other exclusion rules (brands, words, price under a threshold).
 
 ## Q-014 · Which Definition of done and which twist apply to the adapted project?
