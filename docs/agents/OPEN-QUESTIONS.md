@@ -156,6 +156,7 @@
 - **Who answers:** the repo owner, from real NOD data; Unitel, at the demo
 - **Known:** defaults from the repo owner, 2026-12-22, to confirm at the demo: a catalog is abnormal with more than 30% fewer products than the previous import or more than 5% zero prices (D-003); an alert when a NOD price changes by more than 15% (D-010). The client's example is in lei.
 - **Unknown:** NOD's currency, checked on real data.
+- **Confirmed:** 2026-12-27
 
 ## Q-018 · May the app keep NOD's and Unitel's data, and what do the seed and the fixtures use?
 - **Status:** answered 2026-12-22
