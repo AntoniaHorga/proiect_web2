@@ -120,8 +120,9 @@ designs:
 
   - id: DS-web2-product
     kind: screen
-    status: draft
+    status: approved   # mock confirmed by the repo owner on 2026-12-29
     name: Detaliul produsului
+    mock: docs/design/mocks/DS-web2-product.html
     route: /produs/[id]
     roles:
       owner: sees everything
