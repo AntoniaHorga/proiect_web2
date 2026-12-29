@@ -12,6 +12,7 @@
 - D-004 · The sale price is a pure function that applies Unitel's rules in a fixed order · _superseded-by D-018_
 - D-005 · Products are matched by EAN, then by manufacturer code with manual confirmation · _superseded-by D-024_
 - D-015 · Role permissions: owner, operator, admin; /health is public · _superseded-by D-030_
+- D-030 · Role permissions per screen; the price rules are read-only · _superseded-by D-031_
 
 ---
 
@@ -50,3 +51,12 @@
 - **Rejected:** a single admin account; roles checked only in the UI; `/health` behind a login.
 - **Evidence:** `docs/SCOPE.md`; Q-013; plan „Scheletul aplicației, /health și CI” (2026-12-14); INTERVIEW.md §2
 - **Source:** user, 2026-12-14; changed 2026-12-22
+
+## D-030 · Role permissions per screen; the price rules are read-only
+- **Status:** superseded-by D-031
+- **Date:** 2026-12-27
+- **Rule:** The owner (proprietar) uploads the eMAG export (D-021) and sees every screen except Conturi; the price rules are constants in the code (D-018 – D-020), shown read-only on DS-web2-settings, and nobody edits them in the app. The operator types in prices found on Altex or compari.ro (D-019), confirms uncertain matches (D-024), rejects products (D-023) and undoes a rejection (D-029); the operator has no access to the run history (DS-web2-runs, D-003). The admin can do everything, accounts included (DS-web2-accounts). The navigation shows only the screens a role may open. Permissions are checked on the server for each protected route and action. `/health` is public and returns no data. Who sees the anomaly alert: D-003.
+- **Why:** D-015, changed in the review of the screen list (the repo owner, 2026-12-27): the rules stay constants in the code, so a top stays reproducible without versioned rules (T-05); the run history holds the anomaly alerts, which the operator does not see (D-003); undo of a rejection is new (D-029).
+- **Rejected:** rules edited by the owner and stored with versions (more data and code for no need the client stated); the operator seeing the run history.
+- **Evidence:** `docs/design/registry.yaml`; D-015; D-003
+- **Source:** the repo owner, 2026-12-27

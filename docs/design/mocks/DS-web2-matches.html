@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS-web2-matches · Potriviri de confirmat · mock (aprobat pe 2026-12-29)</title>
+<!--
+  Mock for DS-web2-matches (docs/design/registry.yaml), status approved: confirmed by the repo owner on 2026-12-29.
+  Only tokens from docs/design/DESIGN.md; the shell, style and wording rules of the approved mocks
+  DS-web2-top and DS-web2-product. One file, no build step: open it in a browser; ?sectiune=N shows one section.
+  All data is illustrative (mock): invented products, codes, accounts and dates; no real NOD prices.
+-->
+<style>
+  /* ---------- tokens (DESIGN.md) ---------- */
+  .theme-light {
+    --bg: #FFFFFF; --bg-subtle: #F7F7F7; --bg-muted: #EEEEEE;
+    --border: #E2E5E9; --border-strong: #7B8591;
+    --text: #333E48; --text-muted: #485260;
+    --primary: #0741FF; --primary-hover: #0533CC; --on-primary: #FFFFFF; --primary-subtle: #E8EEFF;
+    --danger: #B42318; --danger-subtle: #FDECEC;
+    --warning: #7A4F00; --warning-border: #B7791F; --warning-subtle: #FFF4D6;
+    --success: #157347; --success-subtle: #E6F4EC;
+    --hot-super: #DC3545; --on-hot-super: #FFFFFF;
+    --hot: #FD7E14; --on-hot: #0F141A;
+    --hot-standard: #E9ECEF; --on-hot-standard: #333E48;
+    --shadow-popover: 0 4px 12px rgb(0 0 0 / 0.08);
+    color-scheme: light;
+  }
+  .theme-dark {
+    --bg: #0F141A; --bg-subtle: #161C23; --bg-muted: #1E252E;
+    --border: #2C3540; --border-strong: #6B7684;
+    --text: #E6E9ED; --text-muted: #A3ADB8;
+    --primary: #7B9BFF; --primary-hover: #9CB3FF; --on-primary: #0F141A; --primary-subtle: #1A2547;
+    --danger: #FF7B86; --danger-subtle: #3A1A1E;
+    --warning: #F5C451; --warning-border: #F5C451; --warning-subtle: #3A2F12;
+    --success: #5CC98A; --success-subtle: #13301F;
+    --hot-super: #FF7B86; --on-hot-super: #0F141A;
+    --hot: #FFA066; --on-hot: #0F141A;
+    --hot-standard: #3A4350; --on-hot-standard: #E6E9ED;
+    --shadow-popover: 0 4px 12px rgb(0 0 0 / 0.40);
+    color-scheme: dark;
+  }
+  :root {
+    --font-sans: Inter, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+    --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+    --radius-sm: 8px; --radius-md: 12px; --radius-full: 9999px;
+    --duration-fast: 150ms; --duration-base: 200ms; --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root { --duration-fast: 0ms; --duration-base: 0ms; }
+  }
+
+  /* ---------- the mock page around the frames ---------- */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg-muted); color: var(--text); }
+  .page { padding: var(--space-8); }
+  .page > header { max-width: 1280px; margin-bottom: var(--space-8); }
+  .page h1.doc { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0 0 var(--space-2); }
+  .page p.doc { font-size: 14px; line-height: 20px; margin: 0 0 var(--space-2); color: var(--text-muted); }
+  .mockdata { display: inline-flex; gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--warning-border); background: var(--warning-subtle); color: var(--warning);
+    border-radius: var(--radius-sm); font-size: 14px; line-height: 20px; font-weight: 600; }
+  section.state { margin-bottom: var(--space-16); }
+  section.state > h2 { font-size: 20px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-1); }
+  section.state > p { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-4); max-width: 900px; }
+  .frames { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: flex-start; }
+  figure.frame { margin: 0; }
+  figure.frame > figcaption { font-size: 14px; line-height: 20px; font-weight: 600; margin-bottom: var(--space-2); }
+  .screen { border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden;
+    background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+  .desktop .screen { width: 1280px; }
+  .phone .screen { width: 360px; }
+
+  /* ---------- app shell (DS-web2-shell) ---------- */
+  .app { display: grid; grid-template-rows: 56px auto; min-height: 640px; }
+  .desktop .app { grid-template-columns: 240px 1fr; }
+  .topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-3);
+    padding: 0 var(--space-4); border-bottom: 1px solid var(--border); background: var(--bg); }
+  .logo-slot { display: flex; align-items: center; min-width: 0; }
+  .logo-slot .wordmark { font-size: 18px; line-height: 28px; font-weight: 700; color: var(--primary); text-decoration: none; }
+  .topbar .spacer { flex: 1; }
+  .user { display: flex; flex-direction: column; align-items: flex-end; font-size: 14px; line-height: 20px; }
+  .user .role { font-size: 12px; line-height: 16px; color: var(--text-muted); font-weight: 600; }
+  .iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); cursor: pointer;
+    transition: background var(--duration-fast) var(--ease-standard); }
+  .iconbtn:hover { background: var(--bg-muted); }
+  .sidebar { background: var(--bg-subtle); border-right: 1px solid var(--border); padding: var(--space-4) var(--space-3); }
+  .sidebar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+  .sidebar a { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font-size: 14px; line-height: 20px;
+    transition: background var(--duration-fast) var(--ease-standard); }
+  .sidebar a:hover { background: var(--bg-muted); }
+  .sidebar a[aria-current="page"] { background: var(--primary-subtle); color: var(--primary); font-weight: 600; }
+  main.content { min-width: 0; padding: var(--space-8) var(--space-8) var(--space-12); }
+  .phone main.content { padding: var(--space-4) var(--space-4) var(--space-8); }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: var(--space-4); top: var(--space-2); z-index: 1; background: var(--bg); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+
+  /* focus ring: primary, 2 px, on every focusable element */
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  /* ---------- page header ---------- */
+  .pagehead h1 { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0 0 var(--space-2); }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-6); }
+  .phone .meta { flex-direction: column; margin-bottom: var(--space-4); }
+
+  /* ---------- messages (DS-web2-alert) ---------- */
+  .alert { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm); border: 1px solid; font-size: 14px; line-height: 20px; margin-bottom: var(--space-6); }
+  .alert svg { flex: none; margin-top: 2px; }
+  .alert .body { flex: 1; min-width: 0; }
+  .alert strong { display: block; font-weight: 600; }
+  .alert.danger { background: var(--danger-subtle); border-color: var(--danger); color: var(--danger); }
+  .alert.warning { background: var(--warning-subtle); border-color: var(--warning-border); color: var(--warning); }
+  .alert.success { background: var(--success-subtle); border-color: var(--success); color: var(--success); }
+  .alert a { color: inherit; font-weight: 600; }
+  .alert .actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .phone .alert { flex-wrap: wrap; margin-bottom: var(--space-4); }
+  .phone .alert .actions { flex-basis: 100%; padding-left: 32px; }
+
+  /* ---------- buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 40px;
+    padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); font: inherit; font-size: 14px; line-height: 20px;
+    font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: none; transition: background var(--duration-fast) var(--ease-standard); }
+  .btn.primary { background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary); }
+  .btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
+  .btn.secondary:hover { background: var(--bg-muted); }
+  .alert .btn.secondary { color: inherit; border-color: currentColor; }
+  .phone .btn { min-height: 44px; }
+
+  /* ---------- cards ---------- */
+  ol.top { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+  .card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); }
+  .desktop .card { display: grid; grid-template-columns: 32px 64px minmax(0, 1fr) 280px; gap: var(--space-4); align-items: start; }
+  .phone .card { padding: var(--space-4); display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-3); }
+  .rank { font-size: 20px; line-height: 28px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .phone .rank { font-size: 14px; line-height: 20px; }
+  .img { width: 64px; height: 64px; border-radius: var(--radius-sm); background: var(--bg-muted); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--text-muted); }
+  .phone .img { width: 56px; height: 56px; }
+  .img.missing { flex-direction: column; gap: 2px; font-size: 12px; line-height: 16px; text-align: center; }
+  .name { font-size: 18px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-2); overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .name a { color: var(--primary); text-decoration: none; }
+  .name a:hover { color: var(--primary-hover); text-decoration: underline; text-underline-offset: 3px; }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; font-size: 14px; line-height: 20px; color: var(--text-muted); margin-bottom: var(--space-2); }
+  .facts .num { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+  .reason { font-size: 16px; line-height: 24px; color: var(--text); margin: 0 0 var(--space-3); }
+  .desktop .main-col > :last-child { margin-bottom: 0; }
+  .reason strong { font-weight: 600; }
+  .phone .reason { font-size: 14px; line-height: 20px; }
+  .stockwarn { display: inline-flex; gap: var(--space-2); align-items: center; margin: 0 0 var(--space-3); padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--warning-border); background: var(--warning-subtle); color: var(--warning); border-radius: var(--radius-sm);
+    font-size: 14px; line-height: 20px; font-weight: 600; }
+  .stockwarn svg { flex: none; }
+  .chain { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); margin: 0; padding-top: var(--space-3);
+    border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .chain .seg { white-space: nowrap; }
+  .chain .lbl { color: var(--text-muted); }
+  .chain .val { color: var(--text); font-weight: 600; }
+  .chain .val.strong { font-weight: 700; }
+  .chain .arrow { color: var(--text-muted); }
+  .desktop .chainrow { grid-column: 3 / -1; margin-top: calc(-1 * var(--space-1)); }
+  .phone .chain { flex-direction: column; align-items: flex-start; gap: 0; }
+  .phone .chain .arrow { display: none; }
+  .phone .chain .seg { display: flex; justify-content: space-between; width: 100%; }
+  /* phone: the chain ends at the market; the big price has its own label; the adaos is in the reason */
+  .phone .chain .seg-final, .phone .chain .arrow { display: none; }
+  .phone .adaos { display: none; }
+  .pricelabel { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .desktop .pricelabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pricebox { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); }
+  .phone .pricebox { grid-column: 1 / -1; text-align: left; align-items: flex-start; }
+  .price { font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .adaos { font-size: 14px; line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cardactions { display: flex; gap: var(--space-2); margin-top: var(--space-3); justify-content: flex-end; }
+  .phone .cardactions { justify-content: flex-start; width: 100%; }
+  .phone .cardactions .btn { flex: 1; }
+  .phone .main-col { min-width: 0; }
+  .phone .full { grid-column: 1 / -1; min-width: 0; }
+  .main-col { min-width: 0; }
+
+  /* hotness pill (DS-web2-hotness-badge) */
+  .badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: var(--radius-full);
+    font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; }
+  .badge.super { background: var(--hot-super); color: var(--on-hot-super); font-weight: 700; }
+  .badge.hot { background: var(--hot); color: var(--on-hot); }
+  .badge.standard { background: var(--hot-standard); color: var(--on-hot-standard); }
+
+  /* empty state */
+  .empty { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-10) var(--space-6); text-align: center; }
+  .empty svg { color: var(--text-muted); }
+  .empty h2 { font-size: 20px; line-height: 28px; font-weight: 700; margin: var(--space-3) 0 var(--space-2); }
+  .empty p { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 auto var(--space-4); max-width: 520px; }
+
+  /* skeleton */
+  .sk { background: var(--bg-muted); border-radius: var(--radius-sm); }
+  .sk.line { height: 16px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sk { animation: pulse 1.6s var(--ease-standard) infinite; }
+    @keyframes pulse { 50% { opacity: 0.55; } }
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .menu-open .sidebar { display: block; }
+
+  /* ---------- DS-web2-product ---------- */
+  .back { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; font-size: 14px; line-height: 20px; color: var(--primary); text-decoration: none; font-weight: 600; margin-bottom: var(--space-2); }
+  .back:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .phead { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-6); }
+  .desktop .phead { display: grid; grid-template-columns: 96px minmax(0, 1fr) 240px; gap: var(--space-6); align-items: start; }
+  .phone .phead { padding: var(--space-4); display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-3); margin-bottom: var(--space-4); }
+  .phead .img { width: 96px; height: 96px; }
+  .phone .phead .img { width: 64px; height: 64px; }
+  .phead h1 { font-size: 20px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-2); overflow-wrap: anywhere; }
+  .phone .phead h1 { font-size: 18px; line-height: 28px; }
+  .phead .reason { margin: 0; }
+  .phead .stockwarn { margin: var(--space-3) 0 0; }
+  .phone .phead .full { grid-column: 1 / -1; min-width: 0; }
+  .phead .pricebox { gap: 0; }
+  .phead .pricebox .price { margin-bottom: var(--space-1); }
+  .phone .phead .pricebox { grid-column: 1 / -1; }
+  .verdict { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: var(--radius-full); font-size: 12px; line-height: 16px; font-weight: 600; border: 1px solid; }
+  .verdict.yes { color: var(--success); background: var(--success-subtle); border-color: var(--success); }
+  .verdict.no { color: var(--danger); background: var(--danger-subtle); border-color: var(--danger); }
+  .reason.no strong { color: var(--danger); }
+
+  .cols { display: grid; gap: var(--space-6); }
+  .desktop .cols { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .phone .cols { gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+  .cols > div { min-width: 0; }
+  .panel { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); }
+  .phone .panel { padding: var(--space-4); }
+  .panel + .panel { margin-top: var(--space-6); }
+  .phone .panel + .panel { margin-top: var(--space-4); }
+  .panel h2 { font-size: 18px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-1); }
+  .panel .sub { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-4); }
+
+  /* the receipt */
+  .receipt { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .receipt th, .receipt td { text-align: left; vertical-align: top; padding: var(--space-3) 0; border-top: 1px solid var(--border); }
+  .receipt tr:first-child > * { border-top: 0; }
+  .receipt th { font-weight: 600; padding-right: var(--space-4); }
+  .receipt th .src { display: block; font-weight: 400; color: var(--text-muted); }
+  .receipt td.calc { color: var(--text-muted); padding-right: var(--space-4); }
+  .receipt td.val { text-align: right; font-weight: 600; white-space: nowrap; }
+  .receipt tr.cand th { padding-left: var(--space-4); font-weight: 400; }
+  .receipt tr.cand.unused td.val { color: var(--text-muted); font-weight: 400; }
+  .receipt tr.group th { padding-bottom: 0; }
+  .receipt tr.group + tr.cand > * { border-top: 0; }
+  .receipt tr.cand + tr.cand > * { border-top: 1px dashed var(--border); }
+  .receipt tr.total > * { border-top: 2px solid var(--border-strong); }
+  .receipt tr.total td.val { font-size: 20px; line-height: 28px; font-weight: 700; }
+  .receipt .ok { color: var(--success); font-weight: 600; display: inline-flex; gap: var(--space-1); align-items: center; }
+  .receipt .bad { color: var(--danger); font-weight: 600; display: inline-flex; gap: var(--space-1); align-items: center; }
+  .tag { display: inline-flex; align-items: center; padding: 0 var(--space-2); border-radius: var(--radius-full); font-size: 12px; line-height: 20px; font-weight: 600; margin-left: var(--space-2); white-space: nowrap; }
+  .tag.used { background: var(--primary-subtle); color: var(--primary); }
+  .tag.guide { background: var(--hot-standard); color: var(--on-hot-standard); }
+  .phone .receipt, .phone .receipt tbody, .phone .receipt tr { display: block; }
+  .phone .receipt tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); border-top: 1px solid var(--border); padding: var(--space-3) 0; }
+  .phone .receipt tr:first-child { border-top: 0; }
+  .phone .receipt th, .phone .receipt td { display: block; border: 0; padding: 0; }
+  .phone .receipt td.calc { grid-column: 1 / -1; grid-row: 2; font-size: 12px; line-height: 16px; margin-top: var(--space-1); }
+  .phone .receipt tr.cand { padding-left: var(--space-3); }
+  .phone .receipt tr.cand th { padding-left: 0; }
+  .phone .receipt tr.group { padding-bottom: 0; }
+  .phone .receipt tr.group + tr.cand { border-top: 0; }
+  .phone .receipt tr.cand + tr.cand { border-top: 1px dashed var(--border); }
+  .phone .receipt tr.total { border-top: 2px solid var(--border-strong); }
+
+  /* forms */
+  .field { margin-bottom: var(--space-4); }
+  .field > label, .field > .legend { display: block; font-size: 14px; line-height: 20px; font-weight: 600; margin-bottom: var(--space-1); }
+  .field .hint { display: block; font-size: 12px; line-height: 16px; color: var(--text-muted); margin-top: var(--space-1); }
+  .input { display: flex; align-items: center; min-height: 44px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); }
+  .input input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; line-height: 24px; padding: var(--space-2) var(--space-3); font-variant-numeric: tabular-nums; }
+  .input input:focus { outline: none; }
+  .input input::placeholder { color: var(--text-muted); opacity: 1; }
+  .input:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .input .suffix { padding-right: var(--space-3); color: var(--text-muted); font-size: 14px; }
+  .input.invalid { border-color: var(--danger); border-width: 2px; }
+  .fielderr { display: flex; gap: var(--space-1); align-items: flex-start; color: var(--danger); font-size: 14px; line-height: 20px; margin-top: var(--space-1); font-weight: 600; }
+  .fielderr svg { flex: none; margin-top: 2px; }
+  .seg-ctl { display: flex; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; }
+  .seg-ctl label { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; position: relative; }
+  .seg-ctl label + label { border-left: 1px solid var(--border-strong); }
+  .seg-ctl input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg-ctl label:has(input:checked) { background: var(--primary-subtle); color: var(--primary); }
+  .seg-ctl label:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: -2px; }
+  .readonly { font-size: 14px; line-height: 20px; margin: 0; }
+  .readonly .num { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .readonly a { color: var(--primary); }
+  .btn.block { width: 100%; }
+
+  /* codes */
+  dl.codes { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; font-size: 14px; line-height: 20px; }
+  dl.codes dt { color: var(--text-muted); }
+  dl.codes dd { margin: 0; overflow-wrap: anywhere; }
+  .mono { font-family: var(--font-mono); font-size: 14px; }
+  .match { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; }
+  .match strong { display: block; margin-bottom: var(--space-1); }
+
+  /* history */
+  table.hist { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  table.hist th, table.hist td { padding: 0 var(--space-3); height: 40px; border-top: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  table.hist th:first-child, table.hist td:first-child { text-align: left; padding-left: 0; }
+  table.hist td:last-child, table.hist th:last-child { padding-right: 0; }
+  table.hist thead th { border-top: 0; color: var(--text-muted); font-weight: 600; }
+  table.hist tr.now td { font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  .spark { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .spark svg { color: var(--primary); flex: none; }
+  .histalert { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--warning); font-weight: 600; margin-right: var(--space-2); }
+  .histalert svg { flex: none; }
+
+  /* reject + dialog */
+  .danger-zone p { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-3); }
+  .dialog-wrap { position: relative; }
+  .dialog { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-popover); padding: var(--space-6); margin-top: var(--space-3); }
+  .dialog h3 { font-size: 18px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-2); }
+  .dialog p { font-size: 14px; line-height: 20px; margin: 0 0 var(--space-4); color: var(--text); }
+  .dialog .row { display: flex; gap: var(--space-2); justify-content: flex-end; flex-wrap: wrap; }
+
+  /* not found */
+  .notfound { text-align: center; padding: var(--space-12) var(--space-6); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .notfound svg { color: var(--text-muted); }
+  .notfound h1 { font-size: 20px; line-height: 28px; font-weight: 700; margin: var(--space-3) 0 var(--space-2); }
+  .notfound p { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 auto var(--space-4); max-width: 480px; }
+
+  /* ---------- shared by the plain screens ---------- */
+  .desktop .app.signedout { grid-template-columns: 1fr; }
+  .pagehead .lead { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-6); max-width: 720px; }
+  .phone .pagehead .lead { margin-bottom: var(--space-4); }
+  .tblwrap { border: 1px solid var(--border); border-radius: var(--radius-md); overflow-x: auto; background: var(--bg); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .tbl th, .tbl td { height: 40px; padding: var(--space-2) var(--space-4); border-top: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  .tbl thead th { border-top: 0; color: var(--text-muted); font-weight: 600; white-space: nowrap; background: var(--bg-subtle); }
+  .tbl .num { text-align: right; white-space: nowrap; }
+  .tbl .nowrap { white-space: nowrap; }
+  .tbl td.cname { min-width: 220px; overflow-wrap: anywhere; }
+  .tbl a { color: var(--primary); font-weight: 600; text-decoration: none; }
+  .tbl a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .tbl tr.sel td { background: var(--primary-subtle); }
+  .caption { font-size: 12px; line-height: 16px; color: var(--text-muted); margin: var(--space-2) 0 0; }
+  .verdict.warn { color: var(--warning); background: var(--warning-subtle); border-color: var(--warning-border); }
+  .verdict.neutral { color: var(--on-hot-standard); background: var(--hot-standard); border-color: var(--hot-standard); }
+  .rowcards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .rowcard { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4); font-size: 14px; line-height: 20px; }
+  .rowcard .t { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0 0 var(--space-1); overflow-wrap: anywhere; }
+  .rowcard .t a { color: var(--primary); text-decoration: none; }
+  .rowcard .m { color: var(--text-muted); margin: 0 0 var(--space-1); }
+  .rowcard .btn { margin-top: var(--space-3); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4); margin: 0; }
+  .stat dt { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .stat dd { margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tabs { display: flex; gap: var(--space-2); border-bottom: 1px solid var(--border); margin-bottom: var(--space-6); }
+  .tabs a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-3); color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs a:hover { color: var(--text); }
+  .tabs a[aria-current="page"] { color: var(--primary); border-bottom-color: var(--primary); }
+  .phone .tabs { margin-bottom: var(--space-4); }
+  .dropzone { border: 2px dashed var(--border-strong); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .dropzone svg { color: var(--text-muted); }
+  .dropzone p { margin: var(--space-2) 0 var(--space-4); }
+  .progress { height: 8px; border-radius: var(--radius-full); background: var(--bg-muted); overflow: hidden; margin-top: var(--space-3); }
+  .progress span { display: block; height: 100%; width: 60%; background: var(--primary); border-radius: var(--radius-full); }
+  .select { appearance: none; min-height: 40px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font: inherit; font-size: 14px; padding: 0 var(--space-8) 0 var(--space-3);
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .phone .select { min-height: 44px; font-size: 16px; }
+  .gap { height: var(--space-6); }
+  .phone .gap { height: var(--space-4); }
+  .split { display: grid; gap: var(--space-6); }
+  .desktop .split { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+  .split > div { min-width: 0; }
+  .loginwrap { min-height: 560px; display: flex; align-items: center; justify-content: center; padding: var(--space-8) var(--space-4); }
+  .logincard { width: 100%; max-width: 400px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-8); }
+  .phone .logincard { padding: var(--space-6) var(--space-4); }
+  .logincard h1 { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0 0 var(--space-1); }
+  .logincard .sub { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-6); }
+  .logincard .foot { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: var(--space-4) 0 0; }
+  .btn[disabled] { opacity: 1; cursor: not-allowed; background: var(--bg-muted); color: var(--text-muted); border-color: var(--border-strong); }
+  .you { font-size: 12px; line-height: 16px; color: var(--text-muted); font-weight: 600; margin-left: var(--space-1); }
+  dl.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  dl.kv dt { color: var(--text-muted); }
+  dl.kv dd { margin: 0; font-weight: 600; }
+  .panel ul.plain { margin: 0; padding-left: var(--space-5); font-size: 14px; line-height: 20px; }
+  .src-id { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .candlist { list-style: none; margin: 0 0 var(--space-3); padding: 0; }
+  .candlist li { border-top: 1px solid var(--border); padding: var(--space-3) 0; }
+  .rowcard .tbl { margin-bottom: var(--space-3); }
+  .rowcard .tbl thead th { background: transparent; }
+  .phone .stats { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .select:disabled { cursor: not-allowed; background-color: var(--bg-muted); color: var(--text-muted); border-color: var(--border); }
+</style>
+</head>
+<body class="theme-light">
+<div class="page">
+  <header>
+    <h1 class="doc">DS-web2-matches · Potriviri de confirmat · mock (aprobat pe 2026-12-29)</h1>
+    <p class="doc">Tokens din <code>docs/design/DESIGN.md</code>, antetul, stilul și formulările din mock-urile aprobate <code>DS-web2-top</code> și <code>DS-web2-product</code>. Comutatorul de temă din antetul fiecărui cadru schimbă tema acelui cadru. Tab trece prin elementele focalizabile; inelul de focus e albastrul principal, 2 px. O singură secțiune: <code>?sectiune=1</code> … <code>?sectiune=7</code>.</p>
+    <p class="mockdata" role="note">Date ilustrative (mock): produse, coduri, conturi și date inventate; produsele și cifrele sunt cele din mock-urile Top și Detaliul produsului. Nu sunt prețuri NOD reale.</p>
+  </header>
+  <div id="states"></div>
+</div>
+<script>
+/* ---------- icons (outline, Lucide style) ---------- */
+const P = {
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+  xcircle: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
+  check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+  imageoff: '<path d="m2 2 20 20"/><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"/><path d="M13.5 13.5 6 21"/><path d="M18 12l3 3"/><path d="M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.05-.22 1.41-.59"/><path d="M21 15V5a2 2 0 0 0-2-2H9"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
+  list: '<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+  history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+};
+const icon = (name, size = 20) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>`;
+
+
+/* ---------- shared: icons beyond the top mock's set ---------- */
+Object.assign(P, {
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  ext: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  play: '<path d="m6 4 14 8-14 8z"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+});
+
+/* ---------- shell (DS-web2-shell): the same as in the approved mocks; `current` marks the nav item ---------- */
+const NAV = [
+  ["Top", "list", ["owner", "operator", "admin"]],
+  ["Potriviri", "link", ["owner", "operator", "admin"]],
+  ["Respinse", "ban", ["owner", "operator", "admin"]],
+  ["Istoric", "history", ["owner", "admin"]],
+  ["Export", "upload", ["owner", "operator", "admin"]],
+  ["Setări", "settings", ["owner", "operator", "admin"]],
+  ["Conturi", "users", ["admin"]],
+];
+const ROLE = { owner: "Proprietar", operator: "Operator", admin: "Admin" };
+const EMAIL = { owner: "proprietar@exemplu.ro", operator: "operator@exemplu.ro", admin: "admin@exemplu.ro" };
+let uid = 0;
+
+function shell({ device, theme, role, opts = {} }, body, current) {
+  const pending = opts.matches ?? 2;  /* nav counter: uncertain matches waiting */
+  const id = `f${++uid}`;
+  const themeBtn = `<button class="iconbtn" type="button" data-theme-toggle aria-label="${theme === "light" ? "Treci la tema întunecată" : "Treci la tema luminoasă"}" title="Schimbă tema">${icon(theme === "light" ? "moon" : "sun")}</button>`;
+  if (!role) {
+    return `<div class="app signedout"><a class="skip" href="#${id}">Sari la conținut</a>
+      <header class="topbar"><div class="logo-slot"><span class="wordmark">Unitel</span></div><span class="spacer"></span>${themeBtn}</header>
+      <main class="content" id="${id}">${body}</main></div>`;
+  }
+  const nav = NAV.filter(([, , r]) => r.includes(role))
+    .map(([label, ic]) => `<li><a href="#" ${label === current ? 'aria-current="page"' : ""}>${icon(ic)}${label === "Potriviri" && pending ? `Potriviri (${pending})` : label}</a></li>`).join("");
+  if (device === "desktop") {
+    return `<div class="app"><a class="skip" href="#${id}">Sari la conținut</a>
+      <header class="topbar"><div class="logo-slot"><a class="wordmark" href="#">Unitel</a></div><span class="spacer"></span>${themeBtn}
+        <div class="user"><span>${EMAIL[role]}</span><span class="role">${ROLE[role]}</span></div></header>
+      <nav class="sidebar" aria-label="Navigare principală"><ul>${nav}</ul></nav>
+      <main class="content" id="${id}">${body}</main></div>`;
+  }
+  return `<div class="app"><a class="skip" href="#${id}">Sari la conținut</a>
+    <header class="topbar"><button class="iconbtn" type="button" aria-label="Deschide meniul" aria-expanded="false">${icon("menu")}</button>
+      <div class="logo-slot"><a class="wordmark" href="#">Unitel</a></div><span class="spacer"></span>${themeBtn}
+      <span class="badge standard" title="${EMAIL[role]}">${ROLE[role]}</span></header>
+    <main class="content" id="${id}">${body}</main></div>`;
+}
+
+const alertBox = (kind, ic, title, text, extra = "") =>
+  `<div class="alert ${kind}" role="${kind === "danger" ? "alert" : "status"}">${icon(ic)}<div class="body"><strong>${title}</strong>${text}</div>${extra}</div>`;
+const badge = (h) => h === "super" ? `<span class="badge super">${icon("flame", 14)}Super Hot</span>`
+  : h === "hot" ? `<span class="badge hot">${icon("flame", 14)}Hot</span>` : `<span class="badge standard">Standard</span>`;
+const sellersTxt = (n) => n === 0 ? "0 vânzători" : n === 1 ? "1 vânzător" : `${n} vânzători`;
+const head = (title, lead = "") => `<div class="pagehead"><h1>${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}</div>`;
+const emptyBox = (ic, title, text, action = "") =>
+  `<div class="empty">${icon(ic, 32)}<h2>${title}</h2><p>${text}</p>${action}</div>`;
+const table = (cols, rows, label) =>
+  `<div class="tblwrap"><table class="tbl" aria-label="${label}"><thead><tr>${cols.map(([t, c]) => `<th scope="col" class="${c || ""}">${t}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+const skRows = (n, widths) => `<div class="tblwrap" aria-hidden="true"><table class="tbl"><tbody>${Array.from({ length: n }, () =>
+  `<tr>${widths.map((w) => `<td><span class="sk line" style="display:block;width:${w}"></span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const skCards = (n) => `<ul class="rowcards" aria-hidden="true">${Array.from({ length: n }, () =>
+  `<li class="rowcard"><div class="sk line" style="width:80%;margin-bottom:8px"></div><div class="sk line" style="width:50%;margin-bottom:8px"></div><div class="sk line" style="width:65%"></div></li>`).join("")}</ul>`;
+const loadingWrap = (label, inner) => `<div aria-busy="true"><span class="sr" role="status">${label}</span>${inner}</div>`;
+
+/* ---------- sections: ?sectiune=N shows one; each frame is [key, device, theme, role, opts] ---------- */
+function render(SECTIONS, frame) {
+  const out = document.getElementById("states");
+  const only = Number(new URLSearchParams(location.search).get("sectiune"));
+  const shown = only ? SECTIONS.filter((_, i) => i + 1 === only) : SECTIONS;
+  out.innerHTML = shown.map(([title, note, frames]) => `<section class="state"><h2>${title}</h2><p>${note}</p><div class="frames">${frames.map(([key, device, theme, role, opts]) => {
+    const o = { device, theme, role, opts: opts || {} };
+    return `<figure class="frame ${device}"><figcaption>${device === "desktop" ? "Desktop 1280 px" : "Telefon 360 px"} · ${theme} · ${role ? ROLE[role] : "neautentificat"}</figcaption>
+      <div class="screen theme-${theme}">${frame(key, o)}</div></figure>`;
+  }).join("")}</div></section>`).join("");
+  out.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-theme-toggle]");
+    if (!btn) return;
+    const screen = btn.closest(".screen");
+    const dark = screen.classList.toggle("theme-dark");
+    screen.classList.toggle("theme-light", !dark);
+    btn.innerHTML = icon(dark ? "sun" : "moon");
+    btn.setAttribute("aria-label", dark ? "Treci la tema luminoasă" : "Treci la tema întunecată");
+  });
+}
+
+/* DS-web2-matches · /potriviri · NOD ↔ eMAG export by normalized part_number (D-024).
+   Uncertain: several candidates for the same code, or a code shorter than 4 characters; it counts only
+   after someone confirms it. Proposed tiered roles: operator, owner and admin all confirm or reject.
+   Order: products whose candidates are Super Hot first, then Hot, then Standard. */
+const leiB = (b) => `${(b / 100).toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lei`;
+const vat = (b) => Math.round(b * 1.21);
+/* nod and best are in bani, without VAT; best × 1,21 is the minimum eMAG price shown with VAT.
+   fit: the product would be eligible for the top with this candidate (1 seller, adaos at least 16%, image). */
+const M = [
+  { nod: "Senzor de umiditate și temperatură DHT22", brand: "Aosong", raw: "AM-2302", norm: "AM2302", cost: 2200, why: "2 candidați în export pentru același cod",
+    cands: [{ name: "Senzor DHT22 umiditate și temperatură, modul cu rezistență", brand: "Aosong", raw: "AM2302", norm: "AM2302", pnk: "DMOCK021BM", best: 4100, hot: "hot", sellers: 1, fit: true },
+            { name: "Senzor AM2302 (DHT22) cu cablu", brand: "Generic", raw: "AM-2302", norm: "AM2302", pnk: "DMOCK022BM", best: 2650, hot: "standard", sellers: 1 }] },
+  { nod: "Modul senzor de gaz MQ-2", brand: "Winsen", raw: "MQ-2", norm: "MQ2", cost: 900, why: "codul are mai puțin de 4 caractere",
+    cands: [{ name: "Senzor gaze inflamabile și fum MQ-2, modul cu ieșire analogică", brand: "Generic", raw: "MQ2", norm: "MQ2", pnk: "DMOCK031BM", best: 1500, hot: "standard", sellers: 3 }] },
+];
+const LONG = [{ nod: "Stație de lipit digitală 2 în 1, cu aer cald și ciocan de lipit, 750 W, afișaj LED, temperatură reglabilă 100–480 °C, suport, set de 10 vârfuri și pastă decapantă", brand: "Yihua", raw: "SL-858D+", norm: "SL858D", cost: 21000, why: "2 candidați în export pentru același cod",
+  cands: [{ name: "Stație de lipit cu aer cald 858D, 700 W, afișaj digital, cu 3 duze de schimb", brand: "Generic", raw: "SL858D", norm: "SL858D", pnk: "DMOCK032BM", best: 18900, hot: "super", sellers: 1 },
+          { name: "Stație de lipit 2 în 1 cu aer cald și ciocan, 750 W, afișaj LED, suport, set complet de vârfuri și pastă decapantă, pentru atelier și service", brand: "Yihua", raw: "SL-858D", norm: "SL858D", pnk: "DMOCK033BM", best: 31000, hot: "hot", sellers: 1, fit: true }] }];
+
+const fitTag = `<span class="verdict yes" title="Cu acest candidat, produsul ar fi eligibil: un singur vânzător și adaos de cel puțin 16%">${icon("check", 14)}Ar putea intra în top</span>`;
+const emagLink = (c) => `<a href="#" target="_blank" rel="noopener">Vezi pe eMAG${icon("ext", 14)}<span class="sr"> (${c.pnk}, se deschide într-un tab nou)</span></a>`;
+
+function matchBlock(m, o) {
+  const id = `mt${++uid}`;
+  const cand = (c) => o.device === "desktop"
+    ? `<tr><td class="cname"><span style="font-weight:600">${c.name}</span>
+          <span class="caption" style="display:block;margin-top:2px">Brand ${c.brand} · ${emagLink(c)}</span>${c.fit ? `<span style="display:block;margin-top:4px">${fitTag}</span>` : ""}</td>
+        <td class="nowrap"><span class="mono">${c.raw}</span> → <span class="mono">${c.norm}</span><span class="caption mono" style="display:block;margin-top:2px">PNK ${c.pnk}</span></td>
+        <td class="num">${leiB(vat(c.best))}</td>
+        <td class="nowrap">${badge(c.hot)}<span class="caption" style="display:block;margin-top:4px">${sellersTxt(c.sellers)}</span></td>
+        <td class="num"><button class="btn secondary" type="button">${icon("check", 16)}Confirmă<span class="sr"> ${c.pnk} pentru ${m.nod}</span></button></td></tr>`
+    : `<li><p style="margin:0 0 4px;font-weight:600;overflow-wrap:anywhere">${c.name}</p>
+        <p class="m">Brand ${c.brand} · ${emagLink(c)}</p>
+        <p class="m">part_number <span class="mono">${c.raw}</span> → <span class="mono">${c.norm}</span> · PNK <span class="mono">${c.pnk}</span></p>
+        <div class="facts">${badge(c.hot)}<span>${sellersTxt(c.sellers)}</span><span>Preț minim eMAG <span class="num">${leiB(vat(c.best))}</span></span></div>
+        ${c.fit ? fitTag : ""}
+        <button class="btn secondary block" type="button">${icon("check", 16)}Confirmă<span class="sr"> ${c.pnk} pentru ${m.nod}</span></button></li>`;
+  const cands = o.device === "desktop"
+    ? `<table class="tbl" aria-label="Candidați din export pentru ${m.nod}"><thead><tr><th scope="col">Candidat din exportul eMAG</th><th scope="col">part_number · PNK</th><th scope="col" class="num">Preț minim eMAG<span class="sr"> cu TVA</span></th><th scope="col">Cerere</th><th scope="col" class="num"><span class="sr">Acțiune</span></th></tr></thead><tbody>${m.cands.map(cand).join("")}</tbody></table>`
+    : `<ul class="candlist">${m.cands.map(cand).join("")}</ul>`;
+  return `<li class="rowcard" aria-labelledby="${id}">
+    <p class="t" id="${id}">${m.nod}</p>
+    <p class="m">Brand ${m.brand} · part_number NOD <span class="mono">${m.raw}</span> → normalizat <span class="mono">${m.norm}</span></p>
+    <p class="m">Cost NOD <strong style="color:var(--text)">${leiB(m.cost)}</strong> fără TVA (${leiB(vat(m.cost))} cu TVA)</p>
+    <p style="margin:8px 0 12px"><span class="verdict warn">${icon("alert", 14)}Nesigură: ${m.why}</span></p>
+    ${cands}
+    ${o.device === "desktop" ? '<p class="caption" style="margin:0 0 4px">Prețul minim eMAG e best_sale_price din export × 1,21, cu TVA, ca să se compare cu costul NOD cu TVA.</p>' : ""}
+    <button class="btn secondary ${o.device === "desktop" ? "" : "block"}" type="button">${icon("x", 16)}Niciunul nu se potrivește<span class="sr"> pentru ${m.nod}</span></button></li>`;
+}
+
+function page(k, o) {
+  const h = head("Potriviri de confirmat",
+    "Produse NOD legate de exportul eMAG prin același part_number, dar nu sigur. Alege candidatul potrivit; până atunci produsul nu intră în calcul. Potrivirea nu se face niciodată după nume.");
+  if (k === "loading") return h + loadingWrap("Se încarcă potrivirile", skCards(2));
+  if (k === "empty") return h + emptyBox("check", "Nicio potrivire de confirmat", "Toate produsele NOD din exporturile active au o potrivire sigură sau confirmată. Un export nou poate aduce potriviri noi.");
+  if (k === "errLoad") return h + alertBox("danger", "xcircle", "Potrivirile nu s-au putut încărca.", "Reîncarcă pagina. Dacă eroarea se repetă, anunță adminul.");
+  const list = k === "long" ? LONG : k === "done" || k === "rejected" ? M.slice(1) : M;
+  const undo = `<div class="actions"><button class="btn secondary" type="button">${icon("undo", 16)}Anulează</button></div>`;
+  const top = k === "done"
+    ? alertBox("success", "check", "Potrivire confirmată: „Senzor de umiditate și temperatură DHT22” ↔ DMOCK021BM.",
+      "Apare acum în detaliul produsului și intră în top de la următoarea rulare (luni, 07:00).", undo)
+    : k === "rejected"
+      ? alertBox("success", "check", "„Senzor de umiditate și temperatură DHT22”: niciunul nu se potrivește.",
+        "Răspunsul rămâne valabil pentru acești 2 candidați. Dacă un export nou aduce un candidat nou, produsul revine în listă.")
+      : k === "errAct"
+        ? alertBox("danger", "xcircle", "Confirmarea nu s-a salvat.", "Potrivirea a rămas neconfirmată. Încearcă din nou; dacă se repetă, anunță adminul.")
+        : "";
+  return h + top + `<p class="caption" style="margin:0 0 12px">${list.length} ${list.length === 1 ? "potrivire" : "potriviri"} de confirmat · întâi cele cu candidați Super Hot, apoi Hot, apoi Standard</p>
+    <ul class="rowcards">${list.map((m) => matchBlock(m, o)).join("")}</ul>`;
+}
+const SECTIONS = [
+  ["Succes · potriviri de confirmat", "Toate rolurile confirmă un candidat sau aleg „Niciunul nu se potrivește” (rolurile în trepte, D-031). La fiecare: brandul, costul NOD și part_number-ul de ambele părți, iar la candidat prețul minim eMAG cu TVA și „Vezi pe eMAG”. DHT22: candidatul Hot ar putea intra în top, cel Standard e sub costul cu TVA. MQ-2 are 3 vânzători, deci nu e marcat. Meniul: „Potriviri (2)”.",
+    [["ok", "desktop", "light", "operator"], ["ok", "desktop", "dark", "owner"], ["ok", "phone", "dark", "operator"]]],
+  ["Potrivire confirmată", "Mesajul spune ce s-a legat și când contează (imediat în detaliul produsului, în top de la următoarea rulare) și are „Anulează”. Contorul scade la 1.",
+    [["done", "desktop", "dark", "owner", { matches: 1 }], ["done", "phone", "light", "admin", { matches: 1 }]]],
+  ["Niciunul nu se potrivește", "Răspunsul ține pentru aceleași perechi; un candidat nou dintr-un export nou readuce produsul în listă.",
+    [["rejected", "desktop", "light", "admin", { matches: 1 }], ["rejected", "phone", "dark", "operator", { matches: 1 }]]],
+  ["Gol", "Fără contor în meniu.",
+    [["empty", "desktop", "dark", "operator", { matches: 0 }], ["empty", "phone", "light", "owner", { matches: 0 }]]],
+  ["Încărcare · schelet", "",
+    [["loading", "desktop", "light", "operator"], ["loading", "phone", "dark", "operator"]]],
+  ["Eroare · lista nu se încarcă; acțiunea nu s-a salvat", "",
+    [["errLoad", "desktop", "dark", "owner"], ["errAct", "phone", "light", "operator"]]],
+  ["Text lung", "Nume lungi: se rup pe rânduri, codurile rămân întregi. Candidatul Super Hot e sub costul NOD cu TVA (228,69 lei față de 254,10 lei); cel Hot ar putea intra în top.",
+    [["long", "desktop", "light", "operator", { matches: 1 }], ["long", "phone", "dark", "owner", { matches: 1 }]]],
+];
+render(SECTIONS, (k, o) => shell(o, page(k, o), "Potriviri"));
+</script>
+</body>
+</html>
