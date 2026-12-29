@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS-web2-product · Detaliul produsului · mock (aprobat)</title>
+<!--
+  Mock for DS-web2-product (docs/design/registry.yaml), status approved: confirmed by the repo owner on 2026-12-29.
+  Only tokens from docs/design/DESIGN.md; the card style and wording of the approved DS-web2-top mock.
+  One file, no build step: open it in a browser; ?sectiune=1 … ?sectiune=11 shows one section.
+  All data is illustrative (mock): invented products, codes and dates, no real NOD prices.
+  Every number of the price receipt comes from computePrice (src/domain/price.ts) run on invented inputs.
+-->
+<style>
+  /* ---------- tokens (DESIGN.md) ---------- */
+  .theme-light {
+    --bg: #FFFFFF; --bg-subtle: #F7F7F7; --bg-muted: #EEEEEE;
+    --border: #E2E5E9; --border-strong: #7B8591;
+    --text: #333E48; --text-muted: #485260;
+    --primary: #0741FF; --primary-hover: #0533CC; --on-primary: #FFFFFF; --primary-subtle: #E8EEFF;
+    --danger: #B42318; --danger-subtle: #FDECEC;
+    --warning: #7A4F00; --warning-border: #B7791F; --warning-subtle: #FFF4D6;
+    --success: #157347; --success-subtle: #E6F4EC;
+    --hot-super: #DC3545; --on-hot-super: #FFFFFF;
+    --hot: #FD7E14; --on-hot: #0F141A;
+    --hot-standard: #E9ECEF; --on-hot-standard: #333E48;
+    --shadow-popover: 0 4px 12px rgb(0 0 0 / 0.08);
+    color-scheme: light;
+  }
+  .theme-dark {
+    --bg: #0F141A; --bg-subtle: #161C23; --bg-muted: #1E252E;
+    --border: #2C3540; --border-strong: #6B7684;
+    --text: #E6E9ED; --text-muted: #A3ADB8;
+    --primary: #7B9BFF; --primary-hover: #9CB3FF; --on-primary: #0F141A; --primary-subtle: #1A2547;
+    --danger: #FF7B86; --danger-subtle: #3A1A1E;
+    --warning: #F5C451; --warning-border: #F5C451; --warning-subtle: #3A2F12;
+    --success: #5CC98A; --success-subtle: #13301F;
+    --hot-super: #FF7B86; --on-hot-super: #0F141A;
+    --hot: #FFA066; --on-hot: #0F141A;
+    --hot-standard: #3A4350; --on-hot-standard: #E6E9ED;
+    --shadow-popover: 0 4px 12px rgb(0 0 0 / 0.40);
+    color-scheme: dark;
+  }
+  :root {
+    --font-sans: Inter, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+    --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+    --radius-sm: 8px; --radius-md: 12px; --radius-full: 9999px;
+    --duration-fast: 150ms; --duration-base: 200ms; --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root { --duration-fast: 0ms; --duration-base: 0ms; }
+  }
+
+  /* ---------- the mock page around the frames ---------- */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg-muted); color: var(--text); }
+  .page { padding: var(--space-8); }
+  .page > header { max-width: 1280px; margin-bottom: var(--space-8); }
+  .page h1.doc { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0 0 var(--space-2); }
+  .page p.doc { font-size: 14px; line-height: 20px; margin: 0 0 var(--space-2); color: var(--text-muted); }
+  .mockdata { display: inline-flex; gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--warning-border); background: var(--warning-subtle); color: var(--warning);
+    border-radius: var(--radius-sm); font-size: 14px; line-height: 20px; font-weight: 600; }
+  section.state { margin-bottom: var(--space-16); }
+  section.state > h2 { font-size: 20px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-1); }
+  section.state > p { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-4); max-width: 900px; }
+  .frames { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: flex-start; }
+  figure.frame { margin: 0; }
+  figure.frame > figcaption { font-size: 14px; line-height: 20px; font-weight: 600; margin-bottom: var(--space-2); }
+  .screen { border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden;
+    background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+  .desktop .screen { width: 1280px; }
+  .phone .screen { width: 360px; }
+
+  /* ---------- app shell (DS-web2-shell) ---------- */
+  .app { display: grid; grid-template-rows: 56px auto; min-height: 640px; }
+  .desktop .app { grid-template-columns: 240px 1fr; }
+  .topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-3);
+    padding: 0 var(--space-4); border-bottom: 1px solid var(--border); background: var(--bg); }
+  .logo-slot { display: flex; align-items: center; min-width: 0; }
+  .logo-slot .wordmark { font-size: 18px; line-height: 28px; font-weight: 700; color: var(--primary); text-decoration: none; }
+  .topbar .spacer { flex: 1; }
+  .user { display: flex; flex-direction: column; align-items: flex-end; font-size: 14px; line-height: 20px; }
+  .user .role { font-size: 12px; line-height: 16px; color: var(--text-muted); font-weight: 600; }
+  .iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); cursor: pointer;
+    transition: background var(--duration-fast) var(--ease-standard); }
+  .iconbtn:hover { background: var(--bg-muted); }
+  .sidebar { background: var(--bg-subtle); border-right: 1px solid var(--border); padding: var(--space-4) var(--space-3); }
+  .sidebar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+  .sidebar a { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font-size: 14px; line-height: 20px;
+    transition: background var(--duration-fast) var(--ease-standard); }
+  .sidebar a:hover { background: var(--bg-muted); }
+  .sidebar a[aria-current="page"] { background: var(--primary-subtle); color: var(--primary); font-weight: 600; }
+  main.content { min-width: 0; padding: var(--space-8) var(--space-8) var(--space-12); }
+  .phone main.content { padding: var(--space-4) var(--space-4) var(--space-8); }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: var(--space-4); top: var(--space-2); z-index: 1; background: var(--bg); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+
+  /* focus ring: primary, 2 px, on every focusable element */
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  /* ---------- page header ---------- */
+  .pagehead h1 { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0 0 var(--space-2); }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-6); }
+  .phone .meta { flex-direction: column; margin-bottom: var(--space-4); }
+
+  /* ---------- messages (DS-web2-alert) ---------- */
+  .alert { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm); border: 1px solid; font-size: 14px; line-height: 20px; margin-bottom: var(--space-6); }
+  .alert svg { flex: none; margin-top: 2px; }
+  .alert .body { flex: 1; min-width: 0; }
+  .alert strong { display: block; font-weight: 600; }
+  .alert.danger { background: var(--danger-subtle); border-color: var(--danger); color: var(--danger); }
+  .alert.warning { background: var(--warning-subtle); border-color: var(--warning-border); color: var(--warning); }
+  .alert.success { background: var(--success-subtle); border-color: var(--success); color: var(--success); }
+  .alert a { color: inherit; font-weight: 600; }
+  .alert .actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .phone .alert { flex-wrap: wrap; margin-bottom: var(--space-4); }
+  .phone .alert .actions { flex-basis: 100%; padding-left: 32px; }
+
+  /* ---------- buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 40px;
+    padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); font: inherit; font-size: 14px; line-height: 20px;
+    font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: none; transition: background var(--duration-fast) var(--ease-standard); }
+  .btn.primary { background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary); }
+  .btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
+  .btn.secondary:hover { background: var(--bg-muted); }
+  .alert .btn.secondary { color: inherit; border-color: currentColor; }
+  .phone .btn { min-height: 44px; }
+
+  /* ---------- cards ---------- */
+  ol.top { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+  .card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); }
+  .desktop .card { display: grid; grid-template-columns: 32px 64px minmax(0, 1fr) 280px; gap: var(--space-4); align-items: start; }
+  .phone .card { padding: var(--space-4); display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-3); }
+  .rank { font-size: 20px; line-height: 28px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .phone .rank { font-size: 14px; line-height: 20px; }
+  .img { width: 64px; height: 64px; border-radius: var(--radius-sm); background: var(--bg-muted); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--text-muted); }
+  .phone .img { width: 56px; height: 56px; }
+  .img.missing { flex-direction: column; gap: 2px; font-size: 12px; line-height: 16px; text-align: center; }
+  .name { font-size: 18px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-2); overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .name a { color: var(--primary); text-decoration: none; }
+  .name a:hover { color: var(--primary-hover); text-decoration: underline; text-underline-offset: 3px; }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; font-size: 14px; line-height: 20px; color: var(--text-muted); margin-bottom: var(--space-2); }
+  .facts .num { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+  .reason { font-size: 16px; line-height: 24px; color: var(--text); margin: 0 0 var(--space-3); }
+  .desktop .main-col > :last-child { margin-bottom: 0; }
+  .reason strong { font-weight: 600; }
+  .phone .reason { font-size: 14px; line-height: 20px; }
+  .stockwarn { display: inline-flex; gap: var(--space-2); align-items: center; margin: 0 0 var(--space-3); padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--warning-border); background: var(--warning-subtle); color: var(--warning); border-radius: var(--radius-sm);
+    font-size: 14px; line-height: 20px; font-weight: 600; }
+  .stockwarn svg { flex: none; }
+  .chain { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); margin: 0; padding-top: var(--space-3);
+    border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .chain .seg { white-space: nowrap; }
+  .chain .lbl { color: var(--text-muted); }
+  .chain .val { color: var(--text); font-weight: 600; }
+  .chain .val.strong { font-weight: 700; }
+  .chain .arrow { color: var(--text-muted); }
+  .desktop .chainrow { grid-column: 3 / -1; margin-top: calc(-1 * var(--space-1)); }
+  .phone .chain { flex-direction: column; align-items: flex-start; gap: 0; }
+  .phone .chain .arrow { display: none; }
+  .phone .chain .seg { display: flex; justify-content: space-between; width: 100%; }
+  /* phone: the chain ends at the market; the big price has its own label; the adaos is in the reason */
+  .phone .chain .seg-final, .phone .chain .arrow { display: none; }
+  .phone .adaos { display: none; }
+  .pricelabel { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .desktop .pricelabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pricebox { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); }
+  .phone .pricebox { grid-column: 1 / -1; text-align: left; align-items: flex-start; }
+  .price { font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .adaos { font-size: 14px; line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cardactions { display: flex; gap: var(--space-2); margin-top: var(--space-3); justify-content: flex-end; }
+  .phone .cardactions { justify-content: flex-start; width: 100%; }
+  .phone .cardactions .btn { flex: 1; }
+  .phone .main-col { min-width: 0; }
+  .phone .full { grid-column: 1 / -1; min-width: 0; }
+  .main-col { min-width: 0; }
+
+  /* hotness pill (DS-web2-hotness-badge) */
+  .badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: var(--radius-full);
+    font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; }
+  .badge.super { background: var(--hot-super); color: var(--on-hot-super); font-weight: 700; }
+  .badge.hot { background: var(--hot); color: var(--on-hot); }
+  .badge.standard { background: var(--hot-standard); color: var(--on-hot-standard); }
+
+  /* empty state */
+  .empty { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-10) var(--space-6); text-align: center; }
+  .empty svg { color: var(--text-muted); }
+  .empty h2 { font-size: 20px; line-height: 28px; font-weight: 700; margin: var(--space-3) 0 var(--space-2); }
+  .empty p { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 auto var(--space-4); max-width: 520px; }
+
+  /* skeleton */
+  .sk { background: var(--bg-muted); border-radius: var(--radius-sm); }
+  .sk.line { height: 16px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sk { animation: pulse 1.6s var(--ease-standard) infinite; }
+    @keyframes pulse { 50% { opacity: 0.55; } }
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .menu-open .sidebar { display: block; }
+
+  /* ---------- DS-web2-product ---------- */
+  .back { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; font-size: 14px; line-height: 20px; color: var(--primary); text-decoration: none; font-weight: 600; margin-bottom: var(--space-2); }
+  .back:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .phead { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-6); }
+  .desktop .phead { display: grid; grid-template-columns: 96px minmax(0, 1fr) 240px; gap: var(--space-6); align-items: start; }
+  .phone .phead { padding: var(--space-4); display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-3); margin-bottom: var(--space-4); }
+  .phead .img { width: 96px; height: 96px; }
+  .phone .phead .img { width: 64px; height: 64px; }
+  .phead h1 { font-size: 20px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-2); overflow-wrap: anywhere; }
+  .phone .phead h1 { font-size: 18px; line-height: 28px; }
+  .phead .reason { margin: 0; }
+  .phead .stockwarn { margin: var(--space-3) 0 0; }
+  .phone .phead .full { grid-column: 1 / -1; min-width: 0; }
+  .phead .pricebox { gap: 0; }
+  .phead .pricebox .price { margin-bottom: var(--space-1); }
+  .phone .phead .pricebox { grid-column: 1 / -1; }
+  .verdict { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: var(--radius-full); font-size: 12px; line-height: 16px; font-weight: 600; border: 1px solid; }
+  .verdict.yes { color: var(--success); background: var(--success-subtle); border-color: var(--success); }
+  .verdict.no { color: var(--danger); background: var(--danger-subtle); border-color: var(--danger); }
+  .reason.no strong { color: var(--danger); }
+
+  .cols { display: grid; gap: var(--space-6); }
+  .desktop .cols { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .phone .cols { gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+  .cols > div { min-width: 0; }
+  .panel { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); }
+  .phone .panel { padding: var(--space-4); }
+  .panel + .panel { margin-top: var(--space-6); }
+  .phone .panel + .panel { margin-top: var(--space-4); }
+  .panel h2 { font-size: 18px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-1); }
+  .panel .sub { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-4); }
+
+  /* the receipt */
+  .receipt { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .receipt th, .receipt td { text-align: left; vertical-align: top; padding: var(--space-3) 0; border-top: 1px solid var(--border); }
+  .receipt tr:first-child > * { border-top: 0; }
+  .receipt th { font-weight: 600; padding-right: var(--space-4); }
+  .receipt th .src { display: block; font-weight: 400; color: var(--text-muted); }
+  .receipt td.calc { color: var(--text-muted); padding-right: var(--space-4); }
+  .receipt td.val { text-align: right; font-weight: 600; white-space: nowrap; }
+  .receipt tr.cand th { padding-left: var(--space-4); font-weight: 400; }
+  .receipt tr.cand.unused td.val { color: var(--text-muted); font-weight: 400; }
+  .receipt tr.group th { padding-bottom: 0; }
+  .receipt tr.group + tr.cand > * { border-top: 0; }
+  .receipt tr.cand + tr.cand > * { border-top: 1px dashed var(--border); }
+  .receipt tr.total > * { border-top: 2px solid var(--border-strong); }
+  .receipt tr.total td.val { font-size: 20px; line-height: 28px; font-weight: 700; }
+  .receipt .ok { color: var(--success); font-weight: 600; display: inline-flex; gap: var(--space-1); align-items: center; }
+  .receipt .bad { color: var(--danger); font-weight: 600; display: inline-flex; gap: var(--space-1); align-items: center; }
+  .tag { display: inline-flex; align-items: center; padding: 0 var(--space-2); border-radius: var(--radius-full); font-size: 12px; line-height: 20px; font-weight: 600; margin-left: var(--space-2); white-space: nowrap; }
+  .tag.used { background: var(--primary-subtle); color: var(--primary); }
+  .tag.guide { background: var(--hot-standard); color: var(--on-hot-standard); }
+  .phone .receipt, .phone .receipt tbody, .phone .receipt tr { display: block; }
+  .phone .receipt tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); border-top: 1px solid var(--border); padding: var(--space-3) 0; }
+  .phone .receipt tr:first-child { border-top: 0; }
+  .phone .receipt th, .phone .receipt td { display: block; border: 0; padding: 0; }
+  .phone .receipt td.calc { grid-column: 1 / -1; grid-row: 2; font-size: 12px; line-height: 16px; margin-top: var(--space-1); }
+  .phone .receipt tr.cand { padding-left: var(--space-3); }
+  .phone .receipt tr.cand th { padding-left: 0; }
+  .phone .receipt tr.group { padding-bottom: 0; }
+  .phone .receipt tr.group + tr.cand { border-top: 0; }
+  .phone .receipt tr.cand + tr.cand { border-top: 1px dashed var(--border); }
+  .phone .receipt tr.total { border-top: 2px solid var(--border-strong); }
+
+  /* forms */
+  .field { margin-bottom: var(--space-4); }
+  .field > label, .field > .legend { display: block; font-size: 14px; line-height: 20px; font-weight: 600; margin-bottom: var(--space-1); }
+  .field .hint { display: block; font-size: 12px; line-height: 16px; color: var(--text-muted); margin-top: var(--space-1); }
+  .input { display: flex; align-items: center; min-height: 44px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); }
+  .input input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; line-height: 24px; padding: var(--space-2) var(--space-3); font-variant-numeric: tabular-nums; }
+  .input input:focus { outline: none; }
+  .input input::placeholder { color: var(--text-muted); opacity: 1; }
+  .input:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .input .suffix { padding-right: var(--space-3); color: var(--text-muted); font-size: 14px; }
+  .input.invalid { border-color: var(--danger); border-width: 2px; }
+  .fielderr { display: flex; gap: var(--space-1); align-items: flex-start; color: var(--danger); font-size: 14px; line-height: 20px; margin-top: var(--space-1); font-weight: 600; }
+  .fielderr svg { flex: none; margin-top: 2px; }
+  .seg-ctl { display: flex; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; }
+  .seg-ctl label { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; position: relative; }
+  .seg-ctl label + label { border-left: 1px solid var(--border-strong); }
+  .seg-ctl input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg-ctl label:has(input:checked) { background: var(--primary-subtle); color: var(--primary); }
+  .seg-ctl label:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: -2px; }
+  .readonly { font-size: 14px; line-height: 20px; margin: 0; }
+  .readonly .num { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .readonly a { color: var(--primary); }
+  .btn.block { width: 100%; }
+
+  /* codes */
+  dl.codes { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; font-size: 14px; line-height: 20px; }
+  dl.codes dt { color: var(--text-muted); }
+  dl.codes dd { margin: 0; overflow-wrap: anywhere; }
+  .mono { font-family: var(--font-mono); font-size: 14px; }
+  .match { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; }
+  .match strong { display: block; margin-bottom: var(--space-1); }
+
+  /* history */
+  table.hist { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  table.hist th, table.hist td { padding: 0 var(--space-3); height: 40px; border-top: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  table.hist th:first-child, table.hist td:first-child { text-align: left; padding-left: 0; }
+  table.hist td:last-child, table.hist th:last-child { padding-right: 0; }
+  table.hist thead th { border-top: 0; color: var(--text-muted); font-weight: 600; }
+  table.hist tr.now td { font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  .spark { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .spark svg { color: var(--primary); flex: none; }
+  .histalert { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--warning); font-weight: 600; margin-right: var(--space-2); }
+  .histalert svg { flex: none; }
+
+  /* reject + dialog */
+  .danger-zone p { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-3); }
+  .dialog-wrap { position: relative; }
+  .dialog { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-popover); padding: var(--space-6); margin-top: var(--space-3); }
+  .dialog h3 { font-size: 18px; line-height: 28px; font-weight: 700; margin: 0 0 var(--space-2); }
+  .dialog p { font-size: 14px; line-height: 20px; margin: 0 0 var(--space-4); color: var(--text); }
+  .dialog .row { display: flex; gap: var(--space-2); justify-content: flex-end; flex-wrap: wrap; }
+
+  /* not found */
+  .notfound { text-align: center; padding: var(--space-12) var(--space-6); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .notfound svg { color: var(--text-muted); }
+  .notfound h1 { font-size: 20px; line-height: 28px; font-weight: 700; margin: var(--space-3) 0 var(--space-2); }
+  .notfound p { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 auto var(--space-4); max-width: 480px; }
+</style>
+</head>
+<body class="theme-light">
+<div class="page">
+  <header>
+    <h1 class="doc">DS-web2-product · Detaliul produsului · mock (aprobat pe 2026-12-29)</h1>
+    <p class="doc">Tokens din <code>docs/design/DESIGN.md</code>, stilul și formulările din mock-ul aprobat <code>DS-web2-top</code>. Comutatorul de temă din antetul fiecărui cadru schimbă tema acelui cadru. Tab trece prin elementele focalizabile; inelul de focus e albastrul principal, 2 px. O singură secțiune: <code>?sectiune=1</code> … <code>?sectiune=11</code>.</p>
+    <p class="mockdata" role="note">Date ilustrative (mock): produse, coduri, costuri NOD și date inventate; cifrele bonului sunt calculate cu <code>computePrice</code>. Nu sunt prețuri NOD reale.</p>
+  </header>
+  <div id="states"></div>
+</div>
+
+<script>
+/* ---------- icons (outline, Lucide style) ---------- */
+const P = {
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+  xcircle: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
+  check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+  imageoff: '<path d="m2 2 20 20"/><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"/><path d="M13.5 13.5 6 21"/><path d="M18 12l3 3"/><path d="M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.05-.22 1.41-.59"/><path d="M21 15V5a2 2 0 0 0-2-2H9"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
+  list: '<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+  history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+};
+const icon = (name, size = 20) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>`;
+
+const MOCK_IMG = () => `<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="20" r="3" fill="currentColor"/><path d="M22 16h8M22 20h8M22 24h5" stroke="currentColor" stroke-width="2"/></svg>`;
+
+/* ---------- shell ---------- */
+const NAV = [
+  ["Top", "list", ["owner", "operator", "admin"]],
+  ["Potriviri", "link", ["owner", "operator", "admin"]],
+  ["Respinse", "ban", ["owner", "operator", "admin"]],
+  ["Istoric", "history", ["owner", "admin"]],
+  ["Export", "upload", ["owner", "operator", "admin"]],
+  ["Setări", "settings", ["owner", "operator", "admin"]],
+  ["Conturi", "users", ["admin"]],
+];
+const ROLE = { owner: "Proprietar", operator: "Operator", admin: "Admin" };
+const EMAIL = { owner: "proprietar@exemplu.ro", operator: "operator@exemplu.ro", admin: "admin@exemplu.ro" };
+let uid = 0;
+
+function shell({ device, theme, role }, body) {
+  const id = `f${++uid}`;
+  const nav = NAV.filter(([, , r]) => r.includes(role))
+    .map(([label, ic]) => `<li><a href="#" ${label === "Top" ? 'aria-current="page"' : ""}>${icon(ic)}${label}</a></li>`).join("");
+  const themeBtn = `<button class="iconbtn" type="button" data-theme-toggle aria-label="${theme === "light" ? "Treci la tema întunecată" : "Treci la tema luminoasă"}" title="Schimbă tema">${icon(theme === "light" ? "moon" : "sun")}</button>`;
+  if (device === "desktop") {
+    return `<div class="app">
+      <a class="skip" href="#${id}">Sari la conținut</a>
+      <header class="topbar">
+        <div class="logo-slot"><a class="wordmark" href="#">Unitel</a></div>
+        <span class="spacer"></span>
+        ${themeBtn}
+        <div class="user"><span>${EMAIL[role]}</span><span class="role">${ROLE[role]}</span></div>
+      </header>
+      <nav class="sidebar" aria-label="Navigare principală"><ul>${nav}</ul></nav>
+      <main class="content" id="${id}">${body}</main>
+    </div>`;
+  }
+  return `<div class="app">
+    <a class="skip" href="#${id}">Sari la conținut</a>
+    <header class="topbar">
+      <button class="iconbtn" type="button" aria-label="Deschide meniul" aria-expanded="false">${icon("menu")}</button>
+      <div class="logo-slot"><a class="wordmark" href="#">Unitel</a></div>
+      <span class="spacer"></span>
+      ${themeBtn}
+      <span class="badge standard" title="${EMAIL[role]}">${ROLE[role]}</span>
+    </header>
+    <main class="content" id="${id}">${body}</main>
+  </div>`;
+}
+
+const alertBox = (kind, ic, title, text, extra = "") =>
+  `<div class="alert ${kind}" role="${kind === "danger" ? "alert" : "status"}">${icon(ic)}<div class="body"><strong>${title}</strong>${text}</div>${extra}</div>`;
+
+/* ---------- mock data ----------
+   PRICE: every number of the receipt, from computePrice (src/domain/price.ts) run on invented
+   inputs; generated, not typed in. The products are the ones of the approved DS-web2-top mock,
+   plus „Modul GPS” (not recommended, so it is not in the top). Codes, history and dates are invented. */
+const PRICE = {"uno": {"nod": "90,00 lei", "nodVat": "108,90 lei", "comm": "18,00%", "commSource": "export", "cost": "128,50 lei", "best": null, "emag": null, "manual": null, "marketSource": null, "market": null, "minus2": null, "noMarket": "154,20 lei", "price": "154,00 lei", "priceBani": 15400, "adaosPct": "20,00%", "adaosBp": 2000, "adaosLei": "21,61 lei", "adaosBani": 2161, "min16": "149,06 lei", "recommended": true}, "esp": {"nod": "80,00 lei", "nodVat": "96,80 lei", "comm": "18,00%", "commSource": "export", "cost": "114,22 lei", "best": "123,00 lei", "emag": "148,83 lei", "manual": null, "marketSource": "emag", "market": "148,83 lei", "minus2": "145,85 lei", "noMarket": null, "price": "146,00 lei", "priceBani": 14600, "adaosPct": "27,82%", "adaosBp": 2782, "adaosLei": "26,93 lei", "adaosBani": 2693, "min16": "132,50 lei", "recommended": true}, "espManual": {"nod": "80,00 lei", "nodVat": "96,80 lei", "comm": "18,00%", "commSource": "export", "cost": "114,22 lei", "best": "123,00 lei", "emag": "148,83 lei", "manual": "139,99 lei", "marketSource": "manual", "market": "139,99 lei", "minus2": "137,19 lei", "noMarket": null, "price": "137,00 lei", "priceBani": 13700, "adaosPct": "19,94%", "adaosBp": 1994, "adaosLei": "19,30 lei", "adaosBani": 1930, "min16": "132,50 lei", "recommended": true}, "pico": {"nod": "35,00 lei", "nodVat": "42,35 lei", "comm": "15,00%", "commSource": "export", "cost": "48,70 lei", "best": "65,00 lei", "emag": "78,65 lei", "manual": "74,00 lei", "marketSource": "manual", "market": "74,00 lei", "minus2": "72,52 lei", "noMarket": null, "price": "73,00 lei", "priceBani": 7300, "adaosPct": "49,89%", "adaosBp": 4989, "adaosLei": "21,13 lei", "adaosBani": 2113, "min16": "56,49 lei", "recommended": true}, "releu": {"nod": "18,00 lei", "nodVat": "21,78 lei", "comm": "18,00%", "commSource": "default", "cost": "25,70 lei", "best": "30,00 lei", "emag": "36,30 lei", "manual": null, "marketSource": null, "market": null, "minus2": null, "noMarket": "30,84 lei", "price": "31,00 lei", "priceBani": 3100, "adaosPct": "20,00%", "adaosBp": 2000, "adaosLei": "4,49 lei", "adaosBani": 449, "min16": "29,81 lei", "recommended": true}, "oled": {"nod": "14,00 lei", "nodVat": "16,94 lei", "comm": "20,00%", "commSource": "export", "cost": "20,33 lei", "best": "24,00 lei", "emag": "29,04 lei", "manual": null, "marketSource": "emag", "market": "29,04 lei", "minus2": "28,46 lei", "noMarket": null, "price": "28,00 lei", "priceBani": 2800, "adaosPct": "37,74%", "adaosBp": 3774, "adaosLei": "6,39 lei", "adaosBani": 639, "min16": "23,58 lei", "recommended": true}, "osc": {"nod": "6.000,00 lei", "nodVat": "7.260,00 lei", "comm": "12,00%", "commSource": "export", "cost": "8.131,20 lei", "best": "10.700,00 lei", "emag": "12.947,00 lei", "manual": null, "marketSource": "emag", "market": "12.947,00 lei", "minus2": "12.688,06 lei", "noMarket": null, "price": "12.688,00 lei", "priceBani": 1268800, "adaosPct": "56,04%", "adaosBp": 5604, "adaosLei": "4.068,57 lei", "adaosBani": 406857, "min16": "9.432,19 lei", "recommended": true}, "gps": {"nod": "40,00 lei", "nodVat": "48,40 lei", "comm": "20,00%", "commSource": "export", "cost": "58,08 lei", "best": "54,80 lei", "emag": "66,31 lei", "manual": null, "marketSource": "emag", "market": "66,31 lei", "minus2": "64,98 lei", "noMarket": null, "price": "65,00 lei", "priceBani": 6500, "adaosPct": "11,91%", "adaosBp": 1191, "adaosLei": "5,77 lei", "adaosBani": 577, "min16": "67,37 lei", "recommended": false}};
+
+const PRODUCTS = {
+  esp: { price: "esp", name: "Kit ESP32 cu 37 de senzori și module", hot: "super", sellers: 1, stock: 12,
+    codes: { ean: "5940000000024", part: "ESP32-KIT37", pnk: "DMOCK002BM", nodId: "NOD-100245" },
+    match: { how: "auto", by: "EAN", code: "5940000000024" },
+    hist: [[8000, 15], [8000, 14], [7800, 20], [7800, 18], [8000, 12]] },
+  espManual: { price: "espManual", base: "esp" },
+  uno: { price: "uno", name: "Placă de dezvoltare Arduino Uno R4 WiFi", hot: "super", sellers: 0, stock: 37,
+    codes: { ean: "5940000000017", part: "UNO-R4-WIFI", pnk: "DMOCK001BM", nodId: "NOD-100118" },
+    match: { how: "auto", by: "EAN", code: "5940000000017" },
+    hist: [[9000, 41], [9000, 40], [9000, 38], [9000, 40], [9000, 37]] },
+  releu: { price: "releu", name: "Modul releu 4 canale 5V", hot: "hot", sellers: 0, stock: 150, imageFailed: true,
+    codes: { ean: "5940000000048", part: "RLY-4CH-5V", pnk: "DMOCK004BM", nodId: "NOD-100377" },
+    match: { how: "auto", by: "part_number", code: "RLY4CH5V" },
+    hist: [[1700, 160], [1700, 155], [1800, 150], [1800, 150], [1800, 150]] },
+  pico: { price: "pico", name: "Raspberry Pi Pico 2 W", hot: "super", sellers: 1, stock: 0,
+    codes: { ean: "5940000000031", part: "SC1634", pnk: "DMOCK003BM", nodId: "NOD-100302" },
+    match: { how: "confirmed", by: "part_number", code: "SC1634", who: "operator@exemplu.ro", when: "22 decembrie 2026", why: "2 candidați în export" },
+    manualBy: { site: "Altex", url: "https://altex.ro/…", who: "operator@exemplu.ro", when: "22 decembrie 2026" },
+    hist: [[3500, 9], [3500, 6], [3500, 4], [3500, 2], [3500, 0]] },
+  gps: { price: "gps", name: "Modul GPS NEO-6M cu antenă ceramică", hot: "hot", sellers: 1, stock: 22,
+    codes: { ean: "5940000000062", part: "GPS-NEO6M", pnk: "DMOCK006BM", nodId: "NOD-100511" },
+    match: { how: "auto", by: "EAN", code: "5940000000062" },
+    hist: [[3400, 30], [3400, 28], [3400, 25], [4000, 24], [4000, 22]] },
+  osc: { price: "osc", name: "Osciloscop digital portabil cu 2 canale, 100 MHz, 1 GSa/s, ecran color de 7 inch, generator de semnal integrat, sonde incluse și geantă de transport rigidă", hot: "super", sellers: 1, stock: 3,
+    codes: { ean: "5940000000079", part: "DSO-2C100-7IN-GEN-KIT-HC", pnk: "DMOCK007BM", nodId: "NOD-100690" },
+    match: { how: "auto", by: "EAN", code: "5940000000079" },
+    hist: [[620000, 4], [620000, 4], [610000, 3], [600000, 5], [600000, 3]] },
+};
+PRODUCTS.espManual = { ...PRODUCTS.esp, price: "espManual", manualBy: { site: "Altex", url: "https://altex.ro/…", who: "operator@exemplu.ro", when: "28 decembrie 2026" } };
+const IMPORTS = ["30 nov.", "7 dec.", "14 dec.", "21 dec.", "28 dec. 2026"];
+const EXPORT_DATE = "23 decembrie 2026";
+const IMPORT_DATE = "28 decembrie 2026";
+
+/* ---------- wording (registry: DS-web2-top wording) ---------- */
+const DEMAND = { super: "foarte căutat", hot: "căutat", standard: "cerere obișnuită" };
+const COMPETITION = (n) => n === 0 ? "nimeni nu\u2011l vinde pe eMAG" : n === 1 ? "un singur vânzător" : `${n} vânzători`;
+const pct1 = (bp) => { const t = Math.round(bp / 10); return t % 10 === 0 ? `${t / 10}%` : `${Math.floor(t / 10)},${t % 10}%`; };
+const whole = (s) => s.replace(/,00 lei$/, " lei");
+const lei = (bani) => `${String(Math.floor(bani / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")},${String(bani % 100).padStart(2, "0")} lei`;
+const reasonHtml = (p, r) => r.recommended
+  ? `<p class="reason"><strong>De ce merită:</strong> ${(DEMAND[p.hot][0].toUpperCase() + DEMAND[p.hot].slice(1))}, ${COMPETITION(p.sellers)}; adaos ${r.adaosLei} pe bucată (${pct1(r.adaosBp)}).</p>`
+  : `<p class="reason no"><strong>De ce nu se recomandă:</strong> La prețul pieței, adaosul ar fi doar ${pct1(r.adaosBp)}, sub minimul de 16%.</p>`;
+
+const badge = (h) => h === "super" ? `<span class="badge super">${icon("flame", 14)}Super Hot</span>`
+  : h === "hot" ? `<span class="badge hot">${icon("flame", 14)}Hot</span>` : `<span class="badge standard">Standard</span>`;
+const sellersTxt = (n) => n === 0 ? "0 vânzători" : n === 1 ? "1 vânzător" : `${n} vânzători`;
+
+/* ---------- page parts ---------- */
+function header(p, r) {
+  const img = p.imageFailed
+    ? `<div class="img missing" role="img" aria-label="Fără imagine">${icon("imageoff", 24)}<span>Fără imagine</span></div>`
+    : `<div class="img" role="img" aria-label="Imaginea produsului (mock)">${MOCK_IMG()}</div>`;
+  const facts = `<div class="facts">${badge(p.hot)}<span>${sellersTxt(p.sellers)}</span><span>Stoc NOD: <span class="num">${p.stock} buc.</span></span></div>`;
+  const warn = p.stock === 0 ? `<p class="stockwarn">${icon("alert", 16)}<span>Stoc NOD 0 – verifică disponibilitatea</span></p>` : "";
+  const verdict = r.recommended ? `<span class="verdict yes">${icon("check", 14)}Se recomandă</span>` : `<span class="verdict no">${icon("xcircle", 14)}Nu se recomandă</span>`;
+  const price = `<div class="pricebox"><span class="pricelabel" style="position:static;width:auto;height:auto;clip:auto">${r.recommended ? "Preț recomandat" : "Preț calculat"}</span><span class="price">${whole(r.price)}</span>${verdict}</div>`;
+  return `<section class="phead" aria-label="Produsul">${img}<div class="full"><h1 title="${p.name}">${p.name}</h1>${facts}${reasonHtml(p, r)}${warn}</div>${price}</section>`;
+}
+
+function receipt(p, r) {
+  const rows = [];
+  const row = (cls, label, src, calc, val) => rows.push(`<tr class="${cls}"><th scope="row">${label}${src ? `<span class="src">${src}</span>` : ""}</th><td class="calc">${calc}</td><td class="val">${val}</td></tr>`);
+  row("", "Cost NOD (fără TVA)", `Catalogul NOD, importul din ${IMPORT_DATE}`, "", r.nod);
+  row("", "+ TVA 21%", "", `${r.nod} × 1,21`, r.nodVat);
+  const cf = (1 + r.comm.replace(",", ".").replace("%", "") / 100).toFixed(2).replace(".", ",");
+  row("", "Comision eMAG", r.commSource === "export" ? `Exportul eMAG din ${EXPORT_DATE}` : "Implicit 18%: lipsește din exportul eMAG",
+    "se aplică după adaos: × " + cf, r.comm.replace(",00", ""));
+  // market candidates
+  rows.push(`<tr class="group"><th scope="row" colspan="3">Prețul pieței</th></tr>`);
+  const emagUsed = r.marketSource === "emag", manualUsed = r.marketSource === "manual";
+  if (r.emag === null) {
+    row("cand unused", "Piața eMAG", "Exportul eMAG: produsul nu are preț", "", "—");
+  } else if (p.sellers === 0) {
+    row("cand unused", `Piața eMAG <span class="tag guide">orientativ</span>`, `Exportul eMAG: 0 vânzători, deci prețul nu se folosește`, `${r.best} fără TVA × 1,21`, r.emag);
+  } else {
+    row(`cand ${emagUsed ? "" : "unused"}`, `Piața eMAG ${emagUsed ? '<span class="tag used">folosit</span>' : ""}`,
+      emagUsed ? `Exportul eMAG din ${EXPORT_DATE}, cel mai mic preț (${sellersTxt(p.sellers)})` : `Exportul eMAG; nu se folosește: e mai mare decât prețul manual`,
+      `${r.best} fără TVA × 1,21`, r.emag);
+  }
+  if (r.manual === null) {
+    row("cand unused", "Preț manual (Altex / compari.ro)", "Niciun preț introdus", "", "—");
+  } else {
+    row(`cand ${manualUsed ? "" : "unused"}`, `Preț manual ${manualUsed ? '<span class="tag used">folosit</span>' : ""}`,
+      `${p.manualBy.site}, introdus de ${p.manualBy.who} pe ${p.manualBy.when}${manualUsed ? "; mai mic decât piața eMAG" : ""}`, "cu TVA", r.manual);
+  }
+  if (r.marketSource) {
+    row("", "− 2% sub piață", "", `${r.market} × 0,98`, r.minus2);
+    row("", "Rotunjit la leu", ",50 în sus", "", whole(r.price));
+  } else {
+    row("", "Fără preț de piață: adaos 20%", "", `${r.nodVat} × 1,20 × ${cf}`, r.noMarket);
+    row("", "Rotunjit la leu", ",50 în sus", "", whole(r.price));
+  }
+  row("total", r.recommended ? "Preț recomandat" : "Preț calculat", r.recommended ? "cu TVA" : "cu TVA; nu se recomandă", "", whole(r.price));
+  row("", "Adaos", "peste costul cu TVA, înainte de comision", r.marketSource
+      ? `${whole(r.price)} ÷ ${cf} − ${r.nodVat} = ${r.adaosLei}, adică ${r.adaosPct} din ${r.nodVat}`
+      : `20% înainte de rotunjire; după rotunjire: ${whole(r.price)} ÷ ${cf} − ${r.nodVat} = ${r.adaosLei}`, `${r.adaosPct} · ${r.adaosLei}`);
+  row("", "Minimul de 16%", "prețul cel mai mic care îl atinge", `${r.nodVat} × 1,16 × ${cf} = ${r.min16}`,
+    r.recommended ? `<span class="ok">${icon("check", 16)}Trece</span>` : `<span class="bad">${icon("xcircle", 16)}Nu trece</span>`);
+  row("", "Decizie", "", r.recommended
+      ? (r.marketSource ? `${whole(r.price)} ≥ ${r.min16}` : "fără preț de piață, adaosul e 20%")
+      : `${whole(r.price)} < ${r.min16}`,
+    r.recommended ? `<span class="ok">Se recomandă</span>` : `<span class="bad">Nu se recomandă</span>`);
+  return `<section class="panel" aria-labelledby="rc-${++uid}"><h2 id="rc-${uid}">Calculul prețului</h2>
+    <p class="sub">Fiecare pas, cu cifrele și sursa lor. Prețurile de piață și prețul recomandat sunt cu TVA.</p>
+    <table class="receipt"><tbody>${rows.join("")}</tbody></table></section>`;
+}
+
+function manualPanel(p, r, role, opts = {}) {
+  const id = `m${++uid}`;
+  const head = `<h2 id="${id}">Prețul manual</h2><p class="sub">Un preț găsit pe Altex sau compari.ro, cu TVA. Se folosește când e mai mic decât piața eMAG.</p>`;
+  const by = r.manual ? `introdus de ${p.manualBy.who} pe ${p.manualBy.when}` : "";
+  if (role === "owner") {
+    return `<section class="panel" aria-labelledby="${id}">${head}${r.manual
+      ? `<p class="readonly"><span class="num">${r.manual}</span>, ${p.manualBy.site} (<a href="#">link</a>), ${by}.</p>`
+      : `<p class="readonly">Niciun preț manual.</p>`}</section>`;
+  }
+  const invalid = opts.invalid;
+  const val = invalid ? "139,999" : r.manual ? r.manual.replace(" lei", "") : "";
+  const site = r.manual ? p.manualBy.site : "Altex";
+  const del = r.manual ? `<button class="btn secondary block" type="button" style="margin-top:8px" ${opts.confirmDelete ? 'aria-expanded="true"' : ""}>${icon("x", 16)}Șterge prețul manual</button>` : "";
+  const dialog = opts.confirmDelete ? `<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="${id}d">
+      <h3 id="${id}d">Ștergi prețul manual?</h3>
+      <p>${r.manual} de pe ${p.manualBy.site}. Calculul revine la piața eMAG (${PRICE.esp.emag}), iar prețul recomandat devine ${whole(PRICE.esp.price)}.</p>
+      <div class="row"><button class="btn secondary" type="button">Renunță</button><button class="btn primary" type="button">Șterge</button></div></div>` : "";
+  return `<section class="panel" aria-labelledby="${id}">${head}
+    <form onsubmit="return false" novalidate>
+      <div class="field"><label for="${id}p">Preț cu TVA</label>
+        <div class="input ${invalid ? "invalid" : ""}"><input id="${id}p" inputmode="decimal" autocomplete="off" value="${val}" placeholder="de exemplu 139,99" ${invalid ? `aria-invalid="true" aria-describedby="${id}e"` : r.manual ? `aria-describedby="${id}b"` : ""}><span class="suffix">lei</span></div>
+        ${invalid ? `<p class="fielderr" id="${id}e">${icon("xcircle", 16)}<span>Scrie prețul în lei, cu cel mult două zecimale, de exemplu 139,99.</span></p>` : ""}
+        ${r.manual && !invalid ? `<span class="hint" id="${id}b">Prețul curent, ${by}.</span>` : ""}</div>
+      <fieldset class="field" style="border:0;padding:0;margin:0 0 16px"><legend class="legend" style="font-size:14px;font-weight:600;margin-bottom:4px;padding:0">Sursa</legend>
+        <div class="seg-ctl"><label><input type="radio" name="${id}s" ${site === "Altex" ? "checked" : ""}>Altex</label><label><input type="radio" name="${id}s" ${site === "compari.ro" ? "checked" : ""}>compari.ro</label></div></fieldset>
+      <div class="field"><label for="${id}l">Link (opțional)</label>
+        <div class="input"><input id="${id}l" type="url" autocomplete="off" placeholder="https://" value="${r.manual ? p.manualBy.url : ""}"></div></div>
+      <button class="btn primary block" type="submit">Salvează și recalculează</button>${del}${dialog}
+    </form></section>`;
+}
+
+function codesPanel(p) {
+  const id = `c${++uid}`;
+  const m = p.match;
+  const match = m.how === "auto"
+    ? `<strong>Potrivire automată</strong>Produsul NOD și rândul din export au același ${m.by}: <span class="mono">${m.code}</span> (normalizat), un singur candidat.`
+    : `<strong>Potrivire confirmată de operator</strong>După ${m.by} <span class="mono">${m.code}</span>, cu ${m.why}; confirmată de ${m.who} pe ${m.when}.`;
+  return `<section class="panel" aria-labelledby="${id}"><h2 id="${id}">Codurile</h2>
+    <dl class="codes"><dt>EAN</dt><dd class="mono">${p.codes.ean}</dd><dt>part_number</dt><dd class="mono">${p.codes.part}</dd><dt>PNK eMAG</dt><dd class="mono">${p.codes.pnk}</dd></dl>
+    <div class="match">${match}</div></section>`;
+}
+
+function historyPanel(p) {
+  const id = `h${++uid}`;
+  const prices = p.hist.map((h) => h[0]);
+  const min = Math.min(...prices), max = Math.max(...prices);
+  const pts = prices.map((v, i) => `${4 + i * 28},${max === min ? 14 : 24 - ((v - min) / (max - min)) * 20}`).join(" ");
+  const last = prices[prices.length - 1];
+  const trend = min === max ? `Acum ${lei(last)}; același preț la toate cele 5 importuri`
+    : `Acum ${lei(last)}; între ${lei(min)} și ${lei(max)} în 5 săptămâni`;
+  const rows = p.hist.map(([v, s], i) => {
+    const prev = i > 0 ? p.hist[i - 1][0] : null;
+    const bp = prev ? Math.round((v - prev) * 1000 / prev) * 10 : 0;  /* rounded once, to 0,1% */
+    const alert = prev !== null && Math.abs(bp) > 1500  /* D-010 / P-05: more than 15% between two imports */
+      ? `<span class="histalert" title="Alertă de preț: peste 15% față de importul anterior">${icon("alert", 16)}<span>${bp > 0 ? "+" : "−"}${pct1(Math.abs(bp))}</span><span class="sr"> față de importul anterior, peste pragul de 15%</span></span> ` : "";
+    return `<tr class="${i === p.hist.length - 1 ? "now" : ""}"><td>${IMPORTS[i]}</td><td>${alert}${lei(v)}</td><td>${s} buc.</td></tr>`;
+  }).reverse().join("");
+  return `<section class="panel" aria-labelledby="${id}"><h2 id="${id}">Istoric</h2>
+    <p class="sub">Prețul de achiziție (fără TVA) și stocul NOD la ultimele 5 importuri.</p>
+    <div class="spark"><svg width="120" height="28" viewBox="0 0 120 28" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Preț NOD: ${trend}</span></div>
+    <div class="scroll"><table class="hist"><thead><tr><th scope="col">Import</th><th scope="col">Preț NOD</th><th scope="col">Stoc</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+
+function rejectPanel(p, role, opts = {}) {
+  if (role === "owner") return "";
+  const id = `r${++uid}`;
+  const dialog = opts.confirm ? `<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="${id}d">
+      <h3 id="${id}d">Respingi produsul pentru 90 de zile?</h3>
+      <p>„${p.name}” nu mai apare în top până pe 28 martie 2027. Poți anula oricând din Respinse.</p>
+      <div class="row"><button class="btn secondary" type="button">Renunță</button><button class="btn primary" type="button">Respinge</button></div></div>` : "";
+  return `<section class="panel danger-zone" aria-labelledby="${id}"><h2 id="${id}">Respinge</h2>
+    <p>Produsul nu mai apare în top 90 de zile. În locul lui urcă următorul produs eligibil.</p>
+    <button class="btn secondary block" type="button" ${opts.confirm ? 'aria-expanded="true"' : ""}>${icon("x", 16)}Respinge pentru 90 de zile</button>${dialog}</section>`;
+}
+
+function page(key, o, opts = {}) {
+  const p = PRODUCTS[key], r = PRICE[p.price];
+  const top = opts.saved
+    ? alertBox("success", "check", "Preț manual salvat: 139,99 lei, Altex.", "Calculul a fost refăcut: prețul recomandat a scăzut de la 146 lei la 137 lei.")
+    : opts.rejected
+      ? alertBox("success", "check", `„${p.name}” a fost respins pentru 90 de zile.`, "Nu mai apare în top până pe 28 martie 2027; în locul lui a urcat următorul produs eligibil.",
+        `<div class="actions"><button class="btn secondary" type="button">${icon("undo", 16)}Anulează</button></div>`)
+      : opts.deleted
+        ? alertBox("success", "check", "Prețul manual (139,99 lei, Altex) a fost șters.", "Calculul a revenit la piața eMAG: prețul recomandat a crescut de la 137 lei la 146 lei.")
+        : "";
+  const side = o.device !== "desktop" ? "" : `${manualPanel(p, r, o.role, opts)}${codesPanel(p)}${opts.rejected ? "" : rejectPanel(p, o.role, opts)}`;
+  return `<a class="back" href="#">← Înapoi la top</a>${top}${header(p, r)}
+    ${o.device === "desktop"
+      ? `<div class="cols"><div>${receipt(p, r)}${historyPanel(p)}</div><div>${side}</div></div>`
+      : `<div class="cols"><div>${receipt(p, r)}${manualPanel(p, r, o.role, opts)}${codesPanel(p)}${historyPanel(p)}${opts.rejected ? "" : rejectPanel(p, o.role, opts)}</div></div>`}`;
+}
+
+const notFound = () => `<a class="back" href="#">← Înapoi la top</a><div class="notfound">${icon("imageoff", 32)}<h1>Produsul nu există</h1>
+  <p>Nu am găsit niciun produs cu adresa aceasta. Poate a fost scos din catalogul NOD sau link-ul e greșit.</p><a class="btn primary" href="#">Mergi la top</a></div>`;
+
+const loading = (o) => `<div aria-busy="true"><span class="sr" role="status">Se încarcă produsul</span><span class="sk line" style="display:block;width:120px;margin:12px 0 20px"></span>
+  <div class="phead" aria-hidden="true">${o.device === "desktop"
+    ? `<span class="sk" style="width:96px;height:96px"></span><div><div class="sk" style="width:70%;height:28px;margin-bottom:12px"></div><div class="sk line" style="width:45%;margin-bottom:12px"></div><div class="sk line" style="width:90%"></div></div><div class="pricebox"><span class="sk line" style="width:110px"></span><span class="sk" style="width:120px;height:32px;margin-top:8px"></span></div>`
+    : `<span class="sk" style="width:64px;height:64px"></span><div><div class="sk line" style="width:90%;margin-bottom:8px"></div><div class="sk line" style="width:60%"></div></div><div class="full"><div class="sk line" style="width:70%;margin-bottom:8px"></div><div class="sk line" style="width:100%;margin-bottom:16px"></div><div class="sk" style="width:120px;height:32px"></div></div>`}</div>
+  <div class="cols" aria-hidden="true"><div class="panel"><div class="sk" style="width:180px;height:28px;margin-bottom:16px"></div>${Array.from({ length: 9 }, () => `<div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--border)"><span class="sk line" style="width:45%"></span><span class="sk line" style="width:80px"></span></div>`).join("")}</div>
+  ${o.device === "desktop" ? `<div class="panel"><div class="sk" style="width:140px;height:28px;margin-bottom:16px"></div><div class="sk" style="width:100%;height:44px;margin-bottom:16px"></div><div class="sk" style="width:100%;height:44px;margin-bottom:16px"></div><div class="sk" style="width:100%;height:40px"></div></div>` : ""}</div></div>`;
+
+/* ---------- sections ---------- */
+const SECTIONS = [
+  ["Succes · se recomandă, cu prețul pieței din eMAG", "Kit ESP32 (locul 2 în top). Bonul arată fiecare pas din computePrice, cu sursa. Operatorul are câmpul de preț manual și „Respinge”; proprietarul vede doar valoarea prețului manual.",
+    [["esp", "desktop", "light", "operator"], ["esp", "desktop", "dark", "owner"], ["esp", "phone", "dark", "operator"], ["esp", "phone", "light", "owner"]]],
+  ["Se recomandă fără preț de piață · adaos 20%", "Arduino Uno R4 (locul 1): exportul nu are preț, nu există preț manual; prețul vine din costul cu TVA × 1,20 × (1 + comision).",
+    [["uno", "desktop", "dark", "operator"], ["uno", "phone", "light", "owner"]]],
+  ["0 vânzători · prețul eMAG doar orientativ", "Modul releu (locul 4): exportul are un preț, dar cu 0 vânzători el nu se folosește (D-019). Comisionul lipsește din export, deci e implicit 18% (D-020). Imaginea NOD nu se încarcă: înlocuitorul neutru.",
+    [["releu", "desktop", "light", "owner"], ["releu", "phone", "dark", "operator"]]],
+  ["Nu se recomandă · adaos sub 16%", "Modul GPS, care nu e în top: la prețul pieței − 2%, adaosul e 11,91%, sub minim. ✗ cu roșu, pictogramă și motivul scris; eticheta din antet e „Preț calculat”. În istoric, importul din 21 dec. are alerta de preț (+17,6%, peste 15%: D-010, P-05).",
+    [["gps", "desktop", "dark", "operator"], ["gps", "phone", "light", "operator"]]],
+  ["Preț manual salvat și recalculat", "Operatorul a introdus 139,99 lei de pe Altex, mai puțin decât piața eMAG (148,83 lei): prețul manual e „folosit”, bonul e refăcut pe loc, prețul scade de la 146 la 137 lei.",
+    [["espManual", "desktop", "light", "operator", { saved: true }], ["espManual", "phone", "dark", "operator", { saved: true }]]],
+  ["Preț manual șters", "Stânga: câmpul arată prețul manual curent (139,99 lei), cu „Șterge prețul manual” și confirmarea. Dreapta: după ștergere, calculul revine la piața eMAG și prețul recomandat urcă la 146 lei.",
+    [["espManual", "desktop", "dark", "operator", { confirmDelete: true }], ["esp", "phone", "light", "operator", { deleted: true }]]],
+  ["Preț manual invalid", "Mesajul stă la câmp, cu pictogramă; câmpul e marcat aria-invalid. Bonul rămâne cel de dinainte.",
+    [["esp", "desktop", "dark", "operator", { invalid: true }], ["esp", "phone", "light", "operator", { invalid: true }]]],
+  ["Respingere · confirmare, apoi „Anulează”", "Raspberry Pi Pico 2 W (locul 3): stoc NOD 0 cu avertisment, prețul manual Altex folosit, potrivire confirmată de operator. Stânga: confirmarea; dreapta: după respingere, mesajul cu „Anulează” (D-029).",
+    [["pico", "desktop", "light", "operator", { confirm: true }], ["pico", "phone", "dark", "operator", { rejected: true }]]],
+  ["Produsul nu există", "Adresă greșită sau produs scos din catalog: ce s-a întâmplat și drumul înapoi la top.",
+    [["404", "desktop", "light", "operator"], ["404", "phone", "dark", "owner"]]],
+  ["Încărcare · schelet", "Scheletul păstrează forma paginii: antetul, bonul și coloana din dreapta.",
+    [["loading", "desktop", "dark", "operator"], ["loading", "phone", "light", "operator"]]],
+  ["Text lung · nume foarte lung, preț mare", "Osciloscopul (locul 2 în topul cu text lung): numele se rupe pe rânduri, cifrele mari nu se rup.",
+    [["osc", "desktop", "light", "operator"], ["osc", "phone", "dark", "owner"]]],
+];
+
+const out = document.getElementById("states");
+const only = Number(new URLSearchParams(location.search).get("sectiune"));
+const shown = only ? SECTIONS.filter((_, i) => i + 1 === only) : SECTIONS;
+out.innerHTML = shown.map(([title, note, frames]) => `<section class="state"><h2>${title}</h2><p>${note}</p><div class="frames">${frames.map(([key, device, theme, role, opts]) => {
+  const o = { device, theme, role };
+  const body = key === "404" ? notFound() : key === "loading" ? loading(o) : page(key, o, opts);
+  return `<figure class="frame ${device}"><figcaption>${device === "desktop" ? "Desktop 1280 px" : "Telefon 360 px"} · ${theme} · ${ROLE[role]}</figcaption>
+    <div class="screen theme-${theme}">${shell(o, body)}</div></figure>`;
+}).join("")}</div></section>`).join("");
+
+out.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-theme-toggle]");
+  if (!btn) return;
+  const screen = btn.closest(".screen");
+  const dark = screen.classList.toggle("theme-dark");
+  screen.classList.toggle("theme-light", !dark);
+  btn.innerHTML = icon(dark ? "sun" : "moon");
+  btn.setAttribute("aria-label", dark ? "Treci la tema luminoasă" : "Treci la tema întunecată");
+});
+</script>
+</body>
+</html>
