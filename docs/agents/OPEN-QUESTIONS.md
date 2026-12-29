@@ -28,6 +28,7 @@
 - Q-017 · What are the import-anomaly thresholds, the price-alert threshold and NOD's currency?
 - Q-018 · May the app keep NOD's and Unitel's data, and what do the seed and the fixtures use? · _answered_
 - Q-019 · May extracts of NOD's data be published in a public repo?
+- Q-020 · Is the eMAG opportunities export one search or the whole panel?
 
 ---
 
@@ -123,7 +124,7 @@
 - **Status:** open
 - **Blocks:** the other exclusion rules
 - **Who answers:** Unitel, at the demo
-- **Known:** anomaly (D-003); matching (D-024); a product without an image is not recommended, still the default after the interview, to confirm at the demo (D-007); import in chunks (D-008); prices in bani (D-009); alerts on large purchase-price changes (D-010); no Google Merchant feed (D-011); role permissions (D-030). No category mapping is needed: neither the adaos (D-018) nor the commission (D-020) depends on the category.
+- **Known:** anomaly (D-003); matching (D-024); a product without an image is not recommended, still the default after the interview, to confirm at the demo (D-007); import in chunks (D-008); prices in bani (D-009); alerts on large purchase-price changes (D-010); no Google Merchant feed (D-011); role permissions (D-031). The optional reasons of rejections are collected (D-033). No category mapping is needed: neither the adaos (D-018) nor the commission (D-020) depends on the category.
 - **Unknown:** other exclusion rules (brands, words, price under a threshold).
 
 ## Q-014 · Which Definition of done and which twist apply to the adapted project?
@@ -171,3 +172,10 @@
 - **Who answers:** the repo owner, from NOD's documentation and with the client
 - **Known:** the client agreed to the use of product names (D-027); NOD purchase prices are changed in fixtures and the factor is not in the repo (D-028). Until this is answered, NOD fixtures hold as few products as possible and only the fields the tests need (the repo owner, 2026-12-22).
 - **Unknown:** whether NOD's terms allow publishing extracts of its catalog (names, codes, stock) in a public repository.
+
+## Q-020 · Is the eMAG opportunities export one search or the whole panel?
+- **Status:** open
+- **Blocks:** how many exports are active at once (D-021); how a product found in two exports is read; the DS-web2-export screen
+- **Who answers:** Unitel (the repo owner asks the client)
+- **Known:** the client's sample export covers a single search („Arduino”, 100 products), so several files may be uploaded each week. Provisional, from the repo owner (2026-12-29): the DS-web2-export mock allows several active exports at the same time, and when a product appears in two of them, the newest export counts. Also provisional (the repo owner, 2026-12-29): an export older than 14 days is no longer used; it stays in the list, greyed out and marked „Expirat”, and is left out of the count of unique products; a warning appears when the newest export is older than 7 days.
+- **Unknown:** whether the panel can export all opportunities at once, or only one search per file; how many files a week the client would upload; when an export stops being used.

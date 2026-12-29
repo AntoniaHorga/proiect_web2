@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DS-web2-top · Topul săptămânal · mock (aprobat)</title>
 <!--
-  Mock for DS-web2-top (docs/design/registry.yaml), status approved: confirmed by the repo owner on 2026-12-27.
+  Mock for DS-web2-top (docs/design/registry.yaml), status approved: confirmed by the repo owner on 2026-12-29.
   Only tokens from docs/design/DESIGN.md (approved 2026-12-27). One file, no build step:
   open it in a browser. Fonts: Inter and JetBrains Mono are used when installed; the app
   will self-host them. Icons: hand-drawn outlines in the style of Lucide.
@@ -212,7 +212,7 @@
 <body class="theme-light">
 <div class="page">
   <header>
-    <h1 class="doc">DS-web2-top · Topul săptămânal · mock (aprobat pe 2026-12-27)</h1>
+    <h1 class="doc">DS-web2-top · Topul săptămânal · mock (aprobat pe 2026-12-29)</h1>
     <p class="doc">Tokens din <code>docs/design/DESIGN.md</code>. Comutatorul de temă din antetul fiecărui cadru schimbă tema acelui cadru. Tab trece prin elementele focalizabile; inelul de focus e albastrul principal, 2 px. O singură secțiune: <code>?sectiune=1</code> … <code>?sectiune=8</code>.</p>
     <p class="mockdata" role="note">Date ilustrative (mock): produse, costuri NOD și prețuri inventate, calculate cu <code>computePrice</code>; nu sunt prețuri NOD reale.</p>
   </header>
@@ -302,7 +302,7 @@ let uid = 0;
 function shell({ device, theme, role }, body) {
   const id = `f${++uid}`;
   const nav = NAV.filter(([, , r]) => r.includes(role))
-    .map(([label, ic]) => `<li><a href="#" ${label === "Top" ? 'aria-current="page"' : ""}>${icon(ic)}${label}</a></li>`).join("");
+    .map(([label, ic]) => `<li><a href="#" ${label === "Top" ? 'aria-current="page"' : ""}>${icon(ic)}${label === "Potriviri" ? "Potriviri (2)" : label}</a></li>`).join("");
   const themeBtn = `<button class="iconbtn" type="button" data-theme-toggle aria-label="${theme === "light" ? "Treci la tema întunecată" : "Treci la tema luminoasă"}" title="Schimbă tema">${icon(theme === "light" ? "moon" : "sun")}</button>`;
   if (device === "desktop") {
     return `<div class="app">
@@ -359,7 +359,7 @@ function card(p, i, { device, role }) {
   const img = p.imageFailed
     ? `<div class="img missing" role="img" aria-label="Fără imagine">${icon("imageoff", 20)}<span>Fără imagine</span></div>`
     : `<div class="img" role="img" aria-label="Imaginea produsului (mock)">${MOCK_IMG()}</div>`;
-  const canReject = role !== "owner";
+  const canReject = true; /* tiered roles (D-031): owner and admin can do all the operator does */
   const actions = `<div class="cardactions">
       <a class="btn secondary" href="#">Vezi calculul<span class="sr"> pentru ${p.name}</span></a>
       ${canReject ? `<button class="btn secondary" type="button">${icon("x", 16)}Respinge<span class="sr"> ${p.name}</span></button>` : ""}
@@ -422,7 +422,7 @@ const STATES = {
 
 /* ---------- the sections of the mock ---------- */
 const SECTIONS = [
-  ["Succes · 5 produse", "Topul nou, în ordinea D-022 (hotness, vânzători, adaos în lei). Pe fiecare card: motivul (cerere, concurență, adaos), apoi lanțul prețului: cost NOD → piața → preț recomandat. Toate rolurile au „Vezi calculul” (și numele produsului e link spre detaliu); operatorul are și „Respinge”. Locul 3: stoc NOD 0, cu avertisment (stocul nu exclude, D-025). Locul 4: exemplu de imagine NOD care nu se încarcă (un produs fără imagine nu intră în top, D-007); tot el are doar un preț orientativ (0 vânzători).",
+  ["Succes · 5 produse", "Topul nou, în ordinea D-022 (hotness, vânzători, adaos în lei). Pe fiecare card: motivul (cerere, concurență, adaos), apoi lanțul prețului: cost NOD → piața → preț recomandat. Toate rolurile au „Vezi calculul” (și numele produsului e link spre detaliu) și „Respinge” (rolurile în trepte, D-031). Meniul are contorul „Potriviri (2)”. Locul 3: stoc NOD 0, cu avertisment (stocul nu exclude, D-025). Locul 4: exemplu de imagine NOD care nu se încarcă (un produs fără imagine nu intră în top, D-007); tot el are doar un preț orientativ (0 vânzători).",
     [["success", "desktop", "light", "operator"], ["success", "desktop", "dark", "owner"], ["success", "phone", "light", "operator"], ["success", "phone", "dark", "operator"]]],
   ["Gol · prima rulare, încă niciun top", "Pagina spune ce va apărea și când. Proprietarul și adminul primesc acțiunea „Încarcă exportul”; operatorul nu.",
     [["emptyFirst", "desktop", "light", "owner"], ["emptyFirst", "phone", "dark", "operator"]]],

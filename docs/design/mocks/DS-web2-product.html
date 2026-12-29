@@ -386,7 +386,7 @@ let uid = 0;
 function shell({ device, theme, role }, body) {
   const id = `f${++uid}`;
   const nav = NAV.filter(([, , r]) => r.includes(role))
-    .map(([label, ic]) => `<li><a href="#" ${label === "Top" ? 'aria-current="page"' : ""}>${icon(ic)}${label}</a></li>`).join("");
+    .map(([label, ic]) => `<li><a href="#" ${label === "Top" ? 'aria-current="page"' : ""}>${icon(ic)}${label === "Potriviri" ? "Potriviri (2)" : label}</a></li>`).join("");
   const themeBtn = `<button class="iconbtn" type="button" data-theme-toggle aria-label="${theme === "light" ? "Treci la tema întunecată" : "Treci la tema luminoasă"}" title="Schimbă tema">${icon(theme === "light" ? "moon" : "sun")}</button>`;
   if (device === "desktop") {
     return `<div class="app">
@@ -426,12 +426,12 @@ const PRICE = {"uno": {"nod": "90,00 lei", "nodVat": "108,90 lei", "comm": "18,0
 const PRODUCTS = {
   esp: { price: "esp", name: "Kit ESP32 cu 37 de senzori și module", hot: "super", sellers: 1, stock: 12,
     codes: { ean: "5940000000024", part: "ESP32-KIT37", pnk: "DMOCK002BM", nodId: "NOD-100245" },
-    match: { how: "auto", by: "EAN", code: "5940000000024" },
+    match: { how: "auto", by: "part_number", code: "ESP32KIT37" },
     hist: [[8000, 15], [8000, 14], [7800, 20], [7800, 18], [8000, 12]] },
   espManual: { price: "espManual", base: "esp" },
   uno: { price: "uno", name: "Placă de dezvoltare Arduino Uno R4 WiFi", hot: "super", sellers: 0, stock: 37,
     codes: { ean: "5940000000017", part: "UNO-R4-WIFI", pnk: "DMOCK001BM", nodId: "NOD-100118" },
-    match: { how: "auto", by: "EAN", code: "5940000000017" },
+    match: { how: "auto", by: "part_number", code: "UNOR4WIFI" },
     hist: [[9000, 41], [9000, 40], [9000, 38], [9000, 40], [9000, 37]] },
   releu: { price: "releu", name: "Modul releu 4 canale 5V", hot: "hot", sellers: 0, stock: 150, imageFailed: true,
     codes: { ean: "5940000000048", part: "RLY-4CH-5V", pnk: "DMOCK004BM", nodId: "NOD-100377" },
@@ -444,11 +444,11 @@ const PRODUCTS = {
     hist: [[3500, 9], [3500, 6], [3500, 4], [3500, 2], [3500, 0]] },
   gps: { price: "gps", name: "Modul GPS NEO-6M cu antenă ceramică", hot: "hot", sellers: 1, stock: 22,
     codes: { ean: "5940000000062", part: "GPS-NEO6M", pnk: "DMOCK006BM", nodId: "NOD-100511" },
-    match: { how: "auto", by: "EAN", code: "5940000000062" },
+    match: { how: "auto", by: "part_number", code: "GPSNEO6M" },
     hist: [[3400, 30], [3400, 28], [3400, 25], [4000, 24], [4000, 22]] },
   osc: { price: "osc", name: "Osciloscop digital portabil cu 2 canale, 100 MHz, 1 GSa/s, ecran color de 7 inch, generator de semnal integrat, sonde incluse și geantă de transport rigidă", hot: "super", sellers: 1, stock: 3,
     codes: { ean: "5940000000079", part: "DSO-2C100-7IN-GEN-KIT-HC", pnk: "DMOCK007BM", nodId: "NOD-100690" },
-    match: { how: "auto", by: "EAN", code: "5940000000079" },
+    match: { how: "auto", by: "part_number", code: "DSO2C1007INGENKITHC" },
     hist: [[620000, 4], [620000, 4], [610000, 3], [600000, 5], [600000, 3]] },
 };
 PRODUCTS.espManual = { ...PRODUCTS.esp, price: "espManual", manualBy: { site: "Altex", url: "https://altex.ro/…", who: "operator@exemplu.ro", when: "28 decembrie 2026" } };
@@ -534,11 +534,6 @@ function manualPanel(p, r, role, opts = {}) {
   const id = `m${++uid}`;
   const head = `<h2 id="${id}">Prețul manual</h2><p class="sub">Un preț găsit pe Altex sau compari.ro, cu TVA. Se folosește când e mai mic decât piața eMAG.</p>`;
   const by = r.manual ? `introdus de ${p.manualBy.who} pe ${p.manualBy.when}` : "";
-  if (role === "owner") {
-    return `<section class="panel" aria-labelledby="${id}">${head}${r.manual
-      ? `<p class="readonly"><span class="num">${r.manual}</span>, ${p.manualBy.site} (<a href="#">link</a>), ${by}.</p>`
-      : `<p class="readonly">Niciun preț manual.</p>`}</section>`;
-  }
   const invalid = opts.invalid;
   const val = invalid ? "139,999" : r.manual ? r.manual.replace(" lei", "") : "";
   const site = r.manual ? p.manualBy.site : "Altex";
@@ -565,11 +560,13 @@ function codesPanel(p) {
   const id = `c${++uid}`;
   const m = p.match;
   const match = m.how === "auto"
-    ? `<strong>Potrivire automată</strong>Produsul NOD și rândul din export au același ${m.by}: <span class="mono">${m.code}</span> (normalizat), un singur candidat.`
-    : `<strong>Potrivire confirmată de operator</strong>După ${m.by} <span class="mono">${m.code}</span>, cu ${m.why}; confirmată de ${m.who} pe ${m.when}.`;
+    ? `<strong>Potrivire automată</strong>Produsul NOD și rândul din export au același part_number: <span class="mono">${m.code}</span> (normalizat), un singur candidat. Exportul eMAG nu are EAN.`
+    : `<strong>Potrivire confirmată</strong>După part_number <span class="mono">${m.code}</span> (normalizat), cu ${m.why}; confirmată de ${m.who} pe ${m.when}.`;
   return `<section class="panel" aria-labelledby="${id}"><h2 id="${id}">Codurile</h2>
     <dl class="codes"><dt>EAN</dt><dd class="mono">${p.codes.ean}</dd><dt>part_number</dt><dd class="mono">${p.codes.part}</dd><dt>PNK eMAG</dt><dd class="mono">${p.codes.pnk}</dd></dl>
-    <div class="match">${match}</div></section>`;
+    <div class="match">${match}</div>
+    <button class="btn secondary block" type="button" style="margin-top:12px">${icon("link", 16)}Schimbă potrivirea</button>
+    <span class="hint" style="display:block;font-size:12px;line-height:16px;color:var(--text-muted);margin-top:4px">Produsul trece în Potriviri de confirmat și nu intră în calcul până alegi din nou candidatul.</span></section>`;
 }
 
 function historyPanel(p) {
@@ -594,11 +591,12 @@ function historyPanel(p) {
 }
 
 function rejectPanel(p, role, opts = {}) {
-  if (role === "owner") return "";
   const id = `r${++uid}`;
   const dialog = opts.confirm ? `<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="${id}d">
       <h3 id="${id}d">Respingi produsul pentru 90 de zile?</h3>
       <p>„${p.name}” nu mai apare în top până pe 28 martie 2027. Poți anula oricând din Respinse.</p>
+      <div class="field"><label for="${id}w">Motiv (opțional)</label>
+        <select class="select" id="${id}w" style="width:100%"><option>—</option><option>Nu ne interesează categoria</option><option>Preț nerealist</option><option>Problemă cu furnizorul</option><option>Altul</option></select></div>
       <div class="row"><button class="btn secondary" type="button">Renunță</button><button class="btn primary" type="button">Respinge</button></div></div>` : "";
   return `<section class="panel danger-zone" aria-labelledby="${id}"><h2 id="${id}">Respinge</h2>
     <p>Produsul nu mai apare în top 90 de zile. În locul lui urcă următorul produs eligibil.</p>
@@ -634,7 +632,7 @@ const loading = (o) => `<div aria-busy="true"><span class="sr" role="status">Se 
 
 /* ---------- sections ---------- */
 const SECTIONS = [
-  ["Succes · se recomandă, cu prețul pieței din eMAG", "Kit ESP32 (locul 2 în top). Bonul arată fiecare pas din computePrice, cu sursa. Operatorul are câmpul de preț manual și „Respinge”; proprietarul vede doar valoarea prețului manual.",
+  ["Succes · se recomandă, cu prețul pieței din eMAG", "Kit ESP32 (locul 2 în top). Bonul arată fiecare pas din computePrice, cu sursa. Toate rolurile au câmpul de preț manual, „Schimbă potrivirea” și „Respinge” (rolurile în trepte, D-031). Potrivirea NOD ↔ export e după part_number normalizat (D-024).",
     [["esp", "desktop", "light", "operator"], ["esp", "desktop", "dark", "owner"], ["esp", "phone", "dark", "operator"], ["esp", "phone", "light", "owner"]]],
   ["Se recomandă fără preț de piață · adaos 20%", "Arduino Uno R4 (locul 1): exportul nu are preț, nu există preț manual; prețul vine din costul cu TVA × 1,20 × (1 + comision).",
     [["uno", "desktop", "dark", "operator"], ["uno", "phone", "light", "owner"]]],
@@ -648,7 +646,7 @@ const SECTIONS = [
     [["espManual", "desktop", "dark", "operator", { confirmDelete: true }], ["esp", "phone", "light", "operator", { deleted: true }]]],
   ["Preț manual invalid", "Mesajul stă la câmp, cu pictogramă; câmpul e marcat aria-invalid. Bonul rămâne cel de dinainte.",
     [["esp", "desktop", "dark", "operator", { invalid: true }], ["esp", "phone", "light", "operator", { invalid: true }]]],
-  ["Respingere · confirmare, apoi „Anulează”", "Raspberry Pi Pico 2 W (locul 3): stoc NOD 0 cu avertisment, prețul manual Altex folosit, potrivire confirmată de operator. Stânga: confirmarea; dreapta: după respingere, mesajul cu „Anulează” (D-029).",
+  ["Respingere · confirmare, apoi „Anulează”", "Raspberry Pi Pico 2 W (locul 3): stoc NOD 0 cu avertisment, prețul manual Altex folosit, potrivire confirmată de operator. Stânga: confirmarea, cu motivul opțional (D-033); dreapta: după respingere, mesajul cu „Anulează” (D-029).",
     [["pico", "desktop", "light", "operator", { confirm: true }], ["pico", "phone", "dark", "operator", { rejected: true }]]],
   ["Produsul nu există", "Adresă greșită sau produs scos din catalog: ce s-a întâmplat și drumul înapoi la top.",
     [["404", "desktop", "light", "operator"], ["404", "phone", "dark", "owner"]]],

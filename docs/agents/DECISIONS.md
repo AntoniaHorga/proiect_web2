@@ -32,7 +32,10 @@
 - D-027 · The client appears as „Echipa Unitel”
 - D-028 · Production data is real; the seed has only test accounts; fixtures are anonymized real extracts
 - D-029 · A rejection can be undone; the next eligible product moves up
-- D-030 · Role permissions per screen; the price rules are read-only
+- D-031 · Tiered roles: operator, then owner, then admin
+- D-032 · The owner and the admin can start a run by hand
+- D-033 · A rejection may carry an optional reason
+- D-034 · Sign-in security: lock after failed attempts, 12-character passwords, one error message
 
 ---
 
@@ -206,12 +209,11 @@
 - **Status:** approved
 - **Date:** 2026-12-22
 - **Rule:** The weekly top has 5 products and is generated every Monday at 07:00 (Europe/Bucharest). A product with 2 or more sellers in the export never enters. Order: hotness (Super Hot, then Hot, then Standard), then sellers (0 before 1), then the larger adaos in lei (D-018). Each product's reason contains the price steps (D-018), its hotness, its sellers and its NOD stock.
-- **Why:** The client: „Ordinea în top e întâi după hotness, apoi după numărul de vânzători: Super Hot cu 0 vânzători, apoi Super Hot cu 1 vânzător, apoi Hot cu 0 vânzători și tot așa. La egalitate, primul e produsul cu profitul mai mare.” „În top intră Super Hot și Hot, poate fi și Standard.” Meet notes (not a quote): from 2 sellers up a product is not worth it. The size, the day and hour, the reason's content, „profit” as adaos in lei and Standard entering after Hot: defaults from the repo owner, 2026-12-22.
+- **Why:** The client: „Ordinea în top e întâi după hotness, apoi după numărul de vânzători: Super Hot cu 0 vânzători, apoi Super Hot cu 1 vânzător, apoi Hot cu 0 vânzători și tot așa. La egalitate, primul e produsul cu profitul mai mare.” „În top intră Super Hot și Hot, poate fi și Standard.” Meet notes (not a quote): from 2 sellers up a product is not worth it. The size of 5: Echipa Unitel's proposal, about 5 products a week (the repo owner, 2026-12-29). The day and hour, the reason's content, „profit” as adaos in lei and Standard entering after Hot: defaults proposed by the repo owner, 2026-12-22.
 - **Rejected:** a weighted score.
 - **Evidence:** INTERVIEW.md §1 and §2 (answer 7, Hotness); Q-011
 - **Source:** client (email, 2026-12-22) and the repo owner, 2026-12-22
 - **To confirm at demo:** 5 products; Monday 07:00; the reason's content; Standard entering; no product with 2 or more sellers.
-- **Confirmed:** 2026-12-27
 
 ## D-023 · Unitel's products and the rejected ones are excluded; a bad Unitel list stops the top
 - **Status:** approved
@@ -271,18 +273,49 @@
 ## D-029 · A rejection can be undone; the next eligible product moves up
 - **Status:** approved
 - **Date:** 2026-12-27
-- **Rule:** Right after the operator rejects a product (on DS-web2-top or DS-web2-product), a message offers „Anulează”; the screen DS-web2-rejected also has an undo button for each rejected product. A rejection is an exclusion like the others (D-023): when the operator rejects a product from the current top, the next eligible product moves up, so the top keeps 5 products when there are enough. Undoing a rejection removes it, as if it had never been made: the 90 days of D-023 no longer apply and the product returns to its place. The same data and the same rejections always give the same top (D-006). The operator and the admin may undo; the owner only sees the list.
+- **Rule:** Right after someone rejects a product (on DS-web2-top or DS-web2-product), a message offers „Anulează”; the screen DS-web2-rejected also has an undo button for each rejected product. A rejection is an exclusion like the others (D-023): when someone rejects a product from the current top, the next eligible product moves up, so the top keeps 5 products when there are enough. Undoing a rejection removes it, as if it had never been made: the 90 days of D-023 no longer apply and the product returns to its place. The same data and the same rejections always give the same top (D-006). Who may reject and undo: D-031.
 - **To confirm at demo:** that a rejected product is replaced at once by the next eligible one.
 - **Why:** The design guardrails ask that a destructive action asks for confirmation or offers undo (`docs/design/DESIGN.md`, States); a rejection hides a product for 90 days, so a wrong click must be reversible. The repo owner, 2026-12-27, in the review of the screen list; the refill of the top also on 2026-12-27.
 - **Rejected:** a rejection that cannot be undone; asking the owner to undo it.
 - **Evidence:** `docs/design/registry.yaml` (DS-web2-top, DS-web2-product, DS-web2-rejected); D-023
 - **Source:** the repo owner, 2026-12-27
 
-## D-030 · Role permissions per screen; the price rules are read-only
+## D-031 · Tiered roles: operator, then owner, then admin
 - **Status:** approved
-- **Date:** 2026-12-27
-- **Rule:** The owner (proprietar) uploads the eMAG export (D-021) and sees every screen except Conturi; the price rules are constants in the code (D-018 – D-020), shown read-only on DS-web2-settings, and nobody edits them in the app. The operator types in prices found on Altex or compari.ro (D-019), confirms uncertain matches (D-024), rejects products (D-023) and undoes a rejection (D-029); the operator has no access to the run history (DS-web2-runs, D-003). The admin can do everything, accounts included (DS-web2-accounts). The navigation shows only the screens a role may open. Permissions are checked on the server for each protected route and action. `/health` is public and returns no data. Who sees the anomaly alert: D-003.
-- **Why:** D-015, changed in the review of the screen list (the repo owner, 2026-12-27): the rules stay constants in the code, so a top stays reproducible without versioned rules (T-05); the run history holds the anomaly alerts, which the operator does not see (D-003); undo of a rejection is new (D-029).
-- **Rejected:** rules edited by the owner and stored with versions (more data and code for no need the client stated); the operator seeing the run history.
-- **Evidence:** `docs/design/registry.yaml`; D-015; D-003
-- **Source:** the repo owner, 2026-12-27
+- **Date:** 2026-12-29
+- **Rule:** Each role can do everything the role below it can. The operator sees the top, rejects products and undoes a rejection (D-023, D-029), types in and deletes a manual price from Altex or compari.ro (D-019), and confirms uncertain matches or changes a match (D-024); the operator does not see the run history (DS-web2-runs) and does not upload the eMAG export. The owner (proprietar) can do everything the operator can, uploads the eMAG export (D-021), sees the run history with its alerts (D-003, D-010) and starts a run with „Rulează acum” (D-032). The admin can do everything the owner can, plus the accounts (DS-web2-accounts). The price rules are constants in the code (D-018 – D-020), shown read-only on DS-web2-settings to every role. The navigation shows only the screens a role may open. Permissions are checked on the server for each protected route and action. `/health` is public and returns no data. Who sees the anomaly alert: D-003.
+- **Why:** The review of the mocks (the repo owner, 2026-12-29): the owner works with the top too, so the owner needs the same buttons as the operator. The rules stay constants in the code, so a top stays reproducible without versioned rules (T-05).
+- **Rejected:** an owner who only sees the top and the lists (D-030); rules edited in the app.
+- **Evidence:** `docs/design/registry.yaml`; the mocks in `docs/design/mocks/`; D-030
+- **Source:** the repo owner, 2026-12-29
+- **Confirmed:** 2026-12-29
+
+## D-032 · The owner and the admin can start a run by hand
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** Besides the automatic run (D-022), the owner and the admin can start a run (the NOD import, then the top) with „Rulează acum” on DS-web2-runs, after a confirmation. While a run is going, the button is disabled and shows „Rulare în curs…”. Every run records who started it: „automat” or „manual” with the account's email. A manual run follows the same rules as the automatic one (D-003, D-023).
+- **Why:** The demo needs it: DoD-1 (the measured duration of the NOD import) and P-03 (a second run on the same data changes nothing). The repo owner, 2026-12-29.
+- **Rejected:** waiting for Monday 07:00 to show a run.
+- **Evidence:** `docs/REQUIREMENTS.md` (DoD-1, P-03); DS-web2-runs
+- **Source:** the repo owner, 2026-12-29
+- **Confirmed:** 2026-12-29
+
+## D-033 · A rejection may carry an optional reason
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** In the reject dialog, the user may choose a reason: „Nu ne interesează categoria”, „Preț nerealist”, „Problemă cu furnizorul” or „Altul”. The reason is optional. DS-web2-rejected shows it in a „Motiv” column, with „—” when there is none. The reason changes nothing in the top or in the price.
+- **Why:** The reasons collected help answer Q-013 (other exclusion rules). The repo owner, 2026-12-29.
+- **Rejected:** a required reason; free text only.
+- **Evidence:** DS-web2-product (the reject dialog), DS-web2-rejected; Q-013
+- **Source:** the repo owner, 2026-12-29
+- **Confirmed:** 2026-12-29
+
+## D-034 · Sign-in security: lock after failed attempts, 12-character passwords, one error message
+- **Status:** approved
+- **Date:** 2026-12-29
+- **Rule:** After 5 failed sign-in attempts in a row for the same email, sign-in for that email is locked for 15 minutes; the message says „Încearcă din nou peste 15 minute” and „Intră” is disabled. A successful sign-in resets the count. A password has at least 12 characters, checked on the server when an account is created. Wrong credentials always get the same message („Emailul sau parola nu sunt corecte.”), which does not say which field is wrong or whether the email exists.
+- **Why:** Lesson from project 1 (AGENTS.md §7: rate limit on sign-in was missing). Counting per email, not per IP, so people on the same network do not lock each other out. The repo owner, 2026-12-29; the 5 attempts were proposed by the agent and approved.
+- **Rejected:** a lock per IP address only; telling the user which field is wrong.
+- **Evidence:** DS-web2-login, DS-web2-accounts; AGENTS.md §7
+- **Source:** the repo owner, 2026-12-29
+- **Confirmed:** 2026-12-29

@@ -3,11 +3,11 @@
 # status: draft (mock drawn) | approved (confirmed on the board) | implemented | deprecated (never delete an entry)
 # IDs: DS-web2-<name>.
 #
-# The list of screens was approved by the repo owner on 2026-12-27. No mock is drawn yet:
-# each entry stays draft until its mock exists in mocks/ and is confirmed.
-# Roles: owner (proprietar), operator, admin. The admin can do everything the others can.
+# The list of screens was approved by the repo owner on 2026-12-27. The mocks of all 10 screens
+# are in mocks/ and were confirmed on 2026-12-29; the shared components stay draft.
+# Roles: operator, owner (proprietar), admin, in tiers: each can do everything the role below it can (D-031).
 # Permissions are checked on the server; a screen or action a role may not use leads to
-# DS-web2-not-allowed. Role rules: D-030. Loading states use skeletons
+# DS-web2-not-allowed. Role rules: D-031. Loading states use skeletons
 # that keep the final layout.
 
 designs:
@@ -29,7 +29,7 @@ designs:
       - { label: Setări, to: DS-web2-settings, roles: [owner, operator, admin] }
       - { label: Conturi, to: DS-web2-accounts, roles: [admin] }
     requirements: [P-10, TC-15]
-    decisions: [D-030]
+    decisions: [D-031]
 
   - id: DS-web2-alert
     kind: component
@@ -70,8 +70,9 @@ designs:
   # ---------- screens ----------
   - id: DS-web2-login
     kind: screen
-    status: draft
+    status: approved   # mock confirmed by the repo owner on 2026-12-29
     name: Autentificare
+    mock: docs/design/mocks/DS-web2-login.html
     route: /login
     roles:
       anyone signed out: sign in with email and password
@@ -81,11 +82,11 @@ designs:
       error: wrong credentials (no hint which field); too many attempts (rate limit)
       success: goes to DS-web2-top
     requirements: [TC-05, TC-06, P-10]
-    decisions: [D-030]
+    decisions: [D-031]
 
   - id: DS-web2-top
     kind: screen
-    status: approved   # mock confirmed by the repo owner on 2026-12-27
+    status: approved   # mock confirmed by the repo owner on 2026-12-29
     name: Topul săptămânal
     mock: docs/design/mocks/DS-web2-top.html
     wording:
@@ -103,8 +104,8 @@ designs:
     title: „Ce produse merită să listez pe eMAG săptămâna asta?” (reformulated from the Meet notes; to confirm at the demo)
     route: / (a past week as /?saptamana=2026-W52)
     roles:
-      owner: sees the top, the anomaly or Unitel-list banner with its reason; opens a product
       operator: sees the top and only that „Topul afișat e cel anterior”; opens a product; rejects a product (confirmation, then a message with „Anulează”)
+      owner: everything the operator can; sees the anomaly or Unitel-list banner with its reason
       admin: everything above
     data:
       - 5 cards in the D-022 order; each with a small product image, name, hotness badge, sellers, recommended price (large, bold), adaos in % and in lei, NOD stock, a summary of the reason
@@ -116,7 +117,7 @@ designs:
       success: the new top
       after a rejection: the product goes and the next eligible product moves up, so the top keeps 5 when there are enough; a message offers „Anulează”, which puts the product back in its place (D-029, to confirm at the demo)
     requirements: [M-04, T-01, T-04, T-05, P-07, P-08, P-09, P-12, DoD-5]
-    decisions: [D-003, D-006, D-007, D-021, D-022, D-023, D-029]
+    decisions: [D-003, D-006, D-007, D-021, D-022, D-023, D-029, D-031]
 
   - id: DS-web2-product
     kind: screen
@@ -125,8 +126,8 @@ designs:
     mock: docs/design/mocks/DS-web2-product.html
     route: /produs/[id]
     roles:
-      owner: sees everything
-      operator: types in a price from Altex or compari.ro (the price is recalculated); rejects the product for 90 days
+      operator: types in or deletes a price from Altex or compari.ro (the price is recalculated); changes the match; rejects the product for 90 days, with an optional reason (D-033)
+      owner: everything the operator can
       admin: everything above
     data:
       - the product image (placeholder when missing)
@@ -140,16 +141,17 @@ designs:
       not recommended: the reason in red, with an icon
       success: typed-in price saved, price recalculated; rejected, with „Anulează”
     requirements: [M-03, T-02, T-04, P-01, P-04, P-06, P-07, P-08, P-13, DoD-6]
-    decisions: [D-018, D-019, D-020, D-023, D-024, D-029]
+    decisions: [D-018, D-019, D-020, D-023, D-024, D-029, D-031, D-033]
 
   - id: DS-web2-matches
     kind: screen
-    status: draft
+    status: approved   # mock confirmed by the repo owner on 2026-12-29
     name: Potriviri de confirmat
+    mock: docs/design/mocks/DS-web2-matches.html
     route: /potriviri
     roles:
-      owner: sees the list
-      operator: confirms or rejects a match
+      operator: confirms a candidate or answers „Niciunul nu se potrivește”
+      owner: everything the operator can
       admin: everything above
     data: [NOD product, candidates from the export, normalized code in monospace, why the match is uncertain]
     states:
@@ -163,12 +165,13 @@ designs:
 
   - id: DS-web2-rejected
     kind: screen
-    status: draft
+    status: approved   # mock confirmed by the repo owner on 2026-12-29
     name: Produse respinse
+    mock: docs/design/mocks/DS-web2-rejected.html
     route: /respinse
     roles:
-      owner: sees the list
       operator: undoes a rejection
+      owner: everything the operator can
       admin: everything above
     data: [product, who rejected it, when, the date from which it may come back (90 days)]
     states:
@@ -177,17 +180,18 @@ designs:
       error: the list cannot be loaded; the undo failed
       success: rejection undone
     requirements: [T-04]
-    decisions: [D-023, D-029]
+    decisions: [D-023, D-029, D-031, D-033]
 
   - id: DS-web2-runs
     kind: screen
-    status: draft
+    status: approved   # mock confirmed by the repo owner on 2026-12-29
     name: Istoricul rulărilor
+    mock: docs/design/mocks/DS-web2-runs.html
     route: /istoric
     roles:
-      owner: sees every run, its alerts and its top
+      owner: sees every run, its alerts and its top; starts a run with „Rulează acum” (D-032)
       admin: same
-      operator: no access (D-003)
+      operator: no access (D-003, D-031)
     data:
       - per weekly run - date, NOD import duration, products imported and changes (a repeated run shows „0 modificări”), status (generated / stopped for an anomaly / stopped for the Unitel list) with the reason
       - exclusions by reason (already sold by Unitel, rejected, no image, 2+ sellers, adaos under 16%)
@@ -199,16 +203,17 @@ designs:
       error: the history cannot be loaded
     phone: a table that scrolls only inside itself
     requirements: [M-01, T-01, P-02, P-03, P-05, P-08, P-09, DoD-1]
-    decisions: [D-003, D-008, D-010, D-022, D-030]
+    decisions: [D-003, D-008, D-010, D-022, D-031, D-032]
 
   - id: DS-web2-export
     kind: screen
-    status: draft
+    status: approved   # mock confirmed by the repo owner on 2026-12-29
     name: Exportul eMAG și lista Unitel
+    mock: docs/design/mocks/DS-web2-export.html
     route: /export (tabs - /export and /export/lista-unitel)
     roles:
-      owner: uploads a new export; sees both tabs
-      operator: sees the last export's date and the Unitel list
+      operator: sees the exports in use and the Unitel list
+      owner: everything the operator can; uploads a new export; sees the upload history
       admin: everything above
     data:
       export tab: the last export (date, rows, Super Hot / Hot / Standard counts) and the upload history
@@ -224,8 +229,9 @@ designs:
 
   - id: DS-web2-settings
     kind: screen
-    status: draft
+    status: approved   # mock confirmed by the repo owner on 2026-12-29
     name: Setări - regulile de preț
+    mock: docs/design/mocks/DS-web2-settings.html
     route: /setari
     roles:
       owner: reads the rules
@@ -235,17 +241,18 @@ designs:
     states:
       loading: skeleton
       error: the page cannot be loaded
-    note: read-only; the rules are constants in the code (D-030)
+    note: read-only; the rules are constants in the code (D-031)
     requirements: [T-02, M-03, P-10]
-    decisions: [D-018, D-019, D-020, D-030]
+    decisions: [D-018, D-019, D-020, D-031]
 
   - id: DS-web2-accounts
     kind: screen
-    status: draft
+    status: approved   # mock confirmed by the repo owner on 2026-12-29
     name: Conturi
+    mock: docs/design/mocks/DS-web2-accounts.html
     route: /conturi
     roles:
-      admin: creates accounts, changes a role, deactivates an account (with confirmation)
+      admin: creates accounts, changes a role (to Admin with confirmation), deactivates an account (with confirmation) and reactivates it
     data: [user, role, status]
     states:
       empty: only the admin's own account
@@ -253,14 +260,15 @@ designs:
       error: email already used; weak password; the action failed
       success: account created, changed or deactivated
     requirements: [TC-05, P-10]
-    decisions: [D-030]
+    decisions: [D-031]
 
   - id: DS-web2-not-allowed
     kind: screen
-    status: draft
+    status: approved   # mock confirmed by the repo owner on 2026-12-29
     name: Acces refuzat / pagină inexistentă
+    mock: docs/design/mocks/DS-web2-not-allowed.html
     route: any route the role may not use, or that does not exist
     roles:
       anyone: reads what happened and goes back to DS-web2-top
     requirements: [P-10, TC-05]
-    decisions: [D-030]
+    decisions: [D-031]
